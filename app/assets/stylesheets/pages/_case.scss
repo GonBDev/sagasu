@@ -1,0 +1,148 @@
+.sagasu-case {
+  color: $ink;
+  background: $canvas;
+  padding-block: 1.25rem 3rem;
+
+  .container {
+    max-width: 1180px;
+  }
+
+  a:focus-visible {
+    outline: 3px solid $ink;
+    outline-offset: 3px;
+  }
+
+  &__navigation {
+    margin-bottom: 1rem;
+
+    ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    a {
+      display: inline-flex;
+      min-height: 2.75rem;
+      min-width: 2.75rem;
+      align-items: center;
+      justify-content: center;
+      color: $blue-slate;
+      text-underline-offset: .2em;
+      background: $white;
+      border: 1px solid $border-subtle;
+      border-radius: .5rem;
+      font-weight: 700;
+
+      &:hover { background: $pacific-soft; }
+    }
+  }
+
+  @include media-breakpoint-up(lg) {
+    &__layout {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+
+    &__navigation {
+      position: sticky;
+      top: 1rem;
+      align-self: start;
+      margin-bottom: 0;
+
+      ol { flex-direction: column; }
+    }
+  }
+
+  &__slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(1rem, 3vw, 2rem);
+    margin-bottom: 1.5rem;
+    padding: clamp(1rem, 4vw, 3.25rem);
+    border: 1px solid $border-subtle;
+    border-radius: 1rem;
+    background: linear-gradient(150deg, $white 78%, $pacific-soft);
+    scroll-margin-top: 1rem;
+
+    @include media-breakpoint-up(lg) {
+      aspect-ratio: 16 / 9;
+      min-height: min-content;
+    }
+
+    h1, h2 {
+      color: $ink;
+      font-size: clamp(1.85rem, 4.2vw, 3.75rem);
+      font-weight: 750;
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+  }
+
+  &__heading p {
+    margin-bottom: 0;
+    color: $muted;
+    font-size: clamp(1.02rem, 2.2vw, 1.35rem);
+    line-height: 1.45;
+  }
+
+  &__slide--cover {
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+    color: $white;
+    background: linear-gradient(150deg, $blue-slate, $slate-dark);
+
+    h1, p { color: inherit; }
+  }
+
+  &__accent, &__heading &__accent {
+    color: $blue-slate;
+    font-weight: 700;
+  }
+
+  &__art {
+    display: block;
+    width: 100%;
+    max-width: 30rem;
+    height: auto;
+    margin-inline: auto;
+    border-radius: .75rem;
+  }
+
+  &__email, &__vision {
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    border: 1px solid $border-subtle;
+    border-inline-start: .25rem solid $blue-slate;
+    border-radius: .75rem;
+    background: $canvas;
+  }
+
+  &__questions {
+    padding-inline-start: 1.25rem;
+
+    li + li { margin-top: .75rem; }
+  }
+
+  &__materials {
+    --bs-table-bg: #{$white};
+    --bs-table-color: #{$ink};
+    --bs-table-border-color: #{$border-subtle};
+
+    caption {
+      color: $blue-slate;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    thead { --bs-table-bg: #{$canvas}; }
+    tbody th { font-weight: 500; }
+    td { white-space: nowrap; }
+  }
+
+  &__mascot {
+    width: 14rem;
+    max-width: 100%;
+    height: auto;
+  }
+}

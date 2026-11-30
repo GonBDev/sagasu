@@ -3,7 +3,7 @@ require "test_helper"
 class DashboardsControllerTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
-  test "guests see Home and signed-in users land on Dashboard with Dashboard first in navigation" do
+  test "guests and signed-in users see Home, with Dashboard first in signed-in navigation" do
     get root_path
     assert_response :success
     assert_select "#home-title"
@@ -12,8 +12,9 @@ class DashboardsControllerTest < ActionDispatch::IntegrationTest
 
     sign_in account("dashboard-base")
     get root_path
-    assert_redirected_to dashboard_path
-    follow_redirect!
+    assert_response :success
+    assert_select "#home-title"
+    assert_select "#quick-start a[href=?]", projects_path, text: "My Projects"
     assert_select "nav[aria-label='Main navigation'] .navbar-nav > li:first-child a", text: "Dashboard"
     assert_select "nav[aria-label='Main navigation'] a", text: "Quick Start", count: 0
     assert_select "main a[href=?]", new_project_path, count: 0

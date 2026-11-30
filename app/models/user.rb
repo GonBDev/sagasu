@@ -10,6 +10,12 @@ class User < ApplicationRecord
   has_many :chats_as_participant_two, class_name: "Chat", foreign_key: :participant_two_id, dependent: :destroy
   has_many :approvals, foreign_key: :approver_id, inverse_of: :approver
   has_many :reviews
+  has_one_attached :avatar
+
+  AVATAR_CONTENT_TYPES = %w[image/jpeg image/png image/webp].freeze
+  AVATAR_MAX_SIZE = 5.megabytes
+
+  validate :validate_avatar, if: -> { avatar.attached? && attachment_changes.key?("avatar") }
 
   before_destroy :protect_last_admin, prepend: true # Check before dependent role grants are deleted.
 
@@ -18,6 +24,23 @@ class User < ApplicationRecord
   end # End the role check.
 
   private # Keep the account-deletion callback internal.
+
+  def validate_avatar
+    upload = attachment_changes.fetch("avatar").attachable
+    content_type = if upload.is_a?(ActionDispatch::Http::UploadedFile)
+      Marcel::MimeType.for(upload.open)
+    else
+      avatar.blob.content_type
+    end
+
+    unless AVATAR_CONTENT_TYPES.include?(content_type)
+      errors.add(:avatar, "must be a JPEG, PNG, or WebP image")
+    end
+
+    if avatar.blob.byte_size > AVATAR_MAX_SIZE
+      errors.add(:avatar, "must be 5 MB or smaller")
+    end
+  end
 
   def protect_last_admin # Check the remaining admin grants during account deletion.
     UserRole.connection.execute("LOCK TABLE user_roles IN SHARE ROW EXCLUSIVE MODE") # Use the same lock as role revocation.

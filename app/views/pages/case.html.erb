@@ -1,0 +1,161 @@
+<% content_for :title, "A Buyer’s First Day | Sagasu Case Scenario" %>
+<% artwork = "https://res.cloudinary.com/kfhfyidz/image/upload" %>
+<% scenes = "sagasu/site-assets/case/buyer-first-day.png" %>
+<% assignment_email = capture do %>
+  <figure class="sagasu-case__email mb-0">
+    <figcaption class="small mb-2">Illustrative email · From my manager</figcaption>
+    <p class="h5">Materials for Kagoshima Harbor</p>
+    <blockquote class="mb-0">
+      Please arrange the purchase of the materials for our next construction project, Kagoshima Harbor, for Mr. Takeshi in Engineering. The budget is US$2 million. The material list is attached.
+    </blockquote>
+  </figure>
+<% end %>
+
+<main class="sagasu-case">
+  <div class="container sagasu-case__layout">
+    <nav class="sagasu-case__navigation" aria-label="Case scenario slides">
+      <ol class="list-unstyled mb-0" role="list">
+        <% [
+          ["welcome", "Welcome to Sagasu"],
+          ["first-day", "First day"],
+          ["assignment", "The email"],
+          ["challenge", "Where to start"],
+          ["meet-sagasu", "Meet Sagasu"],
+          ["task", "The task"]
+        ].each_with_index do |(anchor, label), index| %>
+          <li><a href="#<%= anchor %>"><%= index + 1 %><span class="visually-hidden">. <%= label %></span></a></li>
+        <% end %>
+      </ol>
+    </nav>
+
+    <div class="sagasu-case__slides">
+      <section id="welcome" class="sagasu-case__slide sagasu-case__slide--cover text-center" aria-labelledby="case-welcome">
+        <%= image_tag "sagasu-logo-mark-white.svg", alt: "", class: "mx-auto", width: 80, height: 80 %>
+        <header class="sagasu-case__heading">
+          <h1 id="case-welcome">Welcome to Sagasu</h1>
+          <p>Your supply chain assistant</p>
+        </header>
+      </section>
+
+      <section id="first-day" class="sagasu-case__slide" aria-labelledby="case-title">
+        <header class="sagasu-case__heading">
+          <h2 id="case-title">My first day as a buyer.</h2>
+          <p>A Tokyo construction company.<br>20 years of experience.<br>A whole new team.</p>
+        </header>
+        <div class="row g-4 align-items-end">
+          <div class="col-md-5">
+            <%= image_tag "#{artwork}/c_crop,h_512,w_768,x_768,y_512/f_auto,q_auto/#{scenes}",
+                          alt: "The construction company’s office in Tokyo.", class: "sagasu-case__art", width: 768, height: 512 %>
+          </div>
+          <figure class="col-md-7 mb-0">
+            <%= image_tag "#{artwork}/c_crop,h_512,w_768,x_0,y_0/f_auto,q_auto/#{scenes}",
+                          alt: "Three colleagues wave to welcome the buyer.", class: "sagasu-case__art", width: 768, height: 512 %>
+            <figcaption class="sagasu-case__accent text-center mt-2">“Welcome to the team!”</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="assignment" class="sagasu-case__slide" aria-labelledby="case-assignment">
+        <header class="sagasu-case__heading">
+          <h2 id="case-assignment">Then my boss sends an email.</h2>
+          <p>My first assignment is already waiting.</p>
+        </header>
+        <div class="row g-4 align-items-center">
+          <div class="col-md-6">
+            <%= image_tag "#{artwork}/c_crop,h_512,w_768,x_768,y_0/f_auto,q_auto/#{scenes}",
+                          alt: "The manager at his desk, working on his laptop.", class: "sagasu-case__art", width: 768, height: 512, loading: "lazy" %>
+          </div>
+          <div class="col-md-6"><%= assignment_email %></div>
+        </div>
+      </section>
+
+      <section id="challenge" class="sagasu-case__slide" aria-labelledby="case-challenge">
+        <header class="sagasu-case__heading">
+          <h2 id="case-challenge">Where do I even start?</h2>
+          <p class="sagasu-case__accent">It feels like finding a needle in a haystack.</p>
+        </header>
+        <div class="row g-4 align-items-center">
+          <div class="col-md-5">
+            <ul class="sagasu-case__questions">
+              <li>What has the company bought before?</li>
+              <li>Which suppliers are available?</li>
+              <li>Who can I trust?</li>
+            </ul>
+            <p class="sagasu-case__accent mb-0">I want to make a great impression.</p>
+          </div>
+          <div class="col-md-7">
+            <%= image_tag "#{artwork}/c_crop,h_512,w_768,x_0,y_512/f_auto,q_auto/#{scenes}",
+                          alt: "The buyer looks worried as paperwork piles up around his laptop.", class: "sagasu-case__art", width: 768, height: 512, loading: "lazy" %>
+          </div>
+        </div>
+      </section>
+
+      <section id="meet-sagasu" class="sagasu-case__slide" aria-labelledby="case-sagasu">
+        <header class="sagasu-case__heading">
+          <h2 id="case-sagasu">Meet Sagasu.</h2>
+          <p class="sagasu-case__accent">My purchasing agent.</p>
+        </header>
+        <div class="row g-4 align-items-center">
+          <div class="col-md-7">
+            <p>I can enter the materials, group related items, and review supplier suggestions as I build a shortlist.</p>
+            <div class="sagasu-case__vision">
+              <h3 class="h5">Product vision</h3>
+              <ul class="mb-0">
+                <li>Company purchasing history</li>
+                <li>Registered supplier databases</li>
+                <li>Web search and supplier websites</li>
+                <li>Supplier reviews and evaluations</li>
+              </ul>
+            </div>
+            <p class="sagasu-case__accent mt-3 mb-0">A supplier shortlist I can act on.</p>
+          </div>
+          <div class="col-md-5 text-center">
+            <%= image_tag "#{artwork}/f_auto,q_auto,w_500/sagasu/site-assets/case/sagasu-guide.png",
+                          alt: "The Sagasu mascot holding a tablet with a shopping cart icon.", class: "sagasu-case__mascot", width: 640, height: 708, loading: "lazy" %>
+          </div>
+        </div>
+      </section>
+
+      <section id="task" class="sagasu-case__slide" aria-labelledby="case-task">
+        <header class="sagasu-case__heading">
+          <h2 id="case-task">The task</h2>
+          <p>My first assignment is already waiting.</p>
+        </header>
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-5"><%= assignment_email %></div>
+          <div class="col-lg-7">
+            <table class="table sagasu-case__materials mb-0">
+              <caption class="caption-top pt-0">Materials list</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Material</th>
+                  <th scope="col" class="text-end">Quantity</th>
+                  <th scope="col">Unit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% [
+                  ["Red facing bricks, 215 × 102 × 65", "50,000", "pcs"],
+                  ["Class B engineering bricks", "8,000", "pcs"],
+                  ["M4 mortar mix", "300", "bags"],
+                  ["Portland cement, 25 kg", "400", "bags"],
+                  ["D13 SD345 rebar", "40", "t"],
+                  ["Glass wool insulation, 100 mm", "1,200", "m²"]
+                ].each do |material, quantity, unit| %>
+                  <tr>
+                    <th scope="row"><%= material %></th>
+                    <td class="text-end"><%= quantity %></td>
+                    <td><%= unit %></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <div class="d-grid d-sm-flex justify-content-sm-end">
+        <%= link_to "Go to Projects", projects_path, class: "btn btn-primary" %>
+      </div>
+    </div>
+  </div>
+</main>

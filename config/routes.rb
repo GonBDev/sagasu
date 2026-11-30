@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   devise_for :users, controllers: { registrations: "users/registrations" }
   root to: "pages#home"
+  get "case", to: "pages#case", as: :case_scenario
   get "dashboard", to: "dashboards#show", as: :dashboard
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

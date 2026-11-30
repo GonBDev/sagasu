@@ -1,7 +1,9 @@
 class PagesController < ApplicationController
-  skip_before_action :authenticate_user!, only: [ :home ]
+  skip_before_action :authenticate_user!, only: %i[home case]
 
   def home
-    redirect_to dashboard_path if user_signed_in?
+  end
+
+  def case
   end
 end

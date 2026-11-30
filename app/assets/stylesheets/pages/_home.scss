@@ -40,8 +40,9 @@
   }
 
   &__hero {
-    padding-block: clamp(2.75rem, 7vw, 6rem);
-    background: linear-gradient(150deg, $white 25%, $pacific-soft);
+    padding-block: clamp(2.5rem, 6vw, 5.5rem);
+    background: linear-gradient(155deg, $white 12%, $canvas 72%);
+    border-bottom: 1px solid $border-subtle;
   }
 
   &__brand {
@@ -101,7 +102,7 @@
   &__preview {
     border: 1px solid $border-subtle;
     border-radius: 1rem;
-    border-top: .25rem solid $pacific-blue;
+    border-top: .25rem solid $blue-slate;
     background: $white;
     padding: clamp(1rem, 3vw, 2rem);
     box-shadow: 0 .75rem 2.5rem rgba($ink, .12);
@@ -121,7 +122,20 @@
 
   &__draft {
     color: $ink;
-    background: $pacific-soft;
+    background: $canvas;
+  }
+
+  &__preview-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(.75rem, 2vw, 1.5rem);
+    padding-block: 1.25rem;
+  }
+
+  &__mascot {
+    width: clamp(4rem, 12vw, 8rem);
+    height: auto;
   }
 
   &__preview .list-group-item {
@@ -131,14 +145,14 @@
   }
 
   &__band {
-    padding-block: clamp(3rem, 7vw, 5.5rem);
+    padding-block: clamp(2.75rem, 6vw, 5rem);
 
     &--muted {
-      background: $platinum;
+      background: $canvas;
     }
   }
 
-  &__step, &__principle {
+  &__step, &__principle, &__vision {
     color: inherit;
     font-size: .9rem;
     line-height: 1.55;
@@ -156,13 +170,30 @@
     place-items: center;
     margin-bottom: 1rem;
     color: $blue-slate;
-    background: $pacific-soft;
+    background: $canvas;
     border-radius: .5rem;
+    font-weight: 700;
+  }
+
+  &__evidence {
+    display: grid;
+    gap: 0 1.5rem;
+
+    @include media-breakpoint-up(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    > li {
+      padding-block: 1rem;
+      border-top: 1px solid $border-subtle;
+    }
+  }
+
+  &__vision {
+    border-top: 1px solid $border-subtle;
   }
 
   &__principle {
-    --bs-card-border-color: #{$border-subtle};
-
     > i {
       color: $blue-slate;
     }
@@ -176,7 +207,7 @@
     gap: 1rem;
     padding: clamp(1.5rem, 5vw, 3.5rem);
     color: $white;
-    background: linear-gradient(120deg, $blue-slate, $slate-dark);
+    background: $blue-slate;
     border-radius: 1rem;
 
     h2 {
@@ -199,6 +230,37 @@
       background: $white;
       border-color: $white;
     }
+  }
+
+  &__footer {
+    margin-top: clamp(1.5rem, 4vw, 3rem);
+    padding-block: clamp(2rem, 5vw, 3rem);
+    border-top: 1px solid $border-subtle;
+    color: $ink;
+    background: $canvas;
+
+    h2 {
+      color: $ink;
+      font-weight: 700;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      color: $blue-slate;
+      text-underline-offset: .2em;
+
+      &:focus-visible {
+        outline: 3px solid $ink;
+        outline-offset: 3px;
+      }
+    }
+  }
+
+  &__footer-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
   }
 }
 

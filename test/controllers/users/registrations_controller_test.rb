@@ -2,6 +2,79 @@ require "test_helper"
 
 class Users::RegistrationsControllerTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers # Sign in as the account requesting deletion.
+
+  test "the profile form saves email, name, and avatar without a password" do
+    user = User.create!(email: "avatar@example.test", password: "test-password")
+    sign_in user
+
+    get edit_user_registration_path
+    assert_response :success
+    assert_select "form#edit-account-profile" do
+      assert_select 'input[name="user[name]"]'
+      assert_select 'input[type="file"][name="user[avatar]"]'
+      assert_select 'input[type="password"]', count: 0
+      assert_select 'input[type="submit"][value="Save profile"]'
+    end
+    assert_select 'form#edit-account-password input[name="user[current_password]"][required]'
+
+    put user_registration_path, params: {
+      account_section: "profile",
+      user: {
+        name: "Akira Tanaka", email: "updated-avatar@example.test", avatar: avatar_upload,
+        password: "injected-password", password_confirmation: "injected-password"
+      }
+    }
+    assert_response :redirect
+    assert_equal "Akira Tanaka", user.reload.name
+    assert_equal "updated-avatar@example.test", user.email
+    assert user.valid_password?("test-password")
+    assert user.avatar.attached?
+    first_blob_id = user.avatar.blob.id
+
+    put user_registration_path, params: {
+      account_section: "profile", user: { avatar: avatar_upload }
+    }
+    assert_response :redirect
+    refute_equal first_blob_id, user.reload.avatar.blob.id
+
+    get edit_user_registration_path
+    assert_response :success
+    assert_select 'img[alt="Current profile photo"]'
+    assert_select "#navbarDropdown img.sagasu-nav-avatar"
+  end
+
+  test "changing the password requires the correct current password" do
+    user = User.create!(email: "avatar-password@example.test", password: "test-password")
+    sign_in user
+
+    put user_registration_path, params: {
+      user: { password: "new-password", password_confirmation: "new-password", current_password: "wrong-password" }
+    }
+
+    assert_response :unprocessable_entity
+    assert user.reload.valid_password?("test-password")
+
+    put user_registration_path, params: {
+      user: { password: "new-password", password_confirmation: "new-password", current_password: "test-password" }
+    }
+
+    assert_response :redirect
+    assert user.reload.valid_password?("new-password")
+  end
+
+  test "account settings reject a non-image avatar" do
+    user = User.create!(email: "avatar-invalid@example.test", password: "test-password")
+    sign_in user
+    upload = Rack::Test::UploadedFile.new(Rails.root.join("Gemfile"), "image/png", original_filename: "avatar.png")
+
+    put user_registration_path, params: {
+      account_section: "profile", user: { avatar: upload }
+    }
+
+    assert_response :unprocessable_entity
+    assert_includes response.body, "must be a JPEG, PNG, or WebP image"
+    refute user.reload.avatar.attached?
+  end
   test "public signup grants only base and cannot create RFQs" do # Verify signup and RFQ authorization together.
     email = "base-signup@example.test" # Identify the account created by this test.
     password = "test-password" # Use a valid Devise password.
@@ -44,4 +117,10 @@ test "an admin can delete their account when another admin remains" do # Exercis
   refute UserRole.exists?(grant.id) # Verify its dependent grant was deleted.
   assert UserRole.exists?(remaining_grant.id) # Verify the other admin keeps access.
 end # Finish checking the successful deletion.
+
+  private
+
+  def avatar_upload
+    Rack::Test::UploadedFile.new(Rails.root.join("app/assets/images/mascot/success.webp"), "image/webp")
+  end
 end
