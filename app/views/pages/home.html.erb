@@ -3,7 +3,7 @@
 <main class="sagasu-home">
   <section class="sagasu-home__hero" aria-labelledby="home-title">
     <div class="container">
-      <div class="row align-items-center gy-5">
+      <div class="row align-items-center g-4 g-lg-5">
         <div class="col-lg-6">
           <div class="sagasu-home__brand">
             <%= image_tag "sagasu-logo-mark.svg", alt: "", width: 36, height: 36 %>
@@ -30,6 +30,7 @@
             <a href="#how-it-works">How it works</a>
             <a href="#trust-and-evidence">Trust &amp; evidence</a>
             <a href="#product-vision">Product vision</a>
+            <%= link_to "Case scenario", case_scenario_path %>
           </nav>
         </div>
 
@@ -39,8 +40,13 @@
               <span>Example supply project</span>
               <span class="badge rounded-pill sagasu-home__draft">Draft</span>
             </figcaption>
-            <p class="h4 mt-3 mb-1">Shinjuku office tower</p>
-            <p class="small mb-4">Source facing bricks and mortar for delivery to Tokyo.</p>
+            <div class="sagasu-home__preview-summary">
+              <div>
+                <p class="h4 mb-2">Shinjuku office tower</p>
+                <p class="mb-0">Source facing bricks and mortar for delivery to Tokyo.</p>
+              </div>
+              <%= image_tag homepage_mascot_source, class: "sagasu-home__mascot", width: 144, height: 128, alt: "" %>
+            </div>
             <p class="sagasu-home__eyebrow">Material groups</p>
             <ul class="list-group list-group-flush">
               <li class="list-group-item px-0 py-3">
@@ -61,15 +67,15 @@
   <section id="how-it-works" class="sagasu-home__band" aria-labelledby="home-workflow">
     <div class="container">
       <h2 id="home-workflow">From purchasing need to supplier research</h2>
-      <ol class="row row-cols-1 row-cols-md-3 g-3 list-unstyled mt-3 mb-0">
+      <ol class="row row-cols-1 row-cols-md-3 g-3 list-unstyled mt-3 mb-0" role="list">
         <% [
-          ["clipboard-list", "Describe the need", "Create a supply project and enter the materials you need to buy."],
-          ["layer-group", "Group related materials", "Keep items that can go to the same type of supplier together."],
-          ["search", "Review supplier records", "Check the directory for supplier categories, locations, and contact details."]
-        ].each do |icon, title, description| %>
+          ["Describe the need", "Create a supply project and enter the materials you need to buy."],
+          ["Group related materials", "Keep items that can go to the same type of supplier together."],
+          ["Review supplier records", "Check the directory for supplier categories, locations, and contact details."]
+        ].each_with_index do |(title, description), index| %>
           <li class="col">
             <div class="card card-body sagasu-home__step h-100 p-4 rounded-4">
-              <i class="fas fa-<%= icon %> sagasu-home__step-icon" aria-hidden="true"></i>
+              <span class="sagasu-home__step-icon" aria-hidden="true"><%= index + 1 %></span>
               <h3><%= title %></h3>
               <p class="mb-0"><%= description %></p>
             </div>
@@ -87,24 +93,24 @@
           <h2 id="home-trust">See what each supplier record contains.</h2>
         </div>
         <div class="col-lg-8">
-          <div class="row row-cols-1 row-cols-sm-2 g-3">
+          <ul class="sagasu-home__evidence list-unstyled mb-0" role="list">
             <% [
               ["tags", "Business activity", "Review the recorded category, description, and tags to assess fit."],
               ["map-marker-alt", "Location", "Check the supplier’s city and country. Confirm delivery coverage separately."],
               ["address-card", "Contact details", "Look for a primary email address or website before reaching out."],
               ["database", "Source and status", "Check the source system and whether the record is marked active."]
             ].each do |icon, title, description| %>
-              <div class="col">
-                <div class="card card-body sagasu-home__principle h-100 p-3 rounded-4 flex-row align-items-baseline gap-2 bg-white">
+              <li>
+                <div class="sagasu-home__principle d-flex align-items-baseline gap-3">
                   <i class="fas fa-<%= icon %>" aria-hidden="true"></i>
                   <div>
                     <h3><%= title %></h3>
                     <p class="mb-0"><%= description %></p>
                   </div>
                 </div>
-              </div>
+              </li>
             <% end %>
-          </div>
+          </ul>
         </div>
       </div>
     </div>
@@ -122,7 +128,7 @@
           ["clipboard-check", "Human approval and audit", "Have designated approvers review the bidder list and preserve the evidence and decisions for authorized audit."]
         ].each do |icon, title, description| %>
           <li class="col">
-            <div class="card card-body sagasu-home__step h-100 p-4 rounded-4">
+            <div class="sagasu-home__vision h-100 pt-3 pe-md-3">
               <i class="fas fa-<%= icon %> sagasu-home__step-icon" aria-hidden="true"></i>
               <h3><%= title %></h3>
               <p class="mb-0"><%= description %></p>
@@ -135,16 +141,44 @@
 
   <div class="container py-4">
     <section class="sagasu-home__cta" aria-labelledby="home-next">
-      <div>
-        <h2 id="home-next"><%= user_signed_in? ? "Return to your projects." : "Get started with Sagasu." %></h2>
-        <% if user_signed_in? %>
-          <%= link_to "My Projects", projects_path, class: "btn sagasu-home__accent mt-2" %>
-        <% else %>
-          <%= link_to new_user_registration_path, class: "btn sagasu-home__accent mt-2" do %>
-            Create an account <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
-          <% end %>
+      <h2 id="home-next"><%= user_signed_in? ? "Return to your projects." : "Get started with Sagasu." %></h2>
+      <% if user_signed_in? %>
+        <%= link_to "My Projects", projects_path, class: "btn sagasu-home__accent" %>
+      <% else %>
+        <%= link_to new_user_registration_path, class: "btn sagasu-home__accent" do %>
+          Create an account <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
         <% end %>
-      </div>
+      <% end %>
     </section>
   </div>
 </main>
+
+<footer class="sagasu-home__footer">
+  <nav class="container" aria-label="Footer">
+    <div class="row g-4">
+      <div class="col-sm-4">
+        <%= link_to "Sagasu", root_path, class: "sagasu-home__footer-brand" %>
+      </div>
+      <div class="col-6 col-sm-4">
+        <h2 class="h6">Explore</h2>
+        <ul class="list-unstyled mb-0">
+          <li><%= link_to "Case scenario", case_scenario_path %></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#trust-and-evidence">Trust &amp; evidence</a></li>
+          <li><a href="#product-vision">Product vision</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-sm-4">
+        <h2 class="h6">Help</h2>
+        <ul class="list-unstyled mb-0">
+          <% if user_signed_in? %>
+            <li><%= link_to "Account settings", edit_user_registration_path %></li>
+          <% else %>
+            <li><%= link_to "Log in", new_user_session_path %></li>
+            <li><%= link_to "Reset password", new_user_password_path %></li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</footer>
