@@ -33,24 +33,31 @@
     <% materials = materials_by_group.fetch(group.id, []) %>
     <% suggestions = suggestions_by_group.fetch(group.id, []) %>
     <% selected_ids = selected_by_group.fetch(group.id, []).map(&:supplier_id) %>
-    <section id="<%= dom_id(group, :supplier_search) %>" class="card bg-white rounded-4 mb-3" aria-labelledby="<%= dom_id(group, :suppliers_title) %>">
-      <div class="card-body p-3 p-md-4">
-        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
-          <div class="text-break">
-            <h3 id="<%= dom_id(group, :suppliers_title) %>" class="h5 mb-1"><%= group.title %></h3>
-            <p class="small text-body-secondary mb-0">
+    <details open id="<%= dom_id(group, :supplier_search) %>"
+             class="card bg-white rounded-4 mb-3 project-form-disclosure project-form-disclosure--chevron-only"
+             aria-labelledby="<%= dom_id(group, :suppliers_title) %>">
+      <summary class="p-3 p-md-4">
+        <h3 class="h5 d-flex justify-content-between align-items-center gap-3 mb-0">
+          <span class="text-break">
+            <span id="<%= dom_id(group, :suppliers_title) %>" class="d-block"><%= group.title %></span>
+            <span class="d-block small text-body-secondary fw-normal mt-1">
               <%= pluralize(materials.size, "material") %> · <%= pluralize(selected_ids.size, "supplier") %>
-            </p>
-          </div>
-          <% if can_manage_groups && materials.any? %>
+            </span>
+          </span>
+          <i class="fas fa-chevron-down small text-primary flex-shrink-0 project-form-disclosure__chevron" aria-hidden="true"></i>
+        </h3>
+      </summary>
+      <div class="card-body p-3 p-md-4 border-top">
+        <% if can_manage_groups && materials.any? %>
+          <div class="d-flex justify-content-end">
             <%= button_to suggest_suppliers_project_item_group_path(project, group),
                           method: :post, class: "btn btn-outline-ai", title: "Suggest suppliers",
                           aria: { label: "Suggest suppliers for #{group.title}" },
                           data: { turbo_submits_with: "Finding suppliers…" } do %>
               <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
             <% end %>
-          <% end %>
-        </div>
+          </div>
+        <% end %>
 
         <% if suggestions.empty? %>
           <p class="text-body-secondary mb-0 mt-3">
@@ -115,6 +122,6 @@
           <% end %>
         <% end %>
       </div>
-    </section>
+    </details>
   <% end %>
 </section>

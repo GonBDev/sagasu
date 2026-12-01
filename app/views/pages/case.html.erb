@@ -3,8 +3,8 @@
 <% scenes = "sagasu/site-assets/case/buyer-first-day.png" %>
 <% assignment_email = capture do %>
   <figure class="sagasu-case__email mb-0">
-    <figcaption class="small mb-2">Illustrative email · From my manager</figcaption>
-    <p class="h5">Materials for Kagoshima Harbor</p>
+    <figcaption class="small mb-2">Email · From my manager</figcaption>
+    <p class="h5">The Kagoshima Harbor Project</p>
     <blockquote class="mb-0">
       Please arrange the purchase of the materials for our next construction project, Kagoshima Harbor, for Mr. Takeshi in Engineering. The budget is US$2 million. The material list is attached.
     </blockquote>
@@ -135,13 +135,13 @@
               </thead>
               <tbody>
                 <% [
-                  ["Red facing bricks, 215 × 102 × 65", "50,000", "pcs"],
-                  ["Class B engineering bricks", "8,000", "pcs"],
-                  ["M4 mortar mix", "300", "bags"],
-                  ["Portland cement, 25 kg", "400", "bags"],
-                  ["D13 SD345 rebar", "40", "t"],
-                  ["Glass wool insulation, 100 mm", "1,200", "m²"]
-                ].each do |material, quantity, unit| %>
+                    ["Steel reinforcing bars", "450", "t"],
+                    ["Electrical protection pipes", "12,000", "m"],
+                    ["Steel anchor bolts", "5,000", "pcs"],
+                    ["Electrical distribution panels", "30", "pcs"],
+                    ["Steel reinforcement mesh", "15,000", "m²"],
+                    ["Electrical cable trays", "8,000", "m"]
+                  ].each do |material, quantity, unit| %>
                   <tr>
                     <th scope="row"><%= material %></th>
                     <td class="text-end"><%= quantity %></td>

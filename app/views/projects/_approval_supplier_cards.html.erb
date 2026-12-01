@@ -1,0 +1,165 @@
+<section class="approval-workspace" aria-labelledby="review-and-comments-title">
+  <h2 id="review-and-comments-title" class="h4 mb-3">Review and Comments</h2>
+
+  <% if suppliers.empty? %>
+    <p class="card bg-white rounded-4 p-3 mb-0 text-body-secondary">No suppliers to review.</p>
+  <% end %>
+
+  <% suppliers.each do |supplier_id, entries| %>
+    <% name = entries.first.fetch("name") %>
+    <% form_id = "approval-comment-#{supplier_id}" %>
+    <% failed_comment = attempted_comment&.supplier_id == supplier_id ? attempted_comment : nil %>
+    <article id="approval-supplier-<%= supplier_id %>" class="card bg-white rounded-4 mb-3" aria-labelledby="approval-supplier-title-<%= supplier_id %>">
+      <div class="card-body p-3 p-md-4">
+        <header class="d-flex justify-content-between align-items-start gap-2 mb-3">
+          <div class="text-break">
+            <h3 id="approval-supplier-title-<%= supplier_id %>" class="h5 mb-1">
+              <%= link_to name, supplier_path(supplier_id), target: "_blank", rel: "noopener noreferrer",
+                          aria: { label: "#{name} (opens in a new tab)" } %>
+            </h3>
+            <p class="small text-body-secondary mb-0"><%= pluralize(entries.size, "group") %></p>
+          </div>
+          <% if can_comment || can_remove %>
+            <div class="d-flex gap-2 flex-shrink-0">
+              <% if can_comment %>
+                <button type="button" class="btn btn-outline-primary approval-workspace__action" title="Add comment"
+                        aria-label="Add comment for <%= name %>" aria-expanded="<%= failed_comment.present? %>"
+                        aria-controls="<%= form_id %>" data-bs-toggle="collapse" data-bs-target="#<%= form_id %>">
+                  <i class="fa-solid fa-comment" aria-hidden="true"></i>
+                </button>
+              <% end %>
+              <% if can_remove %>
+                <%= button_to remove_bidder_list_approval_supplier_project_path(project, supplier_id: supplier_id),
+                              method: :patch, class: "btn btn-outline-danger approval-workspace__action",
+                              title: "Remove supplier from draft", aria: { label: "Remove #{name} from draft" },
+                              form: { data: { turbo_confirm: "Remove #{name} from every group in this draft?" } } do %>
+                  <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                <% end %>
+              <% end %>
+            </div>
+          <% end %>
+        </header>
+
+        <div class="approval-workspace__rationale">
+          <h4 class="h6"><i class="fa-solid fa-wand-magic-sparkles me-1" aria-hidden="true"></i> AI rationale</h4>
+          <dl class="mb-0">
+            <% entries.each do |entry| %>
+              <div class="text-break">
+                <dt><%= entry.fetch("group_title") %></dt>
+                <dd class="mb-0"><%= entry["ai_reason"].presence || "No AI rationale recorded." %></dd>
+              </div>
+            <% end %>
+          </dl>
+        </div>
+
+        <% general_comments = @general_supplier_comments.fetch(supplier_id, []) %>
+        <% if general_comments.any? %>
+          <details id="general-comments-<%= supplier_id %>" class="project-form-disclosure project-form-disclosure--chevron-only border-top mt-3 pt-3">
+            <summary class="d-flex flex-wrap align-items-center gap-2">
+              <span class="h6 mb-0">General Comments</span>
+              <span class="small text-body-secondary"><%= pluralize(general_comments.size, "comment") %></span>
+              <span class="d-flex flex-wrap gap-1" aria-hidden="true">
+                <% general_comments.map(&:user).uniq(&:id).each do |author| %>
+                  <% if author.avatar.attached? %>
+                    <%= image_tag author.avatar, class: "approval-workspace__avatar approval-workspace__avatar--small object-fit-cover",
+                                  width: 24, height: 24, alt: "", title: author.name.presence || author.email, loading: "lazy" %>
+                  <% else %>
+                    <span class="approval-workspace__avatar approval-workspace__avatar--small" title="<%= author.name.presence || author.email %>"><%= account_initials(author) %></span>
+                  <% end %>
+                <% end %>
+              </span>
+              <i class="fas fa-chevron-down small ms-auto project-form-disclosure__chevron" aria-hidden="true"></i>
+            </summary>
+            <% general_comments.each do |comment| %>
+              <div class="border-top pt-3 mt-3 text-break">
+                <strong><%= comment.user.name.presence || comment.user.email %></strong>
+                <time class="small text-body-secondary ms-1" datetime="<%= comment.created_at.iso8601 %>"><%= l(comment.created_at.to_date, format: :long) %></time>
+                <%= simple_format(h(comment.comment), class: "mt-2 mb-0") %>
+              </div>
+            <% end %>
+          </details>
+        <% end %>
+
+        <div class="mt-3">
+          <h4 class="h6">Project Comments</h4>
+          <% comments = comments_by_supplier.fetch(supplier_id, []) %>
+          <% if comments.empty? %>
+            <p class="small text-body-secondary mb-0">No project comments yet.</p>
+          <% end %>
+          <% comments.each do |comment| %>
+            <% author = comment.user %>
+            <div class="border-top pt-3 mt-3 text-break">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <% if author.avatar.attached? %>
+                  <%= image_tag author.avatar, class: "approval-workspace__avatar object-fit-cover", width: 36, height: 36, alt: "", loading: "lazy" %>
+                <% else %>
+                  <span class="approval-workspace__avatar" aria-hidden="true"><%= account_initials(author) %></span>
+                <% end %>
+                <div>
+                  <strong class="d-block"><%= author.name.presence || author.email %></strong>
+                  <time class="small text-body-secondary" datetime="<%= comment.created_at.iso8601 %>"><%= l(comment.created_at.to_date, format: :long) %></time>
+                </div>
+              </div>
+              <% edit_form_id = "approval-comment-edit-#{comment.id}" %>
+              <% return_path = bidder_list_approval_project_path(project, anchor: "approval-supplier-#{supplier_id}") %>
+              <div class="d-flex align-items-start gap-3">
+                <%= simple_format(h(comment.comment), class: "flex-grow-1 mb-0") %>
+                <% if policy(comment).update? || policy(comment).destroy? %>
+                  <button type="button" class="btn btn-outline-primary approval-workspace__action flex-shrink-0 ms-auto"
+                          title="Edit project comment" aria-label="Edit project comment"
+                          aria-expanded="false" aria-controls="<%= edit_form_id %>"
+                          data-bs-toggle="collapse" data-bs-target="#<%= edit_form_id %>">
+                    <i class="fas fa-pen" aria-hidden="true"></i>
+                  </button>
+                <% end %>
+              </div>
+              <% if policy(comment).update? || policy(comment).destroy? %>
+                <div id="<%= edit_form_id %>" class="collapse">
+                  <%= form_with url: supplier_review_path(supplier_id, comment), method: :patch,
+                                scope: :review, class: "border-top pt-3 mt-3" do |form| %>
+                    <% edit_input_id = "#{edit_form_id}-body" %>
+                    <%= hidden_field_tag :return_to, return_path %>
+                    <% if policy(comment).update? %>
+                      <%= form.label :comment, "Edit comment", for: edit_input_id, class: "form-label" %>
+                      <%= form.text_area :comment, id: edit_input_id, value: comment.comment,
+                                         rows: 3, required: true, class: "form-control" %>
+                    <% end %>
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                      <% if policy(comment).update? %>
+                        <%= form.submit "Save changes", class: "btn btn-primary" %>
+                      <% end %>
+                      <% if policy(comment).destroy? %>
+                        <%= link_to "Delete", supplier_review_path(supplier_id, comment, return_to: return_path),
+                                    class: "btn btn-outline-danger", data: {
+                                      turbo_method: :delete,
+                                      turbo_confirm: "Permanently delete this project comment?"
+                                    } %>
+                      <% end %>
+                    </div>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+
+        <% if can_comment %>
+          <div id="<%= form_id %>" class="<%= class_names('collapse', 'show' => failed_comment.present?) %>">
+            <%= form_with url: bidder_list_approval_comment_project_path(project, supplier_id: supplier_id),
+                          class: "border-top pt-3 mt-3" do |form| %>
+              <% input_id = "#{form_id}-body" %>
+              <%= form.label :comment, "Comment for #{name}", for: input_id, class: "form-label" %>
+              <%= form.text_area :comment, id: input_id, value: failed_comment&.comment, rows: 3, required: true,
+                                class: class_names('form-control', 'is-invalid' => failed_comment.present?),
+                                aria: (failed_comment ? { describedby: "#{input_id}-error" } : {}) %>
+              <% if failed_comment %>
+                <p id="<%= input_id %>-error" class="invalid-feedback"><%= failed_comment.errors.full_messages.to_sentence %></p>
+              <% end %>
+              <%= form.submit "Add project comment", class: "btn btn-primary mt-2" %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </article>
+  <% end %>
+</section>

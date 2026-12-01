@@ -14,6 +14,8 @@ class BidderListVersionsController < ApplicationController
       raise Pundit::NotAuthorizedError
     end
     authorize @project, :approval_workspace?
+    @version_comments = @version.reviews.visibility_project.includes(:supplier, user: { avatar_attachment: :blob })
+                                .order(:supplier_id, :created_at, :id).group_by(&:supplier)
     return unless full_access
 
     versions = @project.bidder_list_versions
@@ -47,13 +49,8 @@ class BidderListVersionsController < ApplicationController
                          alert: "Select at least one supplier before saving a bidder list.", status: :see_other
     end
 
-    respond_to do |format|
-      format.turbo_stream { render turbo_stream: turbo_stream.refresh(request_id: nil, method: :morph, scroll: :preserve) }
-      format.html do
-        redirect_to bidder_list_suppliers_project_path(@project),
-                    notice: "Bidder list version #{version.version_number} saved.", status: :see_other
-      end
-    end
+    redirect_to bidder_list_suppliers_project_path(@project, anchor: "bidder-list-steps"),
+                notice: "Bidder list version #{version.version_number} saved.", status: :see_other
   end
 
   private

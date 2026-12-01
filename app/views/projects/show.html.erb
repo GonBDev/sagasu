@@ -76,9 +76,15 @@
 
   <% active_step = request.path_parameters.fetch(:workspace_step, "materials") %>
   <% workflow_steps = [] %>
+  <% workflow_completion = {} %>
   <% if can_open_workspace %>
     <% grouped_count = @items.size - ungrouped_materials.size %>
     <% selected_count = GroupSupplier.where(item_group_id: groups.map(&:id), selected: true).distinct.count(:supplier_id) %>
+    <% workflow_completion = {
+      "materials" => @items.any? && groups.any?,
+      "groups" => ungrouped_materials.empty?,
+      "suppliers" => @bidder_list_saved
+    } %>
     <% workflow_steps = [
       [1, "materials", "Materials", bidder_list_materials_project_path(@project), pluralize(@items.size, "material")],
       [2, "groups", "Groups", bidder_list_groups_project_path(@project), "#{grouped_count} of #{@items.size} grouped"],
@@ -87,19 +93,20 @@
   <% end %>
   <% approval_summary = { "draft" => "Not submitted", "pending_approval" => "Awaiting review",
                           "returned" => "Returned", "approved" => "Approved" }.fetch(@project.status) %>
-  <% workflow_steps << [4, "approval", "Approval", bidder_list_approval_project_path(@project), approval_summary] %>
+  <% workflow_steps << [4, "approval", "Review & Approval", bidder_list_approval_project_path(@project), approval_summary] %>
 
   <%= turbo_frame_tag "project-workspace", target: "_top", class: "d-block" do %>
-    <nav aria-label="Bidder list steps" class="mb-4">
+    <nav id="bidder-list-steps" aria-label="Bidder list steps" class="mb-4">
       <ol class="rfq-workflow list-unstyled mb-0" role="list">
         <% workflow_steps.each do |number, key, label, path, summary| %>
           <% approved_step = key == "approval" && @project.approved? %>
+          <% completed_step = approved_step || workflow_completion.fetch(key, false) %>
           <li class="rfq-workflow__step">
             <%= link_to path, class: "rfq-workflow__link", aria: { current: ("step" if active_step == key) },
                         data: { turbo_frame: "project-workspace", turbo_action: "advance" },
                         autofocus: turbo_frame_request_id == "project-workspace" && active_step == key do %>
-              <span class="<%= class_names('rfq-workflow__marker', 'rfq-workflow__marker--approved' => approved_step) %>" aria-hidden="true">
-                <% if approved_step %>
+              <span class="<%= class_names('rfq-workflow__marker', 'rfq-workflow__marker--approved' => completed_step) %>" aria-hidden="true">
+                <% if completed_step %>
                   <i class="fas fa-check"></i>
                 <% else %>
                   <%= number %>
@@ -118,36 +125,22 @@
     <div class="row g-4 align-items-start">
       <% if active_step == "approval" %>
         <div class="col-lg-8">
-          <%= render "projects/approval", project: @project, review_state: @review_state,
-                                          can_submit: policy(@project).submit_approval?, can_open_suppliers: can_open_workspace,
-                                          submission_version: @submission_version, submission_outdated: @submission_outdated,
-                                          eligible_approvers: @eligible_approvers %>
+          <%= link_to "Go to approval summary", "#bidder-list-summary-title", class: "d-inline-block d-lg-none mb-3",
+                      data: { turbo: false } %>
+          <%= render "projects/approval_supplier_cards", project: @project, suppliers: @approval_suppliers,
+                         comments_by_supplier: @approval_comments, attempted_comment: @approval_comment,
+                         can_comment: @can_add_approval_comment, can_remove: @can_remove_approval_supplier %>
+          <% if @supplier_invitations || @supplier_invitation_error %>
+            <%= render "projects/supplier_invitations", invitations: @supplier_invitations,
+                       template_error: @supplier_invitation_error, version: @review_state.bidder_list_version %>
+          <% end %>
         </div>
         <aside class="col-lg-4 project-workspace-sidebar" aria-labelledby="bidder-list-summary-title">
-          <div class="card bg-white rounded-4">
-            <div class="card-body p-3 p-md-4">
-              <h2 id="bidder-list-summary-title" class="h5">Bidder list summary</h2>
-              <% if @bidder_list_summary_version %>
-                <% suppliers = @bidder_list_summary_version.snapshot.fetch("groups", []).flat_map { |group| group.fetch("suppliers", []) } %>
-                <% supplier_groups = suppliers.group_by { |supplier| supplier.fetch("id") }.values.sort_by { |entries| entries.first.fetch("name").downcase } %>
-                <p class="small text-body-secondary mb-2">Version <%= @bidder_list_summary_version.version_number %></p>
-                <% if supplier_groups.any? %>
-                  <dl class="mb-0">
-                    <% supplier_groups.each do |entries| %>
-                      <div class="d-flex justify-content-between align-items-baseline gap-2 border-top py-2">
-                        <dt class="text-break"><%= entries.first.fetch("name") %></dt>
-                        <dd class="small text-body-secondary text-nowrap mb-0"><%= pluralize(entries.size, "group") %></dd>
-                      </div>
-                    <% end %>
-                  </dl>
-                <% else %>
-                  <p class="text-body-secondary mb-0">No suppliers in this version.</p>
-                <% end %>
-              <% else %>
-                <p class="text-body-secondary mb-0">No bidder list version to summarize.</p>
-              <% end %>
-            </div>
-          </div>
+          <%= render "projects/approval", project: @project, review_state: @review_state,
+                      can_submit: policy(@project).submit_approval?, can_open_suppliers: can_open_workspace,
+                      submission_version: @submission_version, submission_outdated: @submission_outdated,
+                      eligible_approvers: @eligible_approvers, summary_version: @bidder_list_summary_version,
+                      saved_suppliers: @saved_approval_suppliers %>
         </aside>
       <% elsif active_step == "groups" %>
         <section class="col-lg-8" aria-labelledby="material-groups-title">
@@ -209,7 +202,12 @@
         <aside class="col-lg-4 project-workspace-sidebar" aria-labelledby="draft-bidder-list-title">
           <div class="card bg-white rounded-4">
             <div class="card-body p-3 p-md-4">
-              <h2 id="draft-bidder-list-title" class="h5">Draft bidder list</h2>
+              <h2 id="draft-bidder-list-title" class="h5 d-flex flex-wrap align-items-center gap-2">
+                Draft bidder list
+                <% if @latest_bidder_list_version && !@bidder_list_unsaved %>
+                  <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Saved</span>
+                <% end %>
+              </h2>
               <% if @latest_bidder_list_version %>
                 <div class="mb-3 small" role="status">
                   <span class="fw-semibold">Saved version <%= @latest_bidder_list_version.version_number %></span>
@@ -250,7 +248,7 @@
               <% end %>
               <% if can_manage_groups && @selected_suppliers_by_group.any? %>
                 <%= button_to "Save bidder list", project_bidder_list_versions_path(@project), method: :post,
-                              class: "btn btn-primary mt-3", data: { turbo_submits_with: "Saving…" } %>
+                              class: "btn btn-primary mt-3", form: { data: { turbo: false } } %>
               <% end %>
             </div>
           </div>

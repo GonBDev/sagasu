@@ -10,15 +10,28 @@
   </summary>
   <div class="card-body px-3 px-md-4 pb-3 pb-md-4 pt-0">
 
-    <%= form_with url: preview_import_project_items_path(project), method: :post, data: { turbo: false } do |form| %>
-      <%= form.label :materials_text, "Material list", class: "form-label fw-semibold" %>
+    <% if local_assigns[:form] %>
+      <%= label_tag :materials_text, "Material list", class: "form-label fw-semibold" %>
       <p id="material-import-format" class="small text-body-secondary mb-2">
         One material per line. Use <strong>description; quantity; unit</strong>.
       </p>
-      <%= form.text_area :materials_text, value: pasted_text, rows: 6, required: true, class: "form-control font-monospace",
-                         placeholder: "Facing bricks, red; 50000; pcs\nMortar mix M4; 300; bag",
-                         aria: { describedby: "material-import-format" } %>
-      <%= form.submit "Review import", class: "btn btn-outline-primary mt-3" %>
+      <%= text_area_tag :materials_text, pasted_text, rows: 6, class: "form-control font-monospace",
+                        placeholder: "Facing bricks, red; 50000; pcs\nMortar mix M4; 300; bag",
+                        aria: { describedby: "material-import-format material-import-save-help" } %>
+      <p id="material-import-save-help" class="small text-body-secondary mt-2 mb-0">
+        Optional. Materials will be imported when you save the draft.
+      </p>
+    <% else %>
+      <%= form_with url: preview_import_project_items_path(project), method: :post, data: { turbo: false } do |form| %>
+        <%= form.label :materials_text, "Material list", class: "form-label fw-semibold" %>
+        <p id="material-import-format" class="small text-body-secondary mb-2">
+          One material per line. Use <strong>description; quantity; unit</strong>.
+        </p>
+        <%= form.text_area :materials_text, value: pasted_text, rows: 6, required: true, class: "form-control font-monospace",
+                           placeholder: "Facing bricks, red; 50000; pcs\nMortar mix M4; 300; bag",
+                           aria: { describedby: "material-import-format" } %>
+        <%= form.submit "Review import", class: "btn btn-outline-primary mt-3" %>
+      <% end %>
     <% end %>
 
     <% if result&.errors&.any? %>
@@ -30,7 +43,7 @@
           <% end %>
         </ul>
       </div>
-    <% elsif result&.valid? && token.present? %>
+    <% elsif !local_assigns[:form] && result&.valid? && token.present? %>
       <div class="border-top mt-4 pt-3">
         <h3 class="h6">Review <%= pluralize(result.rows.size, "material") %></h3>
         <ul class="list-group list-group-flush mb-3">
