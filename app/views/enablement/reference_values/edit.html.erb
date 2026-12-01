@@ -1,0 +1,7 @@
+<main class="settings-shell">
+  <%= render "shared/settings_sidebar", active: :enablement %>
+  <div class="settings-shell__content enablement-center">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><%= link_to "Settings", settings_path %></li><li class="breadcrumb-item"><%= link_to "Enablement Center", enablement_root_path %></li><li class="breadcrumb-item"><%= link_to @reference_list.name, enablement_reference_list_path(@reference_list) %></li><li class="breadcrumb-item active" aria-current="page">Edit <%= @reference_value.code %></li></ol></nav>
+    <div class="enablement-form"><h1 class="h3 mb-4">Edit <%= @reference_value.code %></h1><%= render "form", reference_list: @reference_list, reference_value: @reference_value %></div>
+  </div>
+</main>

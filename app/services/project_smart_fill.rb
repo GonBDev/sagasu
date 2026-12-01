@@ -13,7 +13,7 @@ class ProjectSmartFill
     erp_rfq: the exact ERP or RFQ reference. Do not use unrelated order or invoice numbers.
     scope: a concise description of what the buyer needs to source.
     client_name: the named client. client_area: the named department, business unit, or work area.
-    budget_currency: an unambiguous currency among #{Project::BUDGET_CURRENCIES.join(', ')}. Do not guess from a bare dollar sign.
+    budget_currency: an unambiguous currency from the allowed list supplied below. Do not guess from a bare dollar sign.
     budget_amount: an explicitly stated project budget as a decimal string without currency symbols or thousands separators. Do not use quotes, unit prices, or unrelated totals.
     buyer_comment: additional procurement notes or constraints explicitly stated in the source. Omit greetings, signatures, and unrelated contact details.
     materials_text: the explicitly stated material list. Return null when there is no reliable material list. Put exactly one material on each line using description; quantity; unit. Use semicolons as the only field separators. Do not add a heading, bullets, Markdown, code fences, explanations, or blank lines. Keep descriptive commas inside descriptions and preserve stated units such as pcs or m². Quantities may use correctly grouped thousands separators and must not include currency symbols.
@@ -34,14 +34,16 @@ class ProjectSmartFill
     raise InvalidInput, "Paste an email or request to fill the form." if @text.blank?
     raise InvalidInput, "Keep the pasted text under #{MAX_INPUT_LENGTH} characters." if @text.length > MAX_INPUT_LENGTH
 
-    content = AiClient.chat.with_instructions(INSTRUCTIONS).with_schema(SCHEMA).ask(@text).content
+    allowed_currencies = Project.active_budget_currencies.pluck(:code)
+    instructions = "#{INSTRUCTIONS}\nAllowed budget currencies: #{allowed_currencies.join(', ')}."
+    content = AiClient.chat.with_instructions(instructions).with_schema(SCHEMA).ask(@text).content
     raise InvalidResponse unless content.is_a?(Hash)
 
     content.slice(*FIELDS).filter_map do |field, value|
       next unless value.is_a?(String) && value.present? && value.length <= MAX_INPUT_LENGTH && !value.include?("\0")
 
       value = value.strip
-      next if field == "budget_currency" && !Project::BUDGET_CURRENCIES.include?(value)
+      next if field == "budget_currency" && !allowed_currencies.include?(value)
       next if field == "budget_amount" && !value.match?(/\A\d+(?:\.\d+)?\z/)
       next if field == "materials_text" && !MaterialImport.parse(value).valid?
 

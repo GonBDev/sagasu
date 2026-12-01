@@ -1,6 +1,7 @@
 <% editing = @project.persisted? %>
-<% currencies = Project::BUDGET_CURRENCIES %>
-<% currencies |= [@project.budget_currency_in_database].compact_blank if editing %>
+<% currencies = Project.active_budget_currencies.map { |currency| ["#{currency.code} — #{currency.label}", currency.code] } %>
+<% current_currency = @project.budget_currency_in_database if editing %>
+<% currencies << ["#{current_currency} — current value", current_currency] if current_currency.present? && currencies.none? { |_, code| code == current_currency } %>
 
 <main class="container py-4 py-md-5">
   <div class="row justify-content-center">

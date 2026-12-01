@@ -1,46 +1,10 @@
-<aside class="col-lg-4" aria-label="Conversations">
-  <div class="card bg-white rounded-4 mb-3">
-    <div class="card-body">
-      <%= link_to messages_path, class: "d-block fw-semibold mb-2", aria: { current: ("page" if current_page?(messages_path)) } do %>
-        <i class="fas fa-robot" aria-hidden="true"></i> Sagasu Bot
-      <% end %>
-      <%= button_to "Me · Personal notes", notes_chats_path, method: :post, class: "btn btn-outline-primary btn-sm" %>
-    </div>
-  </div>
-
-  <div class="card bg-white rounded-4 mb-3">
-    <div class="card-body">
-      <h2 class="h5">New conversation</h2>
-      <%= form_with url: chats_path, method: :post do |form| %>
-        <%= form.label :recipient_email, "Recipient email", class: "form-label" %>
-        <%= form.email_field :recipient_email, required: true, class: "form-control mb-2" %>
-        <%= form.submit "Open conversation", class: "btn btn-primary btn-sm" %>
-      <% end %>
-    </div>
-  </div>
-
-  <div class="card bg-white rounded-4">
-    <div class="card-body">
-      <h2 class="h5">Conversations</h2>
-      <% if @chats.empty? %>
-        <p class="text-body-secondary mb-0">No conversations yet.</p>
-      <% else %>
-        <ul class="list-group list-group-flush">
-          <% @chats.each do |chat| %>
-            <% partner = chat.other_participant(current_user) %>
-            <% unread = @unread_counts.fetch(chat.id, 0) %>
-            <li class="list-group-item px-0">
-              <%= link_to chat_path(chat), class: "d-flex align-items-center justify-content-between gap-2 text-break",
-                          data: { turbo_prefetch: false }, aria: { current: ("page" if chat == @chat) } do %>
-                <span><%= chat.notes? ? "Me" : (partner.name.presence || partner.email) %></span>
-                <% if unread.positive? %>
-                  <span class="badge rounded-pill text-bg-primary"><%= unread %><span class="visually-hidden"> unread</span></span>
-                <% end %>
-              <% end %>
-            </li>
-          <% end %>
-        </ul>
-      <% end %>
-    </div>
+<aside class="messages-sidebar <%= 'd-none d-lg-flex' if local_assigns[:detail] %>" aria-label="Conversations">
+  <%= link_to messages_path(view: "new"), class: "btn btn-primary messages-sidebar__new" do %><i class="fas fa-pen-to-square" aria-hidden="true"></i> New conversation<% end %>
+  <nav class="messages-sidebar__pinned" aria-label="Pinned conversations">
+    <%= link_to messages_path, class: "message-thread message-thread--bot #{'is-active' if !local_assigns[:detail] && !@directory_open}" do %><span class="message-avatar message-avatar--bot"><i class="fas fa-robot" aria-hidden="true"></i></span><span class="message-thread__body"><span><strong>Sagasu Bot</strong> <span class="message-ai-label">AI</span></span><span class="message-thread__preview">Purchasing tasks and assistance</span></span><% end %>
+    <%= button_to notes_chats_path, method: :post, class: "message-thread message-thread--button" do %><%= render "shared/user_avatar", user: current_user, size: 44 %><span class="message-thread__body"><strong>Personal notes</strong><span class="message-thread__preview">Private notes visible only to you</span></span><% end %>
+  </nav>
+  <div class="messages-sidebar__section"><p class="messages-sidebar__label">Conversations</p>
+    <% if @chats.empty? %><p class="text-body-secondary small px-3">No conversations yet.</p><% else %><% @chats.each do |chat| %><%= render "chats/conversation_row", chat: chat %><% end %><% end %>
   </div>
 </aside>

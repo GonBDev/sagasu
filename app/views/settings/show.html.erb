@@ -1,0 +1,36 @@
+<main class="settings-page">
+  <div class="container py-4 py-md-5">
+    <header class="mb-4">
+      <h1 class="mb-2">Settings</h1>
+      <p class="settings-page__lead mb-0">Manage your organization's configuration and user access.</p>
+    </header>
+
+    <div class="row g-3">
+      <div class="col-12 col-md-6">
+        <article class="settings-module-card h-100">
+          <i class="fas fa-sliders settings-module-card__icon" aria-hidden="true"></i>
+          <div>
+            <h2 class="h4">Enablement Center</h2>
+            <p>Manage business configuration, reference data and purchasing standards.</p>
+            <p class="settings-module-card__meta"><i class="fas fa-list" aria-hidden="true"></i> <%= pluralize(@configuration_list_count, "configuration list") %></p>
+          </div>
+          <%= link_to enablement_root_path, class: "btn btn-primary align-self-start" do %>
+            Open Enablement Center <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i>
+          <% end %>
+        </article>
+      </div>
+      <div class="col-12 col-md-6">
+        <article class="settings-module-card h-100">
+          <i class="fas fa-users settings-module-card__icon" aria-hidden="true"></i>
+          <div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h2 class="h4 mb-0">Users Management</h2>
+              <span class="settings-status settings-status--neutral">Coming soon</span>
+            </div>
+            <p class="mt-2">Manage users, role assignments and organizational access.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</main>

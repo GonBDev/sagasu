@@ -1,0 +1,30 @@
+<main class="settings-shell">
+  <%= render "shared/settings_sidebar", active: :enablement %>
+  <div class="settings-shell__content enablement-center">
+    <header class="mb-4">
+      <h1 class="mb-2">Sagasu | Enablement Center</h1>
+      <p class="settings-page__lead mb-0">Maintain the approved reference data used by purchasing workflows.</p>
+    </header>
+    <section class="enablement-info" aria-label="How preferred values work">
+      <i class="fas fa-circle-info" aria-hidden="true"></i>
+      <div><strong>Preferred values appear first in selection lists.</strong><p class="mb-0">Use preferred values to show the most relevant options at the top of currencies and units of measure.</p></div>
+    </section>
+    <div class="enablement-list mt-4">
+      <% @reference_lists.each do |reference_list| %>
+        <% active_count = reference_list.reference_values.count(&:active?) %>
+        <% inactive_count = reference_list.reference_values.size - active_count %>
+        <article class="enablement-list__card">
+          <div class="enablement-list__identity">
+            <i class="fas <%= reference_list.code == ReferenceList::CURRENCIES ? 'fa-coins' : 'fa-cube' %> enablement-list__icon" aria-hidden="true"></i>
+            <div><h2 class="h4 mb-1"><%= reference_list.name %></h2><p class="mb-0"><%= reference_list.description %></p></div>
+          </div>
+          <div class="enablement-list__counts" aria-label="Value counts">
+            <span class="settings-status settings-status--active"><i class="fas fa-circle-check" aria-hidden="true"></i> <%= active_count %> active</span>
+            <span class="settings-status settings-status--neutral"><i class="fas fa-circle-minus" aria-hidden="true"></i> <%= inactive_count %> inactive</span>
+          </div>
+          <%= link_to enablement_reference_list_path(reference_list), class: "btn btn-primary enablement-list__action" do %>Manage values <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i><% end %>
+        </article>
+      <% end %>
+    </div>
+  </div>
+</main>
