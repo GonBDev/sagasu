@@ -1,0 +1,541 @@
+projects:
+- slug: shinagawa-station-canopy
+  buyer_email: buyer01@sagasu.ai
+  erp_rfq: DEMO-RFQ-021
+  title: Shinagawa station entrance canopy
+  scope: Source structural steel, glazing, roof panels and erection services for a
+    pedestrian entrance canopy; coordinate work with station operating hours.
+  client_name: Shinagawa Transit Facilities
+  client_area: Steel and Glazing
+  budget_amount: 32000000
+  budget_currency: JPY
+  materials:
+  - erp_material: DEMO-MAT-001
+    description: Structural steel sections
+    quantity: 2500
+    unit_of_measure: kg
+  - erp_material: DEMO-MAT-002
+    description: Laminated safety glass panels
+    quantity: 45
+    unit_of_measure: units
+  - erp_material: DEMO-MAT-003
+    description: Aluminium roof panels
+    quantity: 180
+    unit_of_measure: m²
+  - erp_material: DEMO-MAT-004
+    description: Canopy anchor bolts
+    quantity: 320
+    unit_of_measure: units
+- slug: funabashi-cold-storage
+  buyer_email: buyer01@sagasu.ai
+  erp_rfq: DEMO-RFQ-022
+  title: Funabashi cold storage extension
+  scope: Source insulated panels, cold-room doors, refrigeration equipment and installation
+    for a warehouse extension.
+  client_name: Funabashi Cold Chain Hub
+  client_area: Refrigeration and Envelope
+  budget_amount: 46500000
+  budget_currency: JPY
+  materials:
+  - erp_material: DEMO-MAT-001
+    description: Insulated sandwich panels
+    quantity: 420
+    unit_of_measure: m²
+  - erp_material: DEMO-MAT-002
+    description: Cold-room sliding doors
+    quantity: 4
+    unit_of_measure: units
+  - erp_material: DEMO-MAT-003
+    description: Industrial refrigeration units
+    quantity: 3
+    unit_of_measure: units
+  - erp_material: DEMO-MAT-004
+    description: Vapour barrier rolls
+    quantity: 18
+    unit_of_measure: rolls
+- slug: mitaka-nursery-renovation
+  buyer_email: buyer01@sagasu.ai
+  erp_rfq: DEMO-RFQ-023
+  title: Mitaka nursery classroom renovation
+  scope: Purchase resilient flooring, acoustic ceilings, washable finishes and child-safe
+    joinery with installation during closure.
+  client_name: Mitaka Childcare Facilities
+  client_area: Interior Works
+  budget_amount: 9800000
+  budget_currency: JPY
+  materials:
+  - erp_material: DEMO-MAT-001
+    description: Resilient vinyl flooring
+    quantity: 680
+    unit_of_measure: m²
+  - erp_material: DEMO-MAT-002
+    description: Acoustic ceiling panels
+    quantity: 240
+    unit_of_measure: m²
+  - erp_material: DEMO-MAT-003
+    description: Washable wall finish
+    quantity: 95
+    unit_of_measure: buckets
+  - erp_material: DEMO-MAT-004
+    description: Child-safe cabinet sets
+    quantity: 18
+    unit_of_measure: sets
+- slug: utsunomiya-factory-foundations
+  buyer_email: buyer01@sagasu.ai
+  erp_rfq: DEMO-RFQ-024
+  title: Utsunomiya production line foundations
+  scope: Procure concrete, reinforcement, anchor assemblies and foundation construction
+    services for industrial machinery; include survey and testing.
+  client_name: Utsunomiya Production Expansion
+  client_area: Civil Works
+  budget_amount: 27500000
+  budget_currency: JPY
+  materials:
+  - erp_material: DEMO-MAT-001
+    description: Ready-mix concrete
+    quantity: 120
+    unit_of_measure: m³
+  - erp_material: DEMO-MAT-002
+    description: Reinforcing steel bars
+    quantity: 8500
+    unit_of_measure: kg
+  - erp_material: DEMO-MAT-003
+    description: Anchor bolt assemblies
+    quantity: 48
+    unit_of_measure: sets
+  - erp_material: DEMO-MAT-004
+    description: Foundation formwork panels
+    quantity: 160
+    unit_of_measure: m²
+- slug: kashiwa-hospital-power
+  buyer_email: buyer01@sagasu.ai
+  erp_rfq: DEMO-RFQ-025
+  title: Kashiwa hospital emergency power upgrade
+  scope: Source standby power equipment, switchboards, cabling and installation with
+    staged commissioning to maintain hospital operations.
+  client_name: Kashiwa Medical Facilities
+  client_area: Electrical Works
+  budget_amount: 54000000
+  budget_currency: JPY
+  materials:
+  - erp_material: DEMO-MAT-001
+    description: Emergency diesel generator
+    quantity: 2
+    unit_of_measure: units
+  - erp_material: DEMO-MAT-002
+    description: Main switchboards
+    quantity: 4
+    unit_of_measure: units
+  - erp_material: DEMO-MAT-003
+    description: Power cables
+    quantity: 1800
+    unit_of_measure: m
+  - erp_material: DEMO-MAT-004
+    description: Automatic transfer switches
+    quantity: 3
+    unit_of_measure: units
+- slug: kamakura-library-timber
+  buyer_email: buyer01@sagasu.ai
+  erp_rfq: DEMO-RFQ-026
+  title: Kamakura library timber extension
+  scope: Procure engineered timber, connectors, external cladding and carpentry services
+    for a reading-room extension.
+  client_name: Kamakura Reading Center
+  client_area: Timber Construction
+  budget_amount: 23800000
+  budget_currency: JPY
+  materials:
+  - erp_material: DEMO-MAT-001
+    description: Engineered timber beams
+    quantity: 85
+    unit_of_measure: m³
+  - erp_material: DEMO-MAT-002
+    description: Structural timber connectors
+    quantity: 260
+    unit_of_measure: units
+  - erp_material: DEMO-MAT-003
+    description: Timber exterior cladding
+    quantity: 310
+    unit_of_measure: m²
+  - erp_material: DEMO-MAT-004
+    description: Breather membrane rolls
+    quantity: 12
+    unit_of_measure: rolls
+- slug: ichikawa-parking-repairs
+  buyer_email: buyer01@sagasu.ai
+  erp_rfq: DEMO-RFQ-027
+  title: Ichikawa parking structure repairs
+  scope: Source concrete repair products, protective coatings, joint seals and specialist
+    repair services for a multi-storey car park.
+  client_name: Ichikawa Parking Facilities
+  client_area: Structural Rehabilitation
+  budget_amount: 17200000
+  budget_currency: JPY
+  materials:
+  - erp_material: DEMO-MAT-001
+    description: Concrete repair mortar
+    quantity: 2200
+    unit_of_measure: kg
+  - erp_material: DEMO-MAT-002
+    description: Protective coating
+    quantity: 480
+    unit_of_measure: L
+  - erp_material: DEMO-MAT-003
+    description: Expansion joint sealant
+    quantity: 160
+    unit_of_measure: cartridges
+  - erp_material: DEMO-MAT-004
+    description: Surface primer
+    quantity: 90
+    unit_of_measure: L
+- slug: hachioji-sports-floor
+  buyer_email: buyer01@sagasu.ai
+  erp_rfq: DEMO-RFQ-028
+  title: Hachioji indoor sports hall flooring
+  scope: Purchase sports flooring, underlay, court markings and installation services
+    for a multipurpose hall.
+  client_name: Hachioji Recreation Campus
+  client_area: Sports Facilities
+  budget_amount: 13600000
+  budget_currency: JPY
+  materials:
+  - erp_material: DEMO-MAT-001
+    description: Sports flooring rolls
+    quantity: 950
+    unit_of_measure: m²
+  - erp_material: DEMO-MAT-002
+    description: Shock-absorbing underlay
+    quantity: 950
+    unit_of_measure: m²
+  - erp_material: DEMO-MAT-003
+    description: Court marking paint
+    quantity: 35
+    unit_of_measure: L
+  - erp_material: DEMO-MAT-004
+    description: Floor adhesive
+    quantity: 180
+    unit_of_measure: kg
+- slug: shizuoka-office-solar
+  buyer_email: buyer01@sagasu.ai
+  erp_rfq: DEMO-RFQ-029
+  title: Shizuoka office rooftop solar installation
+  scope: Procure photovoltaic modules, mounting systems, inverters and electrical
+    installation; include roof interface coordination and commissioning.
+  client_name: Shizuoka Office Energy Project
+  client_area: Renewable Energy
+  budget_amount: 29400000
+  budget_currency: JPY
+  materials:
+  - erp_material: DEMO-MAT-001
+    description: Photovoltaic modules
+    quantity: 180
+    unit_of_measure: units
+  - erp_material: DEMO-MAT-002
+    description: Roof mounting rails
+    quantity: 420
+    unit_of_measure: m
+  - erp_material: DEMO-MAT-003
+    description: String inverters
+    quantity: 6
+    unit_of_measure: units
+  - erp_material: DEMO-MAT-004
+    description: DC solar cables
+    quantity: 1200
+    unit_of_measure: m
+- slug: matsumoto-housing-insulation
+  buyer_email: buyer01@sagasu.ai
+  erp_rfq: DEMO-RFQ-030
+  title: Matsumoto residential thermal upgrade
+  scope: Source insulation, high-performance windows, weather seals and installation
+    services for occupied residential buildings.
+  client_name: Matsumoto Residential Renewal
+  client_area: Thermal Retrofit
+  budget_amount: 21900000
+  budget_currency: JPY
+  materials:
+  - erp_material: DEMO-MAT-001
+    description: Mineral wool insulation
+    quantity: 1250
+    unit_of_measure: m²
+  - erp_material: DEMO-MAT-002
+    description: High-performance windows
+    quantity: 42
+    unit_of_measure: units
+  - erp_material: DEMO-MAT-003
+    description: Weather seal strips
+    quantity: 380
+    unit_of_measure: m
+  - erp_material: DEMO-MAT-004
+    description: Window installation kits
+    quantity: 42
+    unit_of_measure: sets
+- slug: toyama-bridge-joints
+  buyer_email: buyer02@sagasu.ai
+  erp_rfq: DEMO-RFQ-031
+  title: Toyama road bridge joint replacement
+  scope: Procure expansion joints, repair mortars and specialist installation with
+    traffic management and inspection records.
+  client_name: Toyama Road Renewal Project
+  client_area: Bridge Maintenance
+  budget_amount: 38600000
+  budget_currency: JPY
+  materials:
+  - erp_material: DEMO-MAT-001
+    description: Modular expansion joints
+    quantity: 28
+    unit_of_measure: m
+  - erp_material: DEMO-MAT-002
+    description: Rapid-setting repair mortar
+    quantity: 1800
+    unit_of_measure: kg
+  - erp_material: DEMO-MAT-003
+    description: Traffic safety barriers
+    quantity: 65
+    unit_of_measure: units
+  - erp_material: DEMO-MAT-004
+    description: Joint sealing compound
+    quantity: 240
+    unit_of_measure: L
+- slug: okayama-food-factory-floor
+  buyer_email: buyer02@sagasu.ai
+  erp_rfq: DEMO-RFQ-032
+  title: Okayama food processing floor renewal
+  scope: Source hygienic resin flooring, stainless drainage channels and installation
+    services during planned production shutdowns.
+  client_name: Okayama Food Processing Campus
+  client_area: Industrial Finishes
+  budget_amount: 16200000
+  budget_currency: JPY
+  materials:
+  - erp_material: DEMO-MAT-001
+    description: Hygienic resin flooring
+    quantity: 760
+    unit_of_measure: m²
+  - erp_material: DEMO-MAT-002
+    description: Stainless drainage channels
+    quantity: 95
+    unit_of_measure: m
+  - erp_material: DEMO-MAT-003
+    description: Coved skirting sections
+    quantity: 140
+    unit_of_measure: m
+  - erp_material: DEMO-MAT-004
+    description: Food-safe floor coating
+    quantity: 320
+    unit_of_measure: L
+- slug: kumamoto-apartment-foundation
+  buyer_email: buyer02@sagasu.ai
+  erp_rfq: DEMO-RFQ-033
+  title: Kumamoto apartment foundation package
+  scope: Procure piling services, reinforcement cages, concrete and foundation testing
+    according to the structural design.
+  client_name: Kumamoto Residential Development
+  client_area: Foundation Works
+  budget_amount: 62000000
+  budget_currency: JPY
+  materials:
+  - erp_material: DEMO-MAT-001
+    description: Reinforcement cages
+    quantity: 36
+    unit_of_measure: units
+  - erp_material: DEMO-MAT-002
+    description: Ready-mix concrete
+    quantity: 310
+    unit_of_measure: m³
+  - erp_material: DEMO-MAT-003
+    description: Piling works allowance
+    quantity: 24
+    unit_of_measure: piles
+  - erp_material: DEMO-MAT-004
+    description: Concrete test samples
+    quantity: 48
+    unit_of_measure: units
+- slug: nagasaki-terminal-glazing
+  buyer_email: buyer02@sagasu.ai
+  erp_rfq: DEMO-RFQ-034
+  title: Nagasaki ferry terminal glazing renewal
+  scope: Purchase corrosion-resistant framing, safety glazing, sealants and installation
+    services for a coastal passenger terminal.
+  client_name: Nagasaki Passenger Facilities
+  client_area: Facade Works
+  budget_amount: 25700000
+  budget_currency: JPY
+  materials:
+  - erp_material: DEMO-MAT-001
+    description: Corrosion-resistant aluminium frames
+    quantity: 620
+    unit_of_measure: m
+  - erp_material: DEMO-MAT-002
+    description: Laminated safety glass
+    quantity: 280
+    unit_of_measure: m²
+  - erp_material: DEMO-MAT-003
+    description: Marine-grade sealant
+    quantity: 160
+    unit_of_measure: cartridges
+  - erp_material: DEMO-MAT-004
+    description: Stainless fixing brackets
+    quantity: 420
+    unit_of_measure: units
+- slug: oita-industrial-compressed-air
+  buyer_email: buyer02@sagasu.ai
+  erp_rfq: DEMO-RFQ-035
+  title: Oita industrial compressed air network
+  scope: Source compressors, air receivers, distribution piping and mechanical installation
+    for a manufacturing workshop; include leak testing.
+  client_name: Oita Workshop Expansion
+  client_area: Mechanical Works
+  budget_amount: 19300000
+  budget_currency: JPY
+  materials:
+  - erp_material: DEMO-MAT-001
+    description: Industrial air compressors
+    quantity: 3
+    unit_of_measure: units
+  - erp_material: DEMO-MAT-002
+    description: Compressed air receivers
+    quantity: 2
+    unit_of_measure: units
+  - erp_material: DEMO-MAT-003
+    description: Galvanized distribution piping
+    quantity: 540
+    unit_of_measure: m
+  - erp_material: DEMO-MAT-004
+    description: Air line fittings
+    quantity: 180
+    unit_of_measure: units
+- slug: morioka-school-windows
+  buyer_email: buyer02@sagasu.ai
+  erp_rfq: DEMO-RFQ-036
+  title: Morioka school window replacement
+  scope: Procure insulated window assemblies, hardware and installation services;
+    coordinate classroom access during school holidays.
+  client_name: Morioka Education Facilities
+  client_area: Building Envelope
+  budget_amount: 18400000
+  budget_currency: JPY
+  materials:
+  - erp_material: DEMO-MAT-001
+    description: Insulated window assemblies
+    quantity: 68
+    unit_of_measure: units
+  - erp_material: DEMO-MAT-002
+    description: Window locking hardware
+    quantity: 68
+    unit_of_measure: sets
+  - erp_material: DEMO-MAT-003
+    description: Weatherproof perimeter seal
+    quantity: 240
+    unit_of_measure: m
+  - erp_material: DEMO-MAT-004
+    description: Installation fixing kits
+    quantity: 68
+    unit_of_measure: sets
+- slug: wakayama-hillside-road
+  buyer_email: buyer02@sagasu.ai
+  erp_rfq: DEMO-RFQ-037
+  title: Wakayama hillside access road improvements
+  scope: Source aggregate, pavement materials, drainage culverts and earthworks services
+    for an engineered access road.
+  client_name: Wakayama Hillside Development
+  client_area: Roadworks
+  budget_amount: 34500000
+  budget_currency: JPY
+  materials:
+  - erp_material: DEMO-MAT-001
+    description: Crushed aggregate
+    quantity: 850
+    unit_of_measure: tonnes
+  - erp_material: DEMO-MAT-002
+    description: Asphalt pavement mix
+    quantity: 420
+    unit_of_measure: tonnes
+  - erp_material: DEMO-MAT-003
+    description: Concrete drainage culverts
+    quantity: 36
+    unit_of_measure: units
+  - erp_material: DEMO-MAT-004
+    description: Geotextile rolls
+    quantity: 24
+    unit_of_measure: rolls
+- slug: miyazaki-market-coldrooms
+  buyer_email: buyer02@sagasu.ai
+  erp_rfq: DEMO-RFQ-038
+  title: Miyazaki produce market cold-room upgrade
+  scope: Purchase modular cold rooms, evaporators, controls and installation services
+    with staged commissioning around market operations.
+  client_name: Miyazaki Produce Distribution
+  client_area: Refrigeration
+  budget_amount: 28600000
+  budget_currency: JPY
+  materials:
+  - erp_material: DEMO-MAT-001
+    description: Modular cold-room panels
+    quantity: 360
+    unit_of_measure: m²
+  - erp_material: DEMO-MAT-002
+    description: Evaporator units
+    quantity: 8
+    unit_of_measure: units
+  - erp_material: DEMO-MAT-003
+    description: Temperature control panels
+    quantity: 4
+    unit_of_measure: units
+  - erp_material: DEMO-MAT-004
+    description: Refrigerant piping
+    quantity: 280
+    unit_of_measure: m
+- slug: akita-community-heating
+  buyer_email: buyer02@sagasu.ai
+  erp_rfq: DEMO-RFQ-039
+  title: Akita community hall heating modernization
+  scope: Procure heat pumps, hydronic piping, circulation pumps and installation services
+    for a public hall heating upgrade.
+  client_name: Akita Community Facilities
+  client_area: HVAC
+  budget_amount: 23100000
+  budget_currency: JPY
+  materials:
+  - erp_material: DEMO-MAT-001
+    description: Air-source heat pumps
+    quantity: 6
+    unit_of_measure: units
+  - erp_material: DEMO-MAT-002
+    description: Hydronic heating pipes
+    quantity: 780
+    unit_of_measure: m
+  - erp_material: DEMO-MAT-003
+    description: Circulation pumps
+    quantity: 4
+    unit_of_measure: units
+  - erp_material: DEMO-MAT-004
+    description: Buffer tanks
+    quantity: 2
+    unit_of_measure: units
+- slug: kagoshima-harbor-utility
+  buyer_email: buyer02@sagasu.ai
+  erp_rfq: DEMO-RFQ-040
+  title: Kagoshima harbor utility building
+  scope: Source prefabricated building components, concrete foundations, plumbing
+    and electrical installation for a harbor maintenance utility building.
+  client_name: Kagoshima Harbor Maintenance
+  client_area: General Construction
+  budget_amount: 49500000
+  budget_currency: JPY
+  materials:
+  - erp_material: DEMO-MAT-001
+    description: Prefabricated wall panels
+    quantity: 260
+    unit_of_measure: m²
+  - erp_material: DEMO-MAT-002
+    description: Concrete foundation mix
+    quantity: 42
+    unit_of_measure: m³
+  - erp_material: DEMO-MAT-003
+    description: Plumbing pipework
+    quantity: 190
+    unit_of_measure: m
+  - erp_material: DEMO-MAT-004
+    description: Electrical distribution boards
+    quantity: 2
+    unit_of_measure: units

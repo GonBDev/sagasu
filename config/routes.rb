@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  post "captured_orders", to: "captured_orders#create"
+get "demo/projects", to: "demo_projects#index", as: :demo_projects
+get "demo/projects/:slug", to: "demo_projects#show", as: :demo_project
   devise_for :users, controllers: { registrations: "users/registrations" }
   root to: "pages#home"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

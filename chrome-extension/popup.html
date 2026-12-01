@@ -1,0 +1,37 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sagasu Order Screenshot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Sagasu Screenshot</h1>
+
+    <p class="hint">
+      Capture an order from the procurement portal and save it to Sagasu.
+    </p>
+
+    <button id="capture">
+      Capture & Send to Sagasu
+    </button>
+
+    <p id="status" role="status">Ready.</p>
+
+    <img
+      id="preview"
+      alt="Captured order screenshot"
+      hidden
+    >
+
+    <a id="download" hidden>
+      Download PNG
+    </a>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
