@@ -11,35 +11,45 @@ class ProjectPolicy < ApplicationPolicy
     #   scope.all
     # end
     def resolve
-      return scope.all if user.has_role?(:viewer) || user.has_role?(:auditor) # Let viewers and auditors list all RFQs.
+      return scope.all if user.has_role?(:admin) ||
+                          user.has_role?(:viewer) ||
+                          user.has_role?(:auditor) # Let viewers, admin and auditors list all RFQs.
 
       scope.where(user_id: user.id) # Limit everyone else to their own RFQs.
     end
   end
 
   def create?
-    user.has_role?(:buyer) # Require a buyer grant to create RFQs.
+    user.has_role?(:admin) || user.has_role?(:buyer)
   end
 
   def show?
-    record.user_id == user.id || user.has_role?(:viewer) || user.has_role?(:auditor) # Allow owners, viewers, and auditors to open RFQs.
+    record.user_id == user.id ||
+      user.has_role?(:admin) ||
+      user.has_role?(:viewer) ||
+      user.has_role?(:auditor)
+    # Allow owners, viewers, and auditors to open RFQs.
   end
 
   def update?
-    editable_by_owner?
+    editable_project?
+  end
+
+  def destroy?
+    editable_project?
   end
 
   def add_material?
-    editable_by_owner? # Apply the shared edit rule when adding materials.
+    editable_project?
   end
 
   def edit_material?
-    editable_by_owner? # Apply the same rule when updating or moving materials.
+    editable_project?
   end
 
-  def manage_item_groups? # Authorize creating, renaming, and deleting groups.
-    editable_by_owner? # Apply the same rule to group changes.
-  end # End the group management policy.
+  def manage_item_groups?
+    editable_project?
+  end
 
   def approval_workspace?
     show? || user.has_role?(:admin) ||
@@ -47,19 +57,18 @@ class ProjectPolicy < ApplicationPolicy
   end
 
   def prepare_supplier_invitations?
-    record.approved? && record.user_id == user.id && user.has_role?(:buyer)
+    record.approved? && (user.has_role?(:admin) || owning_buyer?)
   end
 
   def submit_approval?
-    editable_by_owner? || (user.has_role?(:admin) && (record.draft? || record.returned?))
+    editable_project?
   end
 
   def read_approval_comments?
-    (record.user_id == user.id && user.has_role?(:buyer)) || user.has_role?(:auditor) || assigned_to_latest_approval?
+    user.has_role?(:admin) || owning_buyer? || user.has_role?(:auditor) || assigned_to_latest_approval?
   end
 
   def comment_on_approval?
-    return false if user.has_role?(:auditor)
     return true if manage_item_groups?
     return false unless record.pending_approval? && user.has_role?(:approver)
 
@@ -68,10 +77,14 @@ class ProjectPolicy < ApplicationPolicy
   end
 
   def remove_approval_supplier?
-    !user.has_role?(:auditor) && manage_item_groups?
+    manage_item_groups?
   end
 
-  private # Keep the shared authorization helper internal.
+  private
+
+  def owning_buyer?
+    user.has_role?(:buyer) && record.user_id == user.id
+  end
 
   def assigned_to_latest_approval?
     user.has_role?(:approver) && latest_approval&.approver_id == user.id
@@ -81,7 +94,9 @@ class ProjectPolicy < ApplicationPolicy
     record.approvals.order(created_at: :desc, id: :desc).first
   end
 
-  def editable_by_owner? # Centralize authorization for project edits.
-    user.has_role?(:buyer) && record.user_id == user.id && (record.draft? || record.returned?) # Require ownership even when the buyer also has organization-wide read access.
-  end # End the shared authorization helper.
+  def editable_project?
+    return false unless record.draft? || record.returned?
+
+    user.has_role?(:admin) || owning_buyer?
+  end
 end

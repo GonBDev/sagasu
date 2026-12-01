@@ -221,6 +221,8 @@ end # Finish the cross-owner write test.
     owner.user_roles.create!(role: :buyer)
     other_group = @project.item_groups.create!(title: "Lighting")
     @item.update!(item_group: @group)
+    supplier = Supplier.create!(name: "Group deletion supplier", active: true)
+    selection = @group.group_suppliers.create!(supplier: supplier, source: :search)
     sign_in owner
 
     get bidder_list_groups_project_path(@project)
@@ -240,6 +242,61 @@ end # Finish the cross-owner write test.
     assert_redirected_to bidder_list_groups_project_path(@project)
     assert_nil @item.reload.item_group_id
     assert ItemGroup.exists?(other_group.id)
+    assert_not GroupSupplier.exists?(selection.id)
+    assert Supplier.exists?(supplier.id)
+  end
+
+  test "owning buyer can delete an eligible draft project and its dependents" do
+    owner = @project.user
+    owner.user_roles.create!(role: :buyer)
+    sign_in owner
+
+    assert_difference -> { Project.count }, -1 do
+      delete project_path(@project)
+    end
+
+    assert_redirected_to projects_path
+    assert_equal "Project was successfully deleted.", flash[:notice]
+    assert_not Item.exists?(@item.id)
+    assert_not ItemGroup.exists?(@group.id)
+  end
+
+  test "buyer cannot delete another buyer's project" do
+    @reader.user_roles.create!(role: :buyer)
+    sign_in @reader
+
+    assert_no_difference -> { Project.count } do
+      delete project_path(@project)
+    end
+
+    assert_redirected_to root_path
+    assert Project.exists?(@project.id)
+  end
+
+  test "admin can delete another user's eligible project" do
+    @reader.user_roles.create!(role: :admin)
+    sign_in @reader
+
+    assert_difference -> { Project.count }, -1 do
+      delete project_path(@project)
+    end
+
+    assert_redirected_to projects_path
+  end
+
+  test "project with approval history cannot be deleted" do
+    owner = @project.user
+    owner.user_roles.create!(role: :buyer)
+    @project.approvals.create!(approver: @reader)
+    sign_in owner
+
+    assert_no_difference -> { Project.count } do
+      delete project_path(@project)
+    end
+
+    assert_redirected_to edit_project_path(@project)
+    assert_equal "Cannot delete record because dependent approvals exist", flash[:alert]
+    assert Project.exists?(@project.id)
   end
 
   test "group summary lists materials under their assigned group" do
@@ -500,6 +557,6 @@ end # Finish the cross-owner write test.
     @reader.user_roles.create!(role: :auditor)
     sign_in @reader
     get edit_project_path(@project)
-    assert_response :not_found
+    assert_redirected_to root_path
   end
 end

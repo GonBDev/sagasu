@@ -29,3 +29,22 @@
 - Capture before-and-after screenshots for redesigns when configured browser tooling is available. State what remains unverified.
 - Link directly to relevant files, with line numbers where useful. For longer edits the user will apply, provide snippets by file and comment changed lines so they are easy to follow.
 - For redesigns, summarize the design goal, code changes, what users see, a short learning note, and verification.
+
+## Authorization Architecture — Additive RBAC
+
+Sagasu implements additive Role-Based Access Control using Pundit.
+
+- Roles grant permissions; they must not revoke permissions granted by other roles.
+- Users may hold multiple roles simultaneously.
+- BASE is the default role assigned at signup.
+- AUDITOR grants read-only organization-wide access and audit visibility. It must not negate write permissions independently granted by other roles.
+- Incompatible role combinations should be managed through organizational procedures and role assignment, rather than explicit negative authorization rules.
+- ADMIN must have organization-wide authorization override permissions.
+- Distinguish role-based authorization from business workflow restrictions and data integrity rules.
+- Centralize reusable authorization logic in Pundit policies.
+- Avoid duplicating authorization logic in controllers and views.
+- Enforce authorization on the backend, not merely through UI visibility.
+- Preserve ownership restrictions for BUYER permissions.
+- Preserve approval history, bidder list versioning, and audit integrity.
+
+When implementing or modifying a feature, review the relevant policies to ensure compliance with the additive RBAC architecture.

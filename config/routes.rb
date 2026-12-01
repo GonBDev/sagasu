@@ -15,7 +15,7 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
-  resources :projects, only: %i[index new create show edit update] do
+  resources :projects, only: [:index, :show, :new, :create, :edit, :update, :destroy] do
     post :smart_fill, on: :collection
 
     member do # Route each workspace step through the existing project show action.
