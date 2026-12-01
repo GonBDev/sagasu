@@ -8,7 +8,7 @@ const SAGASU_URL = "http://localhost:3000/captured_orders";
 
 // Local development only.
 // Use the same value configured in Rails.
-const EXTENSION_TOKEN = "98a8e59b0d78b7f8965a858a29ae728f2ed4a3a88d5286912d6bf41eb6d77803";
+const EXTENSION_TOKEN = "";
 
 captureButton.addEventListener("click", async () => {
   captureButton.disabled = true;
