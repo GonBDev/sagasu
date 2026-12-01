@@ -24,6 +24,10 @@ Rails.application.routes.draw do
       get "bidder-list/suppliers", to: "projects#show", as: :bidder_list_suppliers, defaults: { workspace_step: "suppliers" }
       get "bidder-list/approval", to: "projects#show", as: :bidder_list_approval, defaults: { workspace_step: "approval" }
       post "bidder-list/approval", to: "projects#submit_approval", as: :submit_bidder_list_approval
+      post "bidder-list/approval/suppliers/:supplier_id/comments", to: "projects#create_approval_comment",
+           as: :bidder_list_approval_comment, defaults: { workspace_step: "approval" }
+      patch "bidder-list/approval/suppliers/:supplier_id/remove", to: "projects#remove_approval_supplier",
+            as: :remove_bidder_list_approval_supplier
     end
 
     resources :bidder_list_versions, only: %i[create show]
@@ -51,7 +55,9 @@ Rails.application.routes.draw do
     patch :decide, on: :member
   end
 
-  resources :suppliers, only: %i[index show]
+  resources :suppliers, only: %i[index show] do
+    resources :reviews, only: %i[create edit update destroy]
+  end
 
     resources :users, only: [] do # Scope role changes to the target account.
     resources :user_roles, only: %i[create destroy] # Expose grant and revoke actions.

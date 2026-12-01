@@ -1,6 +1,11 @@
-<section class="card bg-white rounded-4" aria-labelledby="approval-title">
+<section class="card bg-white rounded-4">
   <div class="card-body p-3 p-md-4">
-    <h2 id="approval-title" class="h4">Approval</h2>
+    <h2 id="bidder-list-summary-title" class="h4"><%= can_submit ? "To approve" : "Approval status" %></h2>
+
+    <% if can_submit && submission_version %>
+      <p class="mb-3"><%= link_to "Review saved version #{submission_version.version_number}",
+                            project_bidder_list_version_path(project, submission_version) %></p>
+    <% end %>
 
     <% if review_state %>
       <div class="border rounded-3 p-3 mb-3">
@@ -40,26 +45,41 @@
       <% elsif eligible_approvers.empty? %>
         <p class="mb-0">No eligible approvers are available for this project.</p>
       <% elsif !review_state&.pending? %>
-        <p><%= link_to "Review saved version #{submission_version.version_number}",
-                       project_bidder_list_version_path(project, submission_version) %></p>
-        <%= form_with url: submit_bidder_list_approval_project_path(project), method: :post do |form| %>
+        <%= form_with url: submit_bidder_list_approval_project_path(project), method: :post,
+                      class: "approval-workspace__submit d-flex align-items-center gap-2 mb-3" do |form| %>
           <%= form.hidden_field :bidder_list_version_id, value: submission_version.id %>
-          <div class="mb-3">
-            <%= form.label :approver_id, "Approver", class: "form-label" %>
+          <div class="flex-grow-1 overflow-hidden">
+            <%= form.label :approver_id, "Choose an approver", class: "visually-hidden" %>
             <%= form.collection_select :approver_id, eligible_approvers, :id, ->(user) { user.name.presence || user.email },
                                        { prompt: "Choose an approver" }, { class: "form-select", required: true } %>
           </div>
-          <%= form.submit "Submit for approval", class: "btn btn-primary", data: { turbo_submits_with: "Submitting…" } %>
+          <%= form.button class: "btn btn-primary approval-workspace__action", title: "Submit for approval",
+                          aria: { label: "Submit for approval" }, data: { turbo_submits_with: "…" } do %>
+            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+          <% end %>
         <% end %>
       <% end %>
     <% elsif review_state.nil? %>
       <p class="text-body-secondary mb-0">No bidder list has been submitted for approval.</p>
     <% end %>
+    <% if summary_version %>
+      <% unless can_submit && submission_version %>
+        <p class="small text-body-secondary mb-2">Version <%= summary_version.version_number %></p>
+      <% end %>
+      <% if saved_suppliers.any? %>
+        <dl class="mb-0 mt-3">
+          <% saved_suppliers.each_value do |entries| %>
+            <div class="d-flex justify-content-between align-items-baseline gap-2 border-top py-2">
+              <dt class="text-break"><%= entries.first.fetch("name") %></dt>
+              <dd class="small text-body-secondary text-nowrap mb-0"><%= pluralize(entries.size, "group") %></dd>
+            </div>
+          <% end %>
+        </dl>
+      <% else %>
+        <p class="text-body-secondary mb-0">No suppliers in this version.</p>
+      <% end %>
+    <% else %>
+      <p class="text-body-secondary mt-3 mb-0">No bidder list version to summarize.</p>
+    <% end %>
   </div>
 </section>
-
-<% if @supplier_invitations || @supplier_invitation_error %>
-  <%= render "projects/supplier_invitations", invitations: @supplier_invitations,
-                                               template_error: @supplier_invitation_error,
-                                               version: review_state.bidder_list_version %>
-<% end %>

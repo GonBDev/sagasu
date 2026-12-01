@@ -33,11 +33,13 @@ class MaterialImport
     raise ArgumentError, "Enter a material description." if description.empty?
     raise ArgumentError, "Enter a unit of measure." if unit.empty?
 
-    unless quantity_text.match?(/\A\+?(?:\d+(?:\.\d+)?|\.\d+)\z/) && BigDecimal(quantity_text).positive?
-      raise ArgumentError, "Enter a quantity greater than zero, using a dot for decimals."
+    quantity_pattern = /\A\+?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)\z/
+    normalized_quantity = quantity_text.delete(",")
+    unless quantity_text.match?(quantity_pattern) && BigDecimal(normalized_quantity).positive?
+      raise ArgumentError, "Enter a quantity greater than zero, using commas only for thousands and a dot for decimals."
     end
 
-    { description: description, quantity: BigDecimal(quantity_text), unit_of_measure: unit }
+    { description: description, quantity: BigDecimal(normalized_quantity), unit_of_measure: unit }
   rescue CSV::MalformedCSVError
     raise ArgumentError, "Check the quotes around fields containing semicolons."
   end

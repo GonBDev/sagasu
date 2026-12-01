@@ -112,6 +112,110 @@ end # Finish the cross-owner write test.
     assert_redirected_to bidder_list_groups_project_path(@project)
   end
 
+  test "approval comments stay within the RFQ and require the buyer or assigned approver" do
+    owner = @project.user
+    owner.user_roles.create!(role: :buyer)
+    @reader.user_roles.create!(role: :approver)
+    supplier = Supplier.create!(name: "Electrical supplier", active: true)
+    GroupSupplier.create!(item_group: @group, supplier: supplier, source: :ai, selected: true,
+                          ai_reason: "Stocks industrial cable.")
+    path = bidder_list_approval_comment_project_path(@project, supplier_id: supplier.id)
+    snapshot = BidderListSnapshot.for_project(@project)
+    version = @project.bidder_list_versions.create!(created_by: owner, version_number: 1, snapshot: snapshot)
+
+    sign_in owner
+    assert_difference "Review.count", 1 do
+      post path, params: { comment: "Confirm cable availability.", ai_usable: true, user_id: @reader.id }
+    end
+    assert_redirected_to bidder_list_approval_project_path(@project, anchor: "approval-supplier-#{supplier.id}")
+    comment = @project.reviews.find_by!(supplier: supplier)
+    assert_equal owner, comment.user
+    assert comment.visibility_project?
+    assert_not comment.ai_usable?
+    assert_equal version, comment.bidder_list_version
+
+    post path, params: { comment: " " }
+    assert_response :unprocessable_content
+    assert_select "#approval-comment-#{supplier.id}.show .invalid-feedback", text: "Comment can't be blank"
+
+    other_project = owner.projects.create!(title: "Other project")
+    other_project.reviews.create!(supplier: supplier, user: owner, visibility: :project, comment: "Different RFQ note")
+    @project.approvals.create!(approver: @reader, bidder_list_version: version)
+    @project.pending_approval!
+
+    sign_in @reader
+    get bidder_list_approval_project_path(@project)
+    assert_select "#approval-supplier-#{supplier.id} p", text: "Confirm cable availability."
+    assert_select "#approval-supplier-#{supplier.id} dd", text: "Stocks industrial cable."
+    assert_no_match "Different RFQ note", response.body
+    assert_difference "Review.count", 1 do
+      post path, params: { comment: "Please include a lead time." }
+    end
+    assert_equal version, @project.reviews.order(:id).last.bidder_list_version
+
+    unassigned = User.create!(email: "unassigned-approver@example.test", password: "test-password")
+    %i[approver viewer].each { |role| unassigned.user_roles.create!(role: role) }
+    sign_in unassigned
+    get bidder_list_approval_project_path(@project)
+    assert_no_match "Confirm cable availability.", response.body
+    assert_no_difference "Review.count" do
+      post path, params: { comment: "Unassigned comment" }
+    end
+    assert_redirected_to root_path
+  end
+
+  test "saved bidder list version shows only its own project comments" do
+    owner = @project.user
+    owner.user_roles.create!(role: :buyer)
+    supplier = Supplier.create!(name: "Electrical supplier", active: true)
+    GroupSupplier.create!(item_group: @group, supplier: supplier, source: :search, selected: true)
+    snapshot = BidderListSnapshot.for_project(@project)
+    version_one = @project.bidder_list_versions.create!(created_by: owner, version_number: 1, snapshot: snapshot)
+    version_two = @project.bidder_list_versions.create!(created_by: owner, version_number: 2, snapshot: snapshot)
+    @project.reviews.create!(supplier: supplier, user: owner, visibility: :project,
+                             bidder_list_version: version_one, comment: "Version one delivery note.")
+    @project.reviews.create!(supplier: supplier, user: owner, visibility: :project,
+                             bidder_list_version: version_two, comment: "Version two delivery note.")
+    sign_in owner
+
+    get project_bidder_list_version_path(@project, version_one)
+
+    assert_response :success
+    assert_select "#version-comments-title", text: "Project Comments"
+    assert_select "#version-supplier-comments-#{supplier.id}", text: supplier.name
+    assert_match "Version one delivery note.", response.body
+    assert_no_match "Version two delivery note.", response.body
+  end
+
+  test "removing a supplier from approval changes every draft group and keeps the saved version" do
+    owner = @project.user
+    owner.user_roles.create!(role: :buyer)
+    supplier = Supplier.create!(name: "Electrical supplier", active: true)
+    other_group = @project.item_groups.create!(title: "Lighting")
+    [@group, other_group].each do |group|
+      GroupSupplier.create!(item_group: group, supplier: supplier, source: :ai, ai_suggested: true, selected: true)
+    end
+    snapshot = BidderListSnapshot.for_project(@project)
+    version = @project.bidder_list_versions.create!(created_by: owner, version_number: 1, snapshot: snapshot)
+    path = remove_bidder_list_approval_supplier_project_path(@project, supplier_id: supplier.id)
+
+    sign_in owner
+    patch path
+    assert_redirected_to bidder_list_approval_project_path(@project, anchor: "review-and-comments-title")
+    assert_equal [false, false], GroupSupplier.where(supplier: supplier).pluck(:selected)
+    assert_equal 2, GroupSupplier.where(supplier: supplier, ai_suggested: true).count
+    assert_equal snapshot, version.reload.snapshot
+
+    follow_redirect!
+    assert_select "#approval-supplier-#{supplier.id}", count: 0
+    assert_select "aside dt", text: supplier.name
+    assert_select "aside", text: /Save the current bidder list before submitting it/
+
+    @project.pending_approval!
+    patch path
+    assert_redirected_to root_path
+  end
+
   test "group management rows keep rename and delete scoped to the chosen group" do
     owner = @project.user
     owner.user_roles.create!(role: :buyer)
@@ -163,13 +267,70 @@ end # Finish the cross-owner write test.
     sign_in owner
 
     get bidder_list_suppliers_project_path(@project)
-    assert_select "p", text: /1 material\s*·\s*1 supplier/
+    assert_select "details[open] > summary" do
+      assert_select "span", text: /1 material\s*·\s*1 supplier/
+    end
     assert_select "aside[aria-labelledby='draft-bidder-list-title'] a[title=?]", supplier.name, text: supplier.name
     assert_select "aside button[aria-label=?] .fa-trash-can", "Remove #{supplier.name} from #{@group.title}"
 
     patch shortlist_supplier_project_item_group_path(@project, @group), params: { supplier_id: supplier.id, selected: "false" }
     follow_redirect!
-    assert_select "p", text: /1 material\s*·\s*0 suppliers/
+    assert_select "details > summary span", text: /1 material\s*·\s*0 suppliers/
+  end
+
+  test "saving returns to the draft heading and only a matching draft shows the saved pill" do
+    @project.user.user_roles.create!(role: :buyer)
+    supplier = Supplier.create!(name: "Electrical supplier", active: true)
+    selection = GroupSupplier.create!(item_group: @group, supplier: supplier, source: :search, selected: true)
+    sign_in @project.user
+
+    get bidder_list_suppliers_project_path(@project)
+    assert_select "form[data-turbo='false'][action=?]", project_bidder_list_versions_path(@project)
+    assert_select "#draft-bidder-list-title .badge", count: 0
+
+    assert_difference "BidderListVersion.count", 1 do
+      post project_bidder_list_versions_path(@project)
+    end
+    assert_response :see_other
+    assert_redirected_to bidder_list_suppliers_project_path(@project, anchor: "bidder-list-steps")
+    follow_redirect!
+    assert_response :success
+    assert_select "nav#bidder-list-steps[aria-label='Bidder list steps']"
+    assert_select "#draft-bidder-list-title .badge.rounded-pill", text: "Saved"
+
+    selection.update!(selected: false)
+    get bidder_list_suppliers_project_path(@project)
+    assert_select "#draft-bidder-list-title .badge", count: 0
+    assert_select "aside .badge", text: "Unsaved changes"
+  end
+
+  test "workflow markers replace numbers only when each stage is complete" do
+    owner = @project.user
+    owner.user_roles.create!(role: :buyer)
+    sign_in owner
+
+    project_without_groups = owner.projects.create!(title: "No groups yet")
+    project_without_groups.items.create!(description: "Cable", quantity: 1, unit_of_measure: "m")
+    get bidder_list_materials_project_path(project_without_groups)
+    assert_select "a[href=?] .rfq-workflow__marker .fa-check", bidder_list_materials_project_path(project_without_groups), count: 0
+
+    get bidder_list_materials_project_path(@project)
+    assert_select "a[href=?] .rfq-workflow__marker .fa-check", bidder_list_materials_project_path(@project), count: 1
+    assert_select "a[href=?] .rfq-workflow__marker .fa-check", bidder_list_groups_project_path(@project), count: 0
+    assert_select "a[href=?] .rfq-workflow__marker .fa-check", bidder_list_suppliers_project_path(@project), count: 0
+    assert_select "a[href=?] .rfq-workflow__marker", bidder_list_approval_project_path(@project), text: "4"
+
+    @item.update!(item_group: @group)
+    supplier = Supplier.create!(name: "Workflow supplier", active: true)
+    GroupSupplier.create!(item_group: @group, supplier: supplier, source: :search, selected: true)
+    get bidder_list_groups_project_path(@project)
+    assert_select "a[href=?] .rfq-workflow__marker .fa-check", bidder_list_groups_project_path(@project), count: 1
+    assert_select "a[href=?] .rfq-workflow__marker .fa-check", bidder_list_suppliers_project_path(@project), count: 0
+
+    post project_bidder_list_versions_path(@project)
+    follow_redirect!
+    assert_select "a[href=?] .rfq-workflow__marker .fa-check", bidder_list_suppliers_project_path(@project), count: 1
+    assert_select "a[href=?] .rfq-workflow__marker", bidder_list_approval_project_path(@project), text: "4"
   end
 
   test "bulk AI supplier suggestions require materials in an editable project group" do
@@ -218,6 +379,79 @@ end # Finish the cross-owner write test.
     assert_no_difference -> { Project.count } do
       post smart_fill_projects_path(format: :json), params: { smart_fill_text: " " }
       assert_response 422
+    end
+
+    captured_instructions = nil
+    captured_schema = nil
+    ai_content = { "title" => "Library extension", "materials_text" => "Red bricks; 50,000; pcs" }
+    chat = Object.new
+    chat.define_singleton_method(:with_instructions) { |value| captured_instructions = value; self }
+    chat.define_singleton_method(:with_schema) { |value| captured_schema = value; self }
+    chat.define_singleton_method(:ask) { |_text| Struct.new(:content).new(ai_content) }
+
+    original_chat = AiClient.method(:chat)
+    AiClient.define_singleton_method(:chat) { chat }
+    begin
+      post smart_fill_projects_path(format: :json), params: { smart_fill_text: "Library extension needs 50,000 red bricks." }
+    ensure
+      AiClient.define_singleton_method(:chat) { original_chat.call }
+    end
+    assert_response :success
+    assert_equal "Red bricks; 50,000; pcs", response.parsed_body.dig("fields", "materials_text")
+    assert_includes captured_schema.fetch(:required), "materials_text"
+    assert_match "description; quantity; unit", captured_instructions
+    assert_match "Do not add a heading, bullets, Markdown", captured_instructions
+
+    ai_content = { "title" => "Library extension", "materials_text" => "Red bricks, 50,000 pcs" }
+    AiClient.define_singleton_method(:chat) { chat }
+    begin
+      post smart_fill_projects_path(format: :json), params: { smart_fill_text: "Library extension materials." }
+    ensure
+      AiClient.define_singleton_method(:chat) { original_chat.call }
+    end
+    assert_response :success
+    assert_not response.parsed_body.fetch("fields").key?("materials_text")
+  end
+
+  test "new project can import optional pasted materials atomically" do
+    buyer = @project.user
+    buyer.user_roles.create!(role: :buyer)
+    sign_in buyer
+
+    get new_project_path
+    assert_response :success
+    assert_select "details.project-form-disclosure:not([open]) textarea[name='materials_text']"
+    assert_select "form[action=?] form", projects_path, count: 0
+
+    assert_difference -> { Project.count }, 1 do
+      assert_difference -> { Item.count }, 2 do
+        post projects_path, params: {
+          project: { title: "Hospital extension" },
+          materials_text: "Red facing bricks, 215 × 102 × 65; 50,000; pcs\nGlass wool insulation, 100 mm; 1,200; m²"
+        }
+      end
+    end
+    created = buyer.projects.order(:id).last
+    assert_redirected_to project_path(created)
+    assert_equal ["Red facing bricks, 215 × 102 × 65", "Glass wool insulation, 100 mm"],
+                 created.items.order(:id).pluck(:description)
+    assert_equal [50_000, 1_200], created.items.order(:id).pluck(:quantity).map(&:to_i)
+
+    assert_no_difference -> { Item.count } do
+      assert_difference -> { Project.count }, 1 do
+        post projects_path, params: { project: { title: "Project without materials" }, materials_text: "" }
+      end
+    end
+
+    assert_no_difference [-> { Project.count }, -> { Item.count }] do
+      post projects_path, params: {
+        project: { title: "Invalid material project" }, materials_text: "Facing bricks; 50,00; pcs"
+      }
+    end
+    assert_response :unprocessable_content
+    assert_select "details.project-form-disclosure[open]" do
+      assert_select ".alert-danger", text: /Line 1: Enter a quantity greater than zero, using commas only for thousands/
+      assert_select "textarea[name='materials_text']", text: "Facing bricks; 50,00; pcs"
     end
   end
 

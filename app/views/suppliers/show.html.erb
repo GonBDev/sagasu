@@ -1,29 +1,171 @@
-<div class="container py-4">
-  <%= link_to "Back to suppliers", suppliers_path, class: "d-inline-block mb-3" %>
-  <h1><%= @supplier.name %></h1>
+<% content_for :title, "#{@supplier.name} | Sagasu" %>
+<% can_read_reviews = policy(Review).index? %>
+<% can_add_review = can_read_reviews && policy(@review).create? %>
+<% supplier_status = { true => "Active", false => "Inactive" }[@supplier.active] %>
+<% supplier_address = [@supplier.city, @supplier.state_name, @supplier.country_code].filter_map(&:presence).uniq.join(", ") %>
 
-  <dl class="row mt-4">
-    <% {
-      "ERP vendor ID" => @supplier.erp_vendor_id,
-      "Supplier management ID" => @supplier.sm_vendor_id,
-      "Source system" => @supplier.source_system,
-      "Status" => { true => "Active", false => "Inactive" }[@supplier.active],
-      "Category" => @supplier.category,
-      "Size" => @supplier.size&.humanize,
-      "Business activity" => @supplier.business_activity,
-      "Description" => @supplier.description,
-      "Primary email" => @supplier.primary_email,
-      "Website" => @supplier.website,
-      "Country code" => @supplier.country_code,
-      "State or prefecture" => @supplier.state_name,
-      "City" => @supplier.city,
-      "Tax ID" => @supplier.tax_id,
-      "Tax ID type" => @supplier.tax_id_type_code,
-      "Tags" => @supplier.tags.join(", "),
-      "AI comments" => @supplier.ai_comments
-    }.each do |label, value| %>
-      <dt class="col-sm-4 col-lg-3"><%= label %></dt>
-      <dd class="col-sm-8 col-lg-9 text-break"><%= value.presence || "—" %></dd>
+<main class="container supplier-detail py-4 py-lg-5">
+  <%= link_to suppliers_path, class: "supplier-detail__back d-inline-flex align-items-center gap-2 mb-3" do %>
+    <i class="fas fa-arrow-left" aria-hidden="true"></i>
+    Back to suppliers
+  <% end %>
+
+  <header class="supplier-detail__masthead mb-4">
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      <h1 class="supplier-detail__title mb-0"><%= @supplier.name %></h1>
+      <dl class="d-flex align-items-center gap-2 mb-0">
+        <dt class="<%= supplier_status ? 'visually-hidden' : 'small' %>">Status</dt>
+        <dd class="mb-0">
+          <% if supplier_status %>
+            <span class="badge rounded-pill <%= @supplier.active? ? 'bg-success-subtle text-success-emphasis' : 'bg-light text-body' %>">
+              <%= supplier_status %>
+            </span>
+          <% else %>
+            —
+          <% end %>
+        </dd>
+      </dl>
+    </div>
+    <% if @supplier.description.present? %>
+      <p class="supplier-detail__description mb-0"><%= @supplier.description %></p>
     <% end %>
-  </dl>
-</div>
+  </header>
+
+  <%= tag.div id: ("supplier-reviews" if can_read_reviews),
+              class: class_names("supplier-detail__layout", "supplier-detail__layout--with-composer" => can_add_review) do %>
+    <section class="supplier-detail__record supplier-detail__panel" aria-labelledby="supplier-record-heading">
+      <h2 id="supplier-record-heading" class="h4 d-flex align-items-baseline gap-2 mb-3">
+        <i class="fas fa-clipboard-list" aria-hidden="true"></i> Supplier record
+      </h2>
+
+      <dl class="supplier-detail__facts mb-0">
+        <div>
+          <dt><i class="fas fa-location-dot" aria-hidden="true"></i> Address</dt>
+          <dd><%= supplier_address.presence || "—" %></dd>
+        </div>
+        <div>
+          <dt><i class="fas fa-envelope" aria-hidden="true"></i> Primary email</dt>
+          <dd><%= @supplier.primary_email.presence || "—" %></dd>
+        </div>
+        <div>
+          <dt><i class="fas fa-id-card" aria-hidden="true"></i> Tax ID</dt>
+          <dd><%= @supplier.tax_id.presence || "—" %></dd>
+        </div>
+      </dl>
+
+      <dl class="supplier-detail__rows mb-0">
+        <% {
+          "Category" => @supplier.category,
+          "Size" => @supplier.size&.humanize,
+          "Business activity" => @supplier.business_activity,
+          "Tags" => @supplier.tags.join(", "),
+          "Website" => @supplier.website
+        }.each do |label, value| %>
+          <div>
+            <dt><%= label %></dt>
+            <dd><%= value.presence || "—" %></dd>
+          </div>
+        <% end %>
+      </dl>
+
+      <% if @supplier.ai_comments.present? %>
+        <dl class="supplier-detail__ai mb-0">
+          <dt><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> AI comments</dt>
+          <dd class="mb-0"><%= @supplier.ai_comments %></dd>
+        </dl>
+      <% end %>
+
+      <details class="supplier-detail__system">
+        <summary>System details</summary>
+        <dl class="supplier-detail__rows mb-0">
+          <% {
+            "ERP vendor ID" => @supplier.erp_vendor_id,
+            "Supplier management ID" => @supplier.sm_vendor_id,
+            "Source system" => @supplier.source_system,
+            "Tax ID type" => @supplier.tax_id_type_code
+          }.each do |label, value| %>
+            <div>
+              <dt><%= label %></dt>
+              <dd><%= value.presence || "—" %></dd>
+            </div>
+          <% end %>
+        </dl>
+      </details>
+    </section>
+
+    <% if can_add_review %>
+      <section class="supplier-detail__composer supplier-detail__panel" aria-labelledby="supplier-review-form-heading">
+        <h2 id="supplier-review-form-heading" class="h4 d-flex align-items-baseline gap-2 mb-3">
+          <i class="fas fa-pen-to-square" aria-hidden="true"></i> Share an observation
+        </h2>
+        <%= render "reviews/form", supplier: @supplier, review: @review, submit_label: "Add review" %>
+      </section>
+    <% end %>
+
+    <% if can_read_reviews %>
+      <section class="supplier-detail__reviews" aria-labelledby="supplier-reviews-heading">
+        <% visible_review_count = @reviews.size %>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+          <h2 id="supplier-reviews-heading" class="h4 d-flex align-items-baseline gap-2 mb-0">
+            <i class="fas fa-comments" aria-hidden="true"></i> Reviews
+          </h2>
+          <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis">
+            <span class="visually-hidden">Visible reviews: </span><%= visible_review_count %>
+          </span>
+        </div>
+
+        <div class="supplier-detail__panel supplier-detail__feed">
+          <% if visible_review_count.zero? %>
+            <p class="text-body-secondary mb-0">No reviews yet.</p>
+          <% end %>
+
+          <% @reviews.each do |review| %>
+            <article id="<%= dom_id(review) %>" class="supplier-detail__review">
+              <header class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                <% author = review.user %>
+                <% if author.avatar.attached? %>
+                  <%= image_tag author.avatar, class: "supplier-detail__avatar object-fit-cover", width: 40, height: 40, alt: "", loading: "lazy" %>
+                <% else %>
+                  <span class="supplier-detail__avatar" aria-hidden="true"><%= account_initials(author) %></span>
+                <% end %>
+                <div class="supplier-detail__byline">
+                  <strong><%= author.name.presence || author.email %></strong>
+                  <time class="small text-body-secondary" datetime="<%= review.created_at.iso8601 %>"><%= l(review.created_at.to_date, format: :long) %></time>
+                </div>
+                <% if review.visibility_project? %>
+                  <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis">
+                    <i class="fas fa-lock me-1" aria-hidden="true"></i>Project-restricted
+                  </span>
+                <% end %>
+              </header>
+
+              <div class="supplier-detail__review-comment"><%= simple_format(h(review.comment), class: "text-break") %></div>
+
+              <% can_edit_review = policy(review).edit? %>
+              <% can_delete_review = policy(review).destroy? %>
+              <% if can_edit_review || can_delete_review %>
+                <div class="supplier-detail__review-actions d-flex flex-wrap gap-2">
+                  <% if can_edit_review %>
+                    <%= link_to edit_supplier_review_path(@supplier, review),
+                                class: "btn btn-outline-primary supplier-detail__review-action", title: "Edit review" do %>
+                      <i class="fas fa-pen" aria-hidden="true"></i>
+                      <span class="visually-hidden">Edit review</span>
+                    <% end %>
+                  <% end %>
+                  <% if can_delete_review %>
+                    <%= button_to supplier_review_path(@supplier, review), method: :delete,
+                                  class: "btn btn-outline-danger supplier-detail__review-action", title: "Delete review",
+                                  form: { data: { turbo_confirm: "Permanently delete this review?" } } do %>
+                      <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                      <span class="visually-hidden">Delete review</span>
+                    <% end %>
+                  <% end %>
+                </div>
+              <% end %>
+            </article>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+  <% end %>
+</main>

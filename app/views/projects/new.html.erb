@@ -23,7 +23,7 @@
                 <%= form.label :smart_fill_text, "Paste an email or request", class: "form-label" %>
                 <%= form.text_area :smart_fill_text, rows: 7, required: true, class: "form-control",
                                    maxlength: ProjectSmartFill::MAX_INPUT_LENGTH, aria: { describedby: "smart-fill-help" } %>
-                <p id="smart-fill-help" class="small text-body-secondary mt-2 mb-3">The pasted text is sent to the AI provider. Review the filled fields before saving.</p>
+                <p id="smart-fill-help" class="small text-body-secondary mt-2 mb-3">The pasted text is sent to the AI provider. Project details and a semicolon-separated material list can be filled. Review everything before saving.</p>
                 <%= form.button class: "btn btn-ai", data: { smart_fill_target: "submit" } do %>
                   Fill with AI <i class="fa-solid fa-wand-magic-sparkles ms-1" aria-hidden="true"></i>
                 <% end %>
@@ -49,6 +49,12 @@
             </div>
 
             <%= f.input :buyer_comment %>
+
+            <% unless editing %>
+              <%= render "projects/material_import", project: @project, form: f,
+                                                    pasted_text: @material_import_text,
+                                                    result: @material_import, token: nil %>
+            <% end %>
 
             <div class="d-flex flex-wrap gap-2 border-top pt-3 mt-4">
               <%= f.button :submit, editing ? "Save changes" : "Save draft", class: "btn btn-primary" %>

@@ -54,7 +54,32 @@ class ProjectPolicy < ApplicationPolicy
     editable_by_owner? || (user.has_role?(:admin) && (record.draft? || record.returned?))
   end
 
+  def read_approval_comments?
+    (record.user_id == user.id && user.has_role?(:buyer)) || user.has_role?(:auditor) || assigned_to_latest_approval?
+  end
+
+  def comment_on_approval?
+    return false if user.has_role?(:auditor)
+    return true if manage_item_groups?
+    return false unless record.pending_approval? && user.has_role?(:approver)
+
+    approval = latest_approval
+    approval.present? && ApprovalPolicy.new(user, approval).decide?
+  end
+
+  def remove_approval_supplier?
+    !user.has_role?(:auditor) && manage_item_groups?
+  end
+
   private # Keep the shared authorization helper internal.
+
+  def assigned_to_latest_approval?
+    user.has_role?(:approver) && latest_approval&.approver_id == user.id
+  end
+
+  def latest_approval
+    record.approvals.order(created_at: :desc, id: :desc).first
+  end
 
   def editable_by_owner? # Centralize authorization for project edits.
     user.has_role?(:buyer) && record.user_id == user.id && (record.draft? || record.returned?) # Require ownership even when the buyer also has organization-wide read access.

@@ -30,6 +30,16 @@ class BidderListSnapshot
     }
   end
 
+  def self.suppliers_by_id(snapshot)
+    groups = snapshot&.fetch("groups", []) || []
+    entries = groups.flat_map do |group|
+      group.fetch("suppliers", []).map { |supplier| supplier.merge("group_title" => group.fetch("title")) }
+    end
+    entries.group_by { |supplier| supplier.fetch("id") }.sort_by do |id, assignments|
+      [assignments.first.fetch("name").downcase, id]
+    end.to_h
+  end
+
   def self.materials(items)
     items.map do |item|
       item.attributes.slice("id", "erp_material", "description", "unit_of_measure")

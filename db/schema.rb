@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_082404) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_040101) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -174,6 +174,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_082404) do
     t.text "status", default: "unverified", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "bidder_list_version_id"
+    t.index ["bidder_list_version_id"], name: "index_reviews_on_bidder_list_version_id"
     t.index ["project_id"], name: "index_reviews_on_project_id"
     t.index ["supplier_id"], name: "index_reviews_on_supplier_id"
     t.index ["user_id"], name: "index_reviews_on_user_id"
@@ -426,6 +428,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_082404) do
   add_foreign_key "messages", "tasks"
   add_foreign_key "messages", "users", column: "sender_id"
   add_foreign_key "projects", "users"
+  add_foreign_key "reviews", "bidder_list_versions"
   add_foreign_key "reviews", "projects"
   add_foreign_key "reviews", "suppliers"
   add_foreign_key "reviews", "users"

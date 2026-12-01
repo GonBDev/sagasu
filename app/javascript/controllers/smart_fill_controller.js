@@ -37,11 +37,15 @@ export default class extends Controller {
   fillEmptyFields(fields) {
     let count = 0
     for (const [name, value] of Object.entries(fields)) {
-      const input = this.projectFormTarget.elements.namedItem(`project[${name}]`)
+      const input = this.projectFormTarget.elements.namedItem(`project[${name}]`) ||
+        this.projectFormTarget.elements.namedItem(name)
       if (!input || input.value.trim() !== "") continue
 
       input.value = value
-      if (input.value !== "") count++
+      if (input.value !== "") {
+        count++
+        if (name === "materials_text") input.closest("details")?.setAttribute("open", "")
+      }
     }
     return count
   }
