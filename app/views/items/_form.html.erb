@@ -3,14 +3,18 @@
     <%= f.input :description %>
     <%= f.input :quantity, input_html: { step: "any" } %>
     <% if local_assigns[:show_unit_suggestions] %>
+      <% preferred_units = Item.active_units.preferred.order(:position, :code) %>
       <div class="material-unit-field mb-3" data-controller="unit-suggestions">
         <%= f.input :unit_of_measure, as: :string,
-                    input_html: { data: { unit_suggestions_target: "field", action: "input->unit-suggestions#sync" } } %>
+                    input_html: { list: "active-unit-options-#{item.object_id}", data: { unit_suggestions_target: "field", action: "input->unit-suggestions#sync" } } %>
+        <datalist id="active-unit-options-<%= item.object_id %>">
+          <% Item.active_units.each do |unit| %><option value="<%= unit.code %>"><%= unit.label %></option><% end %>
+        </datalist>
         <div class="material-unit-suggestions mt-2" role="group" aria-label="Suggested units of measure">
-          <% %w[each kg lb m m² m³].each do |unit| %>
-            <button type="button" aria-pressed="<%= item.unit_of_measure == unit %>"
-                    data-unit-suggestions-target="chip" data-unit-suggestions-unit-param="<%= unit %>"
-                    data-action="unit-suggestions#choose"><%= unit %></button>
+          <% preferred_units.each do |unit| %>
+            <button type="button" aria-pressed="<%= item.unit_of_measure == unit.code %>"
+                    data-unit-suggestions-target="chip" data-unit-suggestions-unit-param="<%= unit.code %>"
+                    data-action="unit-suggestions#choose"><%= unit.code %></button>
           <% end %>
         </div>
         <span class="visually-hidden" role="status" data-unit-suggestions-target="status"></span>

@@ -1,0 +1,16 @@
+<%= simple_form_for [:enablement, reference_list, reference_value] do |form| %>
+  <% if reference_value.new_record? %>
+    <%= form.input :code, hint: "The code cannot be changed after creation." %>
+  <% else %>
+    <div class="mb-3"><span class="form-label d-block">Code</span><code><%= reference_value.code %></code></div>
+  <% end %>
+  <%= form.input :label %>
+  <% if reference_list.code == ReferenceList::UNITS_OF_MEASURE %>
+    <%= form.input :aliases, as: :string, input_html: { value: reference_value.aliases.join(", ") }, hint: "Optional, comma-separated aliases." %>
+  <% end %>
+  <%= form.input :active, as: :boolean %>
+  <div class="d-flex gap-2">
+    <%= form.button :submit, reference_value.new_record? ? "Add value" : "Save changes", class: "btn btn-primary" %>
+    <%= link_to "Cancel", enablement_reference_list_path(reference_list), class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>

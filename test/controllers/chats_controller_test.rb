@@ -33,6 +33,35 @@ class ChatsControllerTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
+  test "directory searches registered users and reopens a conversation without duplication" do
+    current = account("directory-current")
+    match = account("directory-match")
+    match.update!(name: "Maria Rivera")
+    hidden = account("directory-hidden")
+    sign_in current
+
+    get messages_path, params: { view: "new", q: "Maria" }
+    assert_response :success
+    assert_select "form[action='#{chats_path}'] button.message-directory__row", count: 1
+    assert_select ".message-directory__row", text: /Maria Rivera/
+    assert_select ".message-directory__row", text: /#{hidden.email}/, count: 0
+    assert_select ".message-directory__row", text: /#{current.email}/, count: 0
+
+    assert_difference("Chat.count", 1) { post chats_path, params: { recipient_id: match.id } }
+    chat = Chat.between(current, match)
+    assert_redirected_to chat_path(chat)
+    assert_no_difference("Chat.count") { post chats_path, params: { recipient_id: match.id } }
+    assert_redirected_to chat_path(chat)
+  end
+
+  test "directory cannot create a notes thread through recipient id" do
+    current = account("directory-notes")
+    sign_in current
+
+    assert_no_difference("Chat.count") { post chats_path, params: { recipient_id: current.id } }
+    assert_redirected_to messages_path
+  end
+
   test "personal notes stay private and never become unread" do
     owner = account("notes-owner")
     sign_in owner

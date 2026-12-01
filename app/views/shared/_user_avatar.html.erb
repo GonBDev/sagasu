@@ -1,0 +1,6 @@
+<% size = local_assigns.fetch(:size, 44) %>
+<% if user.avatar.attached? %>
+  <%= image_tag user.avatar, class: "message-avatar object-fit-cover", width: size, height: size, alt: "" %>
+<% else %>
+  <span class="message-avatar" style="--avatar-size: <%= size %>px" aria-hidden="true"><%= account_initials(user) %></span>
+<% end %>

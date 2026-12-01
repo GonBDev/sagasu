@@ -1,0 +1,19 @@
+<aside class="settings-sidebar" aria-label="Settings navigation">
+  <div class="settings-sidebar__heading">
+    <i class="fas fa-gear" aria-hidden="true"></i>
+    <span>Settings</span>
+  </div>
+  <nav class="settings-sidebar__nav">
+    <%= link_to enablement_root_path,
+                class: "settings-sidebar__link #{'is-active' if local_assigns[:active] == :enablement}",
+                aria: { current: ("page" if local_assigns[:active] == :enablement) } do %>
+      <i class="fas fa-database" aria-hidden="true"></i>
+      <span>Enablement Center</span>
+    <% end %>
+    <div class="settings-sidebar__link settings-sidebar__link--disabled" aria-disabled="true">
+      <i class="fas fa-users" aria-hidden="true"></i>
+      <span>Users Management</span>
+      <span class="settings-status settings-status--neutral">Coming soon</span>
+    </div>
+  </nav>
+</aside>

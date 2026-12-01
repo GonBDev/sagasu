@@ -89,6 +89,25 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
+
+  test "material form shows preferred quick selections and every active unit option" do
+    units = ReferenceList.create!(code: "UNITS_OF_MEASURE", name: "Units")
+    units.reference_values.create!(code: "EA", label: "Each", position: 1)
+    units.reference_values.create!(code: "KG", label: "Kilogram", position: 2)
+    units.reference_values.create!(code: "L", label: "Liter")
+    units.reference_values.create!(code: "OLD", label: "Inactive", active: false)
+
+    get bidder_list_materials_project_path(@project)
+    assert_response :success
+    assert_select ".material-unit-suggestions button", text: "EA"
+    assert_select ".material-unit-suggestions button", text: "KG"
+    assert_select ".material-unit-suggestions button", text: "L", count: 0
+    assert_select "datalist option[value]" do |options|
+      assert_equal %w[EA KG L], options.map { |option| option["value"] }
+    end
+    assert_select "datalist option[value='OLD']", count: 0
+  end
+
   private # Keep the request helper internal to this test class.
 
   def move_material_to(group_id) # Submit the same parameters as the Move material form.

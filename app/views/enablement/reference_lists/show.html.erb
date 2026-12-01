@@ -1,0 +1,30 @@
+<main class="settings-shell">
+  <%= render "shared/settings_sidebar", active: :enablement %>
+  <div class="settings-shell__content enablement-center">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><%= link_to "Settings", settings_path %></li><li class="breadcrumb-item"><%= link_to "Enablement Center", enablement_root_path %></li><li class="breadcrumb-item active" aria-current="page"><%= @reference_list.name %></li></ol></nav>
+    <header class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+      <div>
+        <h1 class="mb-2"><%= @reference_list.name %></h1>
+        <p class="settings-page__lead mb-3"><%= @reference_list.description %></p>
+        <div class="d-flex flex-wrap gap-2" aria-label="Value counts">
+          <span class="settings-status settings-status--active"><i class="fas fa-circle-check" aria-hidden="true"></i> <%= @active_count %> active</span>
+          <span class="settings-status settings-status--neutral"><i class="fas fa-circle-minus" aria-hidden="true"></i> <%= @inactive_count %> inactive</span>
+        </div>
+      </div>
+      <%= link_to new_enablement_reference_list_reference_value_path(@reference_list), class: "btn btn-primary" do %><i class="fas fa-plus me-2" aria-hidden="true"></i>Add value<% end %>
+    </header>
+    <%= form_with url: enablement_reference_list_path(@reference_list), method: :get, class: "enablement-filters mb-4", local: true do |form| %>
+      <div class="row g-2 align-items-end">
+        <div class="col-12 col-md"><%= form.label :q, "Search by code or label", class: "form-label" %><%= form.search_field :q, value: @query, class: "form-control", placeholder: "Search values…" %></div>
+        <div class="col-8 col-md-3"><%= form.label :status, "Status", class: "form-label" %><%= form.select :status, [["All", ""], ["Active", "active"], ["Inactive", "inactive"]], { selected: @status }, class: "form-select" %></div>
+        <div class="col-4 col-md-auto"><%= form.submit "Filter", class: "btn btn-outline-primary w-100" %></div>
+      </div>
+    <% end %>
+    <%= render "value_section", title: "Preferred values", values: @preferred_values, preferred: true, reference_list: @reference_list %>
+    <%= render "value_section", title: "Standard values", values: @standard_values, preferred: false, reference_list: @reference_list %>
+    <details class="enablement-inactive" <%= "open" if @status == "inactive" %>>
+      <summary><i class="fas fa-circle-minus" aria-hidden="true"></i> Inactive values <span><%= @inactive_values.size %></span></summary>
+      <%= render "value_section", title: "Inactive values", values: @inactive_values, preferred: false, reference_list: @reference_list, hidden_heading: true %>
+    </details>
+  </div>
+</main>

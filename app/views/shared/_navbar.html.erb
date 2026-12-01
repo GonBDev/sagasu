@@ -26,6 +26,11 @@
               <%= link_to "Approvals", approvals_path, class: "nav-link", aria: { current: ("page" if current_page?(approvals_path)) } %>
             </li>
           <% end %>
+          <% if policy(ReferenceList).index? %>
+            <li class="nav-item">
+              <%= link_to "Settings", settings_path, class: "nav-link", aria: { current: ("page" if controller_path.start_with?("enablement/") || controller_name == "settings") } %>
+            </li>
+          <% end %>
         <% else %>
           <li class="nav-item"><%= link_to "How it works", root_path(anchor: "how-it-works"), class: "nav-link" %></li>
           <li class="nav-item"><%= link_to "Trust & evidence", root_path(anchor: "trust-and-evidence"), class: "nav-link" %></li>

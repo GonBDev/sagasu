@@ -2,6 +2,8 @@
 # development, test). The code here should be idempotent so that it can be executed at any point in every environment.
 # The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
 #
+load Rails.root.join("db/seeds/enablement.rb")
+
 # Current results:
 # Heroku: => [[1, "buyer01@sagasu.ai"], [2, "buyer02@sagasu.ai"]]
 # PC server: =>

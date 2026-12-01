@@ -1,0 +1,12 @@
+<% sent = message.sender_id == current_user.id %>
+<li class="message-bubble-row <%= sent ? 'is-sent' : 'is-received' %>">
+  <% unless sent %><%= render "shared/user_avatar", user: message.sender, size: 32 %><% end %>
+  <div>
+    <% if message.task&.review_bidder_list? %>
+      <%= render "chats/task_card", message: message %>
+    <% else %>
+      <div class="message-bubble"><%= safe_join(message.content.lines.map(&:chomp), tag.br) %></div>
+    <% end %>
+    <time class="message-bubble__time"><%= l(message.created_at, format: :short) %></time>
+  </div>
+</li>

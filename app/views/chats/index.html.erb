@@ -1,36 +1,21 @@
 <% content_for :title, "Messages" %>
-
-<main class="container py-4">
-  <h1 class="h2 mb-4">Messages</h1>
-  <div class="row g-4">
-    <%= render "chats/inbox" %>
-    <section class="col-lg-8" aria-labelledby="bot-title">
-      <div class="card bg-white rounded-4">
-        <div class="card-body p-3 p-md-4">
-          <h2 id="bot-title" class="h4">
-            <i class="fas fa-robot" aria-hidden="true"></i> Sagasu Bot
-          </h2>
-          <% if @pending_approvals.empty? && @returned_projects.empty? %>
-            <p class="text-body-secondary mb-0">You have no outstanding tasks.</p>
-          <% else %>
-            <ul class="list-group list-group-flush mt-3">
-              <% @pending_approvals.each do |approval| %>
-                <% title = approval.bidder_list_version.snapshot.fetch("project").fetch("title") %>
-                <li class="list-group-item px-0">
-                  <strong>Review bidder list</strong>
-                  <%= link_to title, bidder_list_approval_project_path(approval.project_id), class: "d-block text-break" %>
-                </li>
-              <% end %>
-              <% @returned_projects.each do |project| %>
-                <li class="list-group-item px-0">
-                  <strong>Revise returned project</strong>
-                  <%= link_to project.title, bidder_list_approval_project_path(project), class: "d-block text-break" %>
-                </li>
-              <% end %>
-            </ul>
-          <% end %>
-        </div>
+<main class="messages-page"><header class="messages-page__heading"><h1>Messages</h1></header><div class="messages-workspace">
+  <%= render "chats/inbox", detail: false %>
+  <section class="messages-panel" aria-labelledby="workspace-title">
+    <% if @directory_open %>
+      <div class="messages-panel__header"><%= link_to messages_path, class: "messages-back d-lg-none", aria: { label: "Back to conversations" } do %><i class="fas fa-arrow-left" aria-hidden="true"></i><% end %><div><h2 id="workspace-title" class="h4 mb-1">New conversation</h2><p class="mb-0">Choose a registered Sagasu user.</p></div></div>
+      <div class="message-directory"><%= form_with url: messages_path, method: :get, class: "message-directory__search", local: true do |form| %><%= form.hidden_field :view, value: "new" %><%= form.label :q, "Search users", class: "visually-hidden" %><i class="fas fa-magnifying-glass" aria-hidden="true"></i><%= form.search_field :q, value: @directory_query, placeholder: "Search by name or email", class: "form-control" %><%= form.submit "Search", class: "btn btn-outline-primary" %><% end %>
+        <div class="message-directory__list"><% @directory_users.each do |user| %><%= button_to chats_path, method: :post, params: { recipient_id: user.id }, class: "message-directory__row" do %><%= render "shared/user_avatar", user: user, size: 44 %><span class="message-directory__identity"><strong><%= user.name.presence || user.email %></strong><small><%= user.email %></small></span><i class="fas fa-chevron-right" aria-hidden="true"></i><% end %><% end %><% if @directory_users.empty? %><p class="text-body-secondary p-3">No users match your search.</p><% end %></div>
       </div>
-    </section>
-  </div>
-</main>
+    <% else %>
+      <div class="messages-panel__header messages-panel__header--bot"><span class="message-avatar message-avatar--bot"><i class="fas fa-robot" aria-hidden="true"></i></span><div><h2 id="workspace-title" class="h4 mb-1">Sagasu Bot <span class="message-ai-label">AI</span></h2><p class="mb-0">Your purchasing assistant</p></div></div>
+      <div class="messages-panel__scroll message-bot"><div class="message-bot__welcome"><span class="message-avatar message-avatar--bot message-avatar--large"><i class="fas fa-robot" aria-hidden="true"></i></span><h3>How can I help you today?</h3><p>I can surface your verified purchasing tasks and guide you to existing workflows.</p></div>
+        <% if @pending_approvals.empty? && @returned_projects.empty? %><div class="message-empty"><i class="fas fa-circle-check" aria-hidden="true"></i><h3 class="h5">You're all caught up</h3><p>You have no outstanding tasks.</p></div><% else %><section aria-labelledby="tasks-title"><h3 id="tasks-title" class="h5">Outstanding tasks</h3><div class="message-task-grid">
+          <% @pending_approvals.each do |approval| %><article class="message-task-card"><div class="message-task-card__icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></div><div><p class="message-task-card__eyebrow">Pending approval</p><h4 class="h6"><%= link_to approval.project.title, bidder_list_approval_project_path(approval.project) %></h4><p class="small">Review bidder list version <%= approval.bidder_list_version.version_number %>.</p><%= link_to "Open approval", bidder_list_approval_project_path(approval.project), class: "btn btn-sm btn-outline-primary" %></div></article><% end %>
+          <% @returned_projects.each do |project| %><article class="message-task-card"><div class="message-task-card__icon"><i class="fas fa-rotate-left" aria-hidden="true"></i></div><div><p class="message-task-card__eyebrow">Returned project</p><h4 class="h6"><%= link_to project.title, bidder_list_approval_project_path(project) %></h4><p class="small">Revise and resubmit this purchasing project.</p><%= link_to "Open project", bidder_list_approval_project_path(project), class: "btn btn-sm btn-outline-primary" %></div></article><% end %>
+        </div></section><% end %>
+        <section class="message-prompts" aria-labelledby="prompts-title"><h3 id="prompts-title" class="h5">Quick actions</h3><div><%= link_to approvals_path, class: "btn btn-outline-primary" do %><i class="fas fa-clipboard-check" aria-hidden="true"></i> Show my approvals<% end %><%= link_to projects_path, class: "btn btn-outline-primary" do %><i class="fas fa-folder-open" aria-hidden="true"></i> View my projects<% end %><%= link_to suppliers_path, class: "btn btn-outline-primary" do %><i class="fas fa-building" aria-hidden="true"></i> Find suppliers<% end %></div></section>
+      </div><div class="message-ai-notice"><i class="fas fa-circle-info" aria-hidden="true"></i> Persistent AI chat is not enabled yet. Actions above use live Sagasu data.</div>
+    <% end %>
+  </section>
+</div></main>

@@ -1,0 +1,11 @@
+<% partner = chat.other_participant(current_user) %>
+<% latest = chat.messages.max_by { |message| [message.created_at, message.id] } %>
+<% unread = @unread_counts.fetch(chat.id, 0) %>
+<%= link_to chat_path(chat), class: "message-thread #{'is-active' if chat == @chat}", data: { turbo_prefetch: false }, aria: { current: ("page" if chat == @chat) } do %>
+  <%= render "shared/user_avatar", user: partner, size: 44 %>
+  <span class="message-thread__body">
+    <span class="message-thread__top"><strong><%= partner.name.presence || partner.email %></strong><time><%= latest ? l(latest.created_at, format: :short) : "" %></time></span>
+    <span class="message-thread__preview"><%= latest&.content || "No messages yet" %></span>
+  </span>
+  <% if unread.positive? %><span class="badge rounded-pill text-bg-primary"><%= unread %><span class="visually-hidden"> unread</span></span><% end %>
+<% end %>

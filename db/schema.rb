@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_040101) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_125437) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -161,6 +161,29 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_040101) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_projects_on_user_id"
+  end
+
+  create_table "reference_lists", force: :cascade do |t|
+    t.string "code", null: false
+    t.string "name", null: false
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["code"], name: "index_reference_lists_on_code", unique: true
+  end
+
+  create_table "reference_values", force: :cascade do |t|
+    t.bigint "reference_list_id", null: false
+    t.string "code", null: false
+    t.string "label", null: false
+    t.boolean "active", default: true, null: false
+    t.integer "position", default: 0, null: false
+    t.jsonb "metadata", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["reference_list_id", "code"], name: "index_reference_values_on_reference_list_id_and_code", unique: true
+    t.index ["reference_list_id"], name: "index_reference_values_on_reference_list_id"
+    t.check_constraint "\"position\" >= 0", name: "reference_values_position_non_negative"
   end
 
   create_table "reviews", force: :cascade do |t|
@@ -428,6 +451,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_040101) do
   add_foreign_key "messages", "tasks"
   add_foreign_key "messages", "users", column: "sender_id"
   add_foreign_key "projects", "users"
+  add_foreign_key "reference_values", "reference_lists"
   add_foreign_key "reviews", "bidder_list_versions"
   add_foreign_key "reviews", "projects"
   add_foreign_key "reviews", "suppliers"

@@ -1,0 +1,10 @@
+<% approval = message.task.actionable %>
+<article class="message-task-card">
+  <div class="message-task-card__icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></div>
+  <div>
+    <p class="message-task-card__eyebrow"><strong>Sagasu Bot</strong> · Approval task</p>
+    <h3 class="h6 mb-1"><%= approval.project.title %></h3>
+    <p class="small mb-2">Bidder list version <%= approval.bidder_list_version&.version_number %> · <%= message.task.pending? ? "Pending review" : approval.status.humanize %></p>
+    <%= link_to "Open approval", bidder_list_approval_project_path(approval.project_id), class: "btn btn-sm btn-outline-primary" %>
+  </div>
+</article>

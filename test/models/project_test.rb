@@ -60,4 +60,17 @@ class ProjectTest < ActiveSupport::TestCase
   ensure
     ItemGroup.skip_callback(:destroy, :before, callback) if callback
   end
+
+
+  test "validates newly assigned currencies while preserving an unchanged legacy currency" do
+    list = ReferenceList.create!(code: "CURRENCIES", name: "Currencies")
+    list.reference_values.create!(code: "JPY", label: "Japanese Yen", position: 1)
+    list.reference_values.create!(code: "XPF", label: "CFP Franc", active: false)
+
+    assert @project.update(budget_currency: "JPY")
+    assert_not @project.update(budget_currency: "XPF")
+    @project.update_column(:budget_currency, "CAD")
+    assert @project.update(scope: "Historical currency remains")
+    assert_not @project.update(budget_currency: "GBP")
+  end
 end

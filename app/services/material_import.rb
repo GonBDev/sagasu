@@ -39,9 +39,23 @@ class MaterialImport
       raise ArgumentError, "Enter a quantity greater than zero, using commas only for thousands and a dot for decimals."
     end
 
-    { description: description, quantity: BigDecimal(normalized_quantity), unit_of_measure: unit }
+    canonical_unit = normalize_unit(unit)
+    { description: description, quantity: BigDecimal(normalized_quantity), unit_of_measure: canonical_unit }
   rescue CSV::MalformedCSVError
     raise ArgumentError, "Check the quotes around fields containing semicolons."
   end
+
+  def self.normalize_unit(unit)
+    return unit unless ReferenceList.exists?(code: ReferenceList::UNITS_OF_MEASURE)
+
+    canonical = Item.active_units.resolve_code(unit)
+    raise ArgumentError, "Review unit #{unit.inspect}; it is unknown or inactive." unless canonical
+
+    canonical
+  rescue ReferenceValue::AmbiguousAlias
+    raise ArgumentError, "Review unit #{unit.inspect}; it is ambiguous."
+  end
+  private_class_method :normalize_unit
+
   private_class_method :parse_line
 end

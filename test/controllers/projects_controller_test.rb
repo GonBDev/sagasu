@@ -513,18 +513,21 @@ end # Finish the cross-owner write test.
   end
 
   test "owning buyer can edit project information on draft and returned RFQs" do
+    currency_list = ReferenceList.create!(code: "CURRENCIES", name: "Currencies")
+    %w[JPY USD].each_with_index { |code, index| currency_list.reference_values.create!(code: code, label: code, position: index + 1) }
+    %w[EUR MXN PEN CFP].each { |code| currency_list.reference_values.create!(code: code, label: code) }
     owner = @project.user
     owner.user_roles.create!(role: :buyer)
     sign_in owner
 
     get new_project_path
     assert_select "select[name='project[budget_currency]'] option[value]" do |options|
-      assert_equal ["", "JPY", "USD", "EUR", "MXN", "PEN", "CFP"], options.map { |option| option["value"] }
+      assert_equal ["", "JPY", "USD", "CFP", "EUR", "MXN", "PEN"], options.map { |option| option["value"] }
     end
 
     get project_path(@project)
     assert_select "a[href=?] i.fas.fa-pen", edit_project_path(@project)
-    @project.update!(budget_currency: "CAD")
+    @project.update_column(:budget_currency, "CAD") # Simulate a historical value created before centralized references.
     get edit_project_path(@project)
     assert_response :success
     assert_select "input[type='text'][name='project[title]'][value=?]", @project.title
