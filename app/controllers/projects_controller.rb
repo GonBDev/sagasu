@@ -3,7 +3,7 @@ class ProjectsController < ApplicationController
   after_action :verify_policy_scoped, only: :index
 
   rescue_from Pundit::NotAuthorizedError, with: :project_access_denied
-  before_action :load_project_for_edit, only: %i[edit update]
+  before_action :load_project_for_edit, only: %i[edit update destroy]
 
   def new
     @project = current_user.projects.build
@@ -15,8 +15,8 @@ class ProjectsController < ApplicationController
     render json: { fields: ProjectSmartFill.new(params[:smart_fill_text]).call }
   rescue Pundit::NotAuthorizedError
     render json: { error: "You don’t have permission to create projects." }, status: :forbidden
-  rescue ProjectSmartFill::InvalidInput => error
-    render json: { error: error.message }, status: 422
+  rescue ProjectSmartFill::InvalidInput => e
+    render json: { error: e.message }, status: 422
   rescue ProjectSmartFill::InvalidResponse, RubyLLM::Error, RubyLLM::ConfigurationError, Faraday::Error, KeyError
     render json: { error: "Smart Fill couldn’t process the text. Try again or enter the details manually." },
            status: :service_unavailable
@@ -42,8 +42,8 @@ class ProjectsController < ApplicationController
     else
       render :new, status: :unprocessable_content
     end
-  rescue ActiveRecord::RecordInvalid => error
-    @material_import.errors << error.record.errors.full_messages.to_sentence
+  rescue ActiveRecord::RecordInvalid => e
+    @material_import.errors << e.record.errors.full_messages.to_sentence
     render :new, status: :unprocessable_content
   end
 
@@ -78,17 +78,15 @@ class ProjectsController < ApplicationController
     @items = @project.items.order(:id)
     load_workflow_progress
 
-    if request.path_parameters[:workspace_step] == "suppliers"
-      load_supplier_workspace
-    end
+    load_supplier_workspace if request.path_parameters[:workspace_step] == "suppliers"
 
-    if params[:proposal_id].present? && policy(@project).manage_item_groups?
-      run = AiRun.grouping.find_by!(
-        id: params[:proposal_id], project: @project, user: current_user, status: "completed"
-      )
-      @proposed_groups = JSON.parse(run.output)
-      @proposal_id = run.id
-    end
+    return unless params[:proposal_id].present? && policy(@project).manage_item_groups?
+
+    run = AiRun.grouping.find_by!(
+      id: params[:proposal_id], project: @project, user: current_user, status: "completed"
+    )
+    @proposed_groups = JSON.parse(run.output)
+    @proposal_id = run.id
   end
 
   def submit_approval
@@ -97,9 +95,7 @@ class ProjectsController < ApplicationController
 
     alert = @project.with_lock do
       authorize @project, :submit_approval?
-      if @project.approvals.pending.exists?
-        next "This project already has a pending approval."
-      end
+      next "This project already has a pending approval." if @project.approvals.pending.exists?
 
       latest = @project.bidder_list_versions.order(version_number: :desc).first
       if latest.nil? || latest.id.to_s != params[:bidder_list_version_id] ||
@@ -119,7 +115,8 @@ class ProjectsController < ApplicationController
     if alert
       redirect_to bidder_list_approval_project_path(@project), alert: alert, status: :see_other
     else
-      redirect_to bidder_list_approval_project_path(@project), notice: "Bidder list submitted for approval.", status: :see_other
+      redirect_to bidder_list_approval_project_path(@project), notice: "Bidder list submitted for approval.",
+                                                               status: :see_other
     end
   end
 
@@ -156,7 +153,8 @@ class ProjectsController < ApplicationController
     @project = Project.find(params[:id])
     @project.with_lock do
       authorize @project, :remove_approval_supplier?
-      draft_supplier_selections.where(supplier_id: params[:supplier_id]).update_all(selected: false, updated_at: Time.current)
+      draft_supplier_selections.where(supplier_id: params[:supplier_id]).update_all(selected: false,
+                                                                                    updated_at: Time.current)
     end
 
     redirect_to bidder_list_approval_project_path(@project, anchor: "review-and-comments-title"),
@@ -179,6 +177,26 @@ class ProjectsController < ApplicationController
     load_index_card_counts
   end
 
+  def destroy
+    @project.with_lock do
+      authorize @project
+      @project.destroy!
+    end
+
+    redirect_to projects_path,
+                notice: "Project was successfully deleted.",
+                status: :see_other
+  rescue ActiveRecord::RecordNotDestroyed
+    redirect_to edit_project_path(@project),
+                alert: @project.errors.full_messages.to_sentence.presence ||
+                       "Project could not be deleted.",
+                status: :see_other
+  rescue ActiveRecord::InvalidForeignKey
+    redirect_to edit_project_path(@project),
+                alert: "This project has dependent records and cannot be deleted.",
+                status: :see_other
+  end
+
   private
 
   def load_index_card_counts
@@ -193,7 +211,8 @@ class ProjectsController < ApplicationController
   end
 
   def load_project_for_edit
-    @project = current_user.projects.find(params[:id])
+    # @project = current_user.projects.find(params[:id])
+    @project = Project.find(params[:id]) # to allow the admin
   end
 
   def load_approval_workspace
@@ -241,9 +260,9 @@ class ProjectsController < ApplicationController
                          end
     general_reviews = policy_scope(Review).where(supplier_id: @approval_suppliers.keys)
     @general_supplier_comments = general_reviews.where(project_id: nil)
-                                               .or(general_reviews.where.not(project_id: @project.id))
-                                               .includes(user: { avatar_attachment: :blob })
-                                               .order(created_at: :desc, id: :desc).group_by(&:supplier_id)
+                                                .or(general_reviews.where.not(project_id: @project.id))
+                                                .includes(user: { avatar_attachment: :blob })
+                                                .order(created_at: :desc, id: :desc).group_by(&:supplier_id)
   end
 
   def approval_comment_supplier_id
@@ -276,8 +295,8 @@ class ProjectsController < ApplicationController
     return unless @review_state&.approved? && @review_state.bidder_list_version
 
     @supplier_invitations = SupplierInvitations.new(@review_state.bidder_list_version).call
-  rescue SupplierInvitations::TemplateError => error
-    @supplier_invitation_error = error.message
+  rescue SupplierInvitations::TemplateError => e
+    @supplier_invitation_error = e.message
   end
 
   def eligible_approvers
