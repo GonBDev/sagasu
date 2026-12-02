@@ -1,7 +1,4 @@
 <% content_for :title, "#{@supplier.name} | Sagasu" %>
-<% can_read_reviews = policy(Review).index? %>
-<% can_add_review = can_read_reviews && policy(@review).create? %>
-
 <main id="main-content" class="container supplier-detail py-4 py-lg-5">
   <%= link_to suppliers_path, class: "supplier-detail__back" do %>
     <i class="fas fa-arrow-left" aria-hidden="true"></i>
@@ -9,45 +6,16 @@
   <% end %>
 
   <%= render "suppliers/supplier_header", supplier: @supplier %>
+  <%= render "suppliers/profile_tabs", supplier: @supplier %>
 
-  <div class="supplier-detail__layout">
-    <div class="supplier-detail__main">
-      <%= render "suppliers/supplier_record", supplier: @supplier %>
-      <%= render "suppliers/contact_information", supplier: @supplier %>
-      <%= render "suppliers/supply_capabilities", supplier: @supplier %>
-
-      <% if can_read_reviews %>
-        <section id="supplier-reviews" class="supplier-detail__observations" aria-labelledby="supplier-observations-heading">
-          <div class="supplier-detail__section-heading">
-            <div><p class="supplier-detail__eyebrow">Internal knowledge</p><h2 id="supplier-observations-heading">Observations</h2></div>
-            <span class="supplier-detail__count"><%= @reviews.size %></span>
-          </div>
-
-          <% if @reviews.empty? %>
-            <div class="supplier-detail__empty">
-              <i class="far fa-comment-dots" aria-hidden="true"></i>
-              <h3>No observations yet.</h3>
-              <p><%= can_add_review ? "Share relevant purchasing experience to help your colleagues." : "There are no observations available to you." %></p>
-            </div>
-          <% else %>
-            <div class="supplier-detail__feed">
-              <%= render partial: "suppliers/observation", collection: @reviews, as: :review, locals: { supplier: @supplier } %>
-            </div>
-          <% end %>
-        </section>
-      <% end %>
-    </div>
-
-    <aside class="supplier-detail__sidebar">
-      <%= render "suppliers/observation_form", supplier: @supplier, review: @review if can_add_review %>
-      <section class="supplier-detail__panel supplier-detail__context" aria-labelledby="supplier-context-heading">
-        <h2 id="supplier-context-heading">Profile context</h2>
-        <p>This profile combines supplier master data and authorized internal purchasing observations.</p>
-        <dl>
-          <div><dt>Last updated</dt><dd><%= l(@supplier.updated_at.to_date, format: :long) %></dd></div>
-          <div><dt>Source system</dt><dd><%= @supplier.source_system.presence || "Not provided" %></dd></div>
-        </dl>
-      </section>
-    </aside>
-  </div>
+  <% case @section %>
+  <% when "purchase_history" %>
+    <%= render "suppliers/purchase_history", supplier: @supplier %>
+  <% when "homologation" %>
+    <%= render "suppliers/homologations", supplier: @supplier %>
+  <% when "observations" %>
+    <%= render "suppliers/observations", supplier: @supplier %>
+  <% else %>
+    <%= render "suppliers/overview", supplier: @supplier %>
+  <% end %>
 </main>

@@ -1,7 +1,7 @@
 <% content_for :title, "Edit review | Sagasu" %>
 
 <main id="main-content" class="container py-4">
-  <%= link_to "Back to supplier reviews", supplier_path(@supplier, anchor: "supplier-reviews"), class: "d-inline-block mb-3" %>
+  <%= link_to "Back to supplier reviews", supplier_path(@supplier, section: "observations", anchor: "supplier-reviews"), class: "d-inline-block mb-3" %>
   <h1 class="h3">Edit review</h1>
   <p class="text-body-secondary"><%= @supplier.name %></p>
   <%= render "form", supplier: @supplier, review: @review, submit_label: "Save changes" %>

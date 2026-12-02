@@ -19,6 +19,10 @@ class ReviewsController < ApplicationController
     @reviews = policy_scope(@supplier.reviews)
                .includes(:project, user: { avatar_attachment: :blob })
                .order(created_at: :desc, id: :desc)
+    @section = "observations"
+    @can_read_reviews = true
+    @can_view_purchase_history = policy(@supplier).view_purchase_history?
+    @can_view_homologations = policy(@supplier).view_homologations?
     render "suppliers/show", status: :unprocessable_content
   end
 
@@ -59,7 +63,7 @@ class ReviewsController < ApplicationController
 
   def redirect_to_reviews(notice)
     return_path = url_from(params[:return_to]) if params[:return_to].present?
-    redirect_to return_path || supplier_path(@supplier, anchor: "supplier-reviews"),
+    redirect_to return_path || supplier_path(@supplier, section: "observations", anchor: "supplier-reviews"),
                 notice: notice, status: :see_other
   end
 end

@@ -1,4 +1,5 @@
 <%= simple_form_for [supplier, review] do |form| %>
+  <%= hidden_field_tag :return_to, supplier_path(supplier, section: "observations", anchor: "supplier-reviews") %>
   <%= form.input :comment, as: :text, label: "Observation", placeholder: "Share delivery, quality, communication, or service experience…", input_html: { rows: 5 } %>
   <%= form.button :submit, submit_label, class: "btn btn-primary" %>
 <% end %>

@@ -1,0 +1,22 @@
+<div class="supplier-detail__layout">
+  <section id="supplier-reviews" class="supplier-detail__observations" aria-labelledby="supplier-observations-heading">
+    <div class="supplier-detail__section-heading">
+      <div><p class="supplier-detail__eyebrow">Internal knowledge</p><h2 id="supplier-observations-heading">Observations</h2></div>
+      <span class="supplier-detail__count"><%= @reviews.size %></span>
+    </div>
+    <% if @reviews.empty? %>
+      <div class="supplier-detail__empty">
+        <i class="far fa-comment-dots" aria-hidden="true"></i>
+        <h3>No observations yet.</h3>
+        <p><%= policy(@review).create? ? "Share relevant purchasing experience to help your colleagues." : "There are no observations available to you." %></p>
+      </div>
+    <% else %>
+      <div class="supplier-detail__feed">
+        <%= render partial: "suppliers/observation", collection: @reviews, as: :review, locals: { supplier: supplier } %>
+      </div>
+    <% end %>
+  </section>
+  <aside class="supplier-detail__sidebar">
+    <%= render "suppliers/observation_form", supplier: supplier, review: @review if policy(@review).create? %>
+  </aside>
+</div>

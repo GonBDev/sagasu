@@ -1,0 +1,19 @@
+<section class="supplier-certificates" aria-labelledby="homologations-heading">
+  <div class="supplier-history__heading">
+    <div><p class="supplier-detail__eyebrow">Third-party records</p><h2 id="homologations-heading">Homologation</h2><p>Recorded certificates do not change Sagasu's internal supplier status or qualification.</p></div>
+  </div>
+  <% certificate_groups = [["Current certificates", @current_homologations], ["Future certificates", @future_homologations], ["Historical expired certificates", @expired_homologations]] %>
+  <% if certificate_groups.sum { |_, records| records.size }.zero? %>
+    <div class="supplier-detail__empty"><i class="fas fa-certificate" aria-hidden="true"></i><h3>No homologation records available.</h3><p>No imported record does not necessarily mean that the supplier is not certified.</p></div>
+  <% else %>
+    <% certificate_groups.each do |heading, records| %>
+      <% next if records.empty? %>
+      <section class="supplier-certificates__group" aria-labelledby="<%= heading.parameterize %>">
+        <h3 id="<%= heading.parameterize %>"><%= heading %> <span><%= records.size %></span></h3>
+        <div class="supplier-certificates__grid">
+          <%= render partial: "suppliers/certificate", collection: records, as: :certificate %>
+        </div>
+      </section>
+    <% end %>
+  <% end %>
+</section>

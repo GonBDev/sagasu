@@ -1,0 +1,22 @@
+<section class="supplier-detail__panel supplier-summary" aria-labelledby="homologation-summary-heading">
+  <div class="supplier-detail__section-heading">
+    <div><p class="supplier-detail__eyebrow">Third-party records</p><h2 id="homologation-summary-heading">Homologation</h2></div>
+    <i class="fas fa-certificate" aria-hidden="true"></i>
+  </div>
+  <% summary_records = @current_homologations.to_a + @future_homologations.to_a %>
+  <% if summary_records.empty? %>
+    <p class="supplier-summary__empty">No homologation records available.</p>
+  <% else %>
+    <div class="supplier-summary__certificates">
+      <% summary_records.first(3).each do |certificate| %>
+        <div>
+          <strong><%= certificate.certification_office %> · <%= certificate.homologation_type.humanize %></strong>
+          <span><%= certificate.validity_state.to_s.humanize %> · expires <%= l(certificate.expiration_date, format: :long) %></span>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+  <%= link_to supplier_path(supplier, section: "homologation"), class: "supplier-summary__action" do %>
+    View certificates <i class="fas fa-arrow-right" aria-hidden="true"></i>
+  <% end %>
+</section>

@@ -1,0 +1,1264 @@
+# Fictional demonstration data for Sagasu development and testing.
+# Date validity does not confirm authenticity, non-revocation, or supplier suitability.
+---
+homologations:
+- supplier_erp_vendor_id: DEMO-0001
+  certificate_number: BV-JP-000001
+  certificate_date: '2023-01-01'
+  expiration_date: '2025-06-30'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0002
+  certificate_number: BV-JP-000002
+  certificate_date: '2023-01-02'
+  expiration_date: '2025-07-01'
+  certification_office: BV
+  homologation_type: goods
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0003
+  certificate_number: BV-JP-000003
+  certificate_date: '2023-01-03'
+  expiration_date: '2025-07-02'
+  certification_office: BV
+  homologation_type: services
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0004
+  certificate_number: BV-JP-000004
+  certificate_date: '2025-12-04'
+  expiration_date: '2026-12-08'
+  certification_office: BV
+  homologation_type: both
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0005
+  certificate_number: SGS-JP-000005
+  certificate_date: '2025-12-05'
+  expiration_date: '2026-12-09'
+  certification_office: SGS
+  homologation_type: preliminary
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0006
+  certificate_number: TUVRHEINLAND-JP-000006
+  certificate_date: '2027-01-20'
+  expiration_date: '2028-01-19'
+  certification_office: TUV Rheinland
+  homologation_type: goods
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0007
+  certificate_number: BV-JP-000007
+  certificate_date: '2026-01-07'
+  expiration_date: '2027-07-06'
+  certification_office: BV
+  homologation_type: services
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0008
+  certificate_number: BV-JP-000008
+  certificate_date: '2026-01-08'
+  expiration_date: '2027-07-07'
+  certification_office: BV
+  homologation_type: both
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: CERTIFICATION_PORTAL
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0009
+  certificate_number: BV-JP-000009
+  certificate_date: '2026-01-09'
+  expiration_date: '2027-07-08'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0010
+  certificate_number: BV-JP-000010
+  certificate_date: '2026-01-10'
+  expiration_date: '2027-07-09'
+  certification_office: BV
+  homologation_type: goods
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0011
+  certificate_number: SGS-JP-000011
+  certificate_date: '2023-01-11'
+  expiration_date: '2025-07-10'
+  certification_office: SGS
+  homologation_type: services
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0012
+  certificate_number: TUVRHEINLAND-JP-000012
+  certificate_date: '2023-01-12'
+  expiration_date: '2025-07-11'
+  certification_office: TUV Rheinland
+  homologation_type: both
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0013
+  certificate_number: BV-JP-000013
+  certificate_date: '2023-01-13'
+  expiration_date: '2025-07-12'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0014
+  certificate_number: BV-JP-000014
+  certificate_date: '2025-12-14'
+  expiration_date: '2026-12-18'
+  certification_office: BV
+  homologation_type: goods
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0015
+  certificate_number: BV-JP-000015
+  certificate_date: '2025-12-15'
+  expiration_date: '2026-12-19'
+  certification_office: BV
+  homologation_type: services
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0016
+  certificate_number: BV-JP-000016
+  certificate_date: '2027-01-30'
+  expiration_date: '2028-01-29'
+  certification_office: BV
+  homologation_type: both
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: CERTIFICATION_PORTAL
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0017
+  certificate_number: SGS-JP-000017
+  certificate_date: '2026-01-17'
+  expiration_date: '2027-07-16'
+  certification_office: SGS
+  homologation_type: preliminary
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0018
+  certificate_number: TUVRHEINLAND-JP-000018
+  certificate_date: '2026-01-18'
+  expiration_date: '2027-07-17'
+  certification_office: TUV Rheinland
+  homologation_type: goods
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0019
+  certificate_number: BV-JP-000019
+  certificate_date: '2026-01-19'
+  expiration_date: '2027-07-18'
+  certification_office: BV
+  homologation_type: services
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0020
+  certificate_number: BV-JP-000020
+  certificate_date: '2026-01-20'
+  expiration_date: '2027-07-19'
+  certification_office: BV
+  homologation_type: both
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0021
+  certificate_number: BV-JP-000021
+  certificate_date: '2023-01-21'
+  expiration_date: '2025-07-20'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0022
+  certificate_number: BV-JP-000022
+  certificate_date: '2023-01-22'
+  expiration_date: '2025-07-21'
+  certification_office: BV
+  homologation_type: goods
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0023
+  certificate_number: SGS-JP-000023
+  certificate_date: '2023-01-23'
+  expiration_date: '2025-07-22'
+  certification_office: SGS
+  homologation_type: services
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0024
+  certificate_number: TUVRHEINLAND-JP-000024
+  certificate_date: '2025-12-24'
+  expiration_date: '2026-12-28'
+  certification_office: TUV Rheinland
+  homologation_type: both
+  notes: External certification record imported for procurement reference.
+  source_system: CERTIFICATION_PORTAL
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0025
+  certificate_number: BV-JP-000025
+  certificate_date: '2025-12-25'
+  expiration_date: '2026-12-05'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0026
+  certificate_number: BV-JP-000026
+  certificate_date: '2027-02-09'
+  expiration_date: '2028-02-08'
+  certification_office: BV
+  homologation_type: goods
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0027
+  certificate_number: BV-JP-000027
+  certificate_date: '2026-01-27'
+  expiration_date: '2027-07-26'
+  certification_office: BV
+  homologation_type: services
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0028
+  certificate_number: BV-JP-000028
+  certificate_date: '2026-01-28'
+  expiration_date: '2027-07-27'
+  certification_office: BV
+  homologation_type: both
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0029
+  certificate_number: SGS-JP-000029
+  certificate_date: '2026-01-29'
+  expiration_date: '2027-07-28'
+  certification_office: SGS
+  homologation_type: preliminary
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0030
+  certificate_number: TUVRHEINLAND-JP-000030
+  certificate_date: '2026-01-30'
+  expiration_date: '2027-07-29'
+  certification_office: TUV Rheinland
+  homologation_type: goods
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0031
+  certificate_number: BV-JP-000031
+  certificate_date: '2023-01-31'
+  expiration_date: '2025-07-30'
+  certification_office: BV
+  homologation_type: services
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0032
+  certificate_number: BV-JP-000032
+  certificate_date: '2023-02-01'
+  expiration_date: '2025-07-31'
+  certification_office: BV
+  homologation_type: both
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: CERTIFICATION_PORTAL
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0033
+  certificate_number: BV-JP-000033
+  certificate_date: '2023-02-02'
+  expiration_date: '2025-08-01'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0034
+  certificate_number: BV-JP-000034
+  certificate_date: '2026-01-03'
+  expiration_date: '2026-12-14'
+  certification_office: BV
+  homologation_type: goods
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0035
+  certificate_number: SGS-JP-000035
+  certificate_date: '2026-01-04'
+  expiration_date: '2026-12-15'
+  certification_office: SGS
+  homologation_type: services
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0036
+  certificate_number: TUVRHEINLAND-JP-000036
+  certificate_date: '2027-02-19'
+  expiration_date: '2028-02-18'
+  certification_office: TUV Rheinland
+  homologation_type: both
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0037
+  certificate_number: BV-JP-000037
+  certificate_date: '2026-02-06'
+  expiration_date: '2027-08-05'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0038
+  certificate_number: BV-JP-000038
+  certificate_date: '2026-02-07'
+  expiration_date: '2027-08-06'
+  certification_office: BV
+  homologation_type: goods
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0039
+  certificate_number: BV-JP-000039
+  certificate_date: '2026-02-08'
+  expiration_date: '2027-08-07'
+  certification_office: BV
+  homologation_type: services
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0040
+  certificate_number: BV-JP-000040
+  certificate_date: '2026-02-09'
+  expiration_date: '2027-08-08'
+  certification_office: BV
+  homologation_type: both
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: CERTIFICATION_PORTAL
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0041
+  certificate_number: SGS-JP-000041
+  certificate_date: '2023-02-10'
+  expiration_date: '2025-08-09'
+  certification_office: SGS
+  homologation_type: preliminary
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0042
+  certificate_number: TUVRHEINLAND-JP-000042
+  certificate_date: '2023-02-11'
+  expiration_date: '2025-08-10'
+  certification_office: TUV Rheinland
+  homologation_type: goods
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0043
+  certificate_number: BV-JP-000043
+  certificate_date: '2023-02-12'
+  expiration_date: '2025-08-11'
+  certification_office: BV
+  homologation_type: services
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0044
+  certificate_number: BV-JP-000044
+  certificate_date: '2026-01-13'
+  expiration_date: '2026-12-24'
+  certification_office: BV
+  homologation_type: both
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0045
+  certificate_number: BV-JP-000045
+  certificate_date: '2026-01-14'
+  expiration_date: '2026-12-25'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0046
+  certificate_number: BV-JP-000046
+  certificate_date: '2027-01-15'
+  expiration_date: '2028-01-14'
+  certification_office: BV
+  homologation_type: goods
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0047
+  certificate_number: SGS-JP-000047
+  certificate_date: '2026-02-16'
+  expiration_date: '2027-08-15'
+  certification_office: SGS
+  homologation_type: services
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0048
+  certificate_number: TUVRHEINLAND-JP-000048
+  certificate_date: '2026-02-17'
+  expiration_date: '2027-08-16'
+  certification_office: TUV Rheinland
+  homologation_type: both
+  notes: External certification record imported for procurement reference.
+  source_system: CERTIFICATION_PORTAL
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0049
+  certificate_number: BV-JP-000049
+  certificate_date: '2026-02-18'
+  expiration_date: '2027-08-17'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0050
+  certificate_number: BV-JP-000050
+  certificate_date: '2026-02-19'
+  expiration_date: '2027-08-18'
+  certification_office: BV
+  homologation_type: goods
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0051
+  certificate_number: BV-JP-000051
+  certificate_date: '2023-02-20'
+  expiration_date: '2025-08-19'
+  certification_office: BV
+  homologation_type: services
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0052
+  certificate_number: BV-JP-000052
+  certificate_date: '2023-02-21'
+  expiration_date: '2025-08-20'
+  certification_office: BV
+  homologation_type: both
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0053
+  certificate_number: SGS-JP-000053
+  certificate_date: '2023-02-22'
+  expiration_date: '2025-08-21'
+  certification_office: SGS
+  homologation_type: preliminary
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0054
+  certificate_number: TUVRHEINLAND-JP-000054
+  certificate_date: '2026-01-23'
+  expiration_date: '2026-12-10'
+  certification_office: TUV Rheinland
+  homologation_type: goods
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0055
+  certificate_number: BV-JP-000055
+  certificate_date: '2026-01-24'
+  expiration_date: '2026-12-11'
+  certification_office: BV
+  homologation_type: services
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0056
+  certificate_number: BV-JP-000056
+  certificate_date: '2027-01-25'
+  expiration_date: '2028-01-24'
+  certification_office: BV
+  homologation_type: both
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: CERTIFICATION_PORTAL
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0057
+  certificate_number: BV-JP-000057
+  certificate_date: '2026-02-26'
+  expiration_date: '2027-08-25'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0058
+  certificate_number: BV-JP-000058
+  certificate_date: '2026-02-27'
+  expiration_date: '2027-08-26'
+  certification_office: BV
+  homologation_type: goods
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0059
+  certificate_number: SGS-JP-000059
+  certificate_date: '2026-02-28'
+  expiration_date: '2027-08-27'
+  certification_office: SGS
+  homologation_type: services
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0060
+  certificate_number: TUVRHEINLAND-JP-000060
+  certificate_date: '2026-03-01'
+  expiration_date: '2027-08-28'
+  certification_office: TUV Rheinland
+  homologation_type: both
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0061
+  certificate_number: BV-JP-000061
+  certificate_date: '2023-03-02'
+  expiration_date: '2025-08-29'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0062
+  certificate_number: BV-JP-000062
+  certificate_date: '2023-03-03'
+  expiration_date: '2025-08-30'
+  certification_office: BV
+  homologation_type: goods
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0063
+  certificate_number: BV-JP-000063
+  certificate_date: '2023-03-04'
+  expiration_date: '2025-08-31'
+  certification_office: BV
+  homologation_type: services
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0064
+  certificate_number: BV-JP-000064
+  certificate_date: '2026-02-02'
+  expiration_date: '2026-12-20'
+  certification_office: BV
+  homologation_type: both
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: CERTIFICATION_PORTAL
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0065
+  certificate_number: SGS-JP-000065
+  certificate_date: '2026-02-03'
+  expiration_date: '2026-12-21'
+  certification_office: SGS
+  homologation_type: preliminary
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0066
+  certificate_number: TUVRHEINLAND-JP-000066
+  certificate_date: '2027-02-04'
+  expiration_date: '2028-02-03'
+  certification_office: TUV Rheinland
+  homologation_type: goods
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0067
+  certificate_number: BV-JP-000067
+  certificate_date: '2026-03-08'
+  expiration_date: '2027-09-04'
+  certification_office: BV
+  homologation_type: services
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0068
+  certificate_number: BV-JP-000068
+  certificate_date: '2026-03-09'
+  expiration_date: '2027-09-05'
+  certification_office: BV
+  homologation_type: both
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0069
+  certificate_number: BV-JP-000069
+  certificate_date: '2026-03-10'
+  expiration_date: '2027-09-06'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0070
+  certificate_number: BV-JP-000070
+  certificate_date: '2026-03-11'
+  expiration_date: '2027-09-07'
+  certification_office: BV
+  homologation_type: goods
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0071
+  certificate_number: SGS-JP-000071
+  certificate_date: '2023-03-12'
+  expiration_date: '2025-09-08'
+  certification_office: SGS
+  homologation_type: services
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0072
+  certificate_number: TUVRHEINLAND-JP-000072
+  certificate_date: '2023-03-13'
+  expiration_date: '2025-09-09'
+  certification_office: TUV Rheinland
+  homologation_type: both
+  notes: External certification record imported for procurement reference.
+  source_system: CERTIFICATION_PORTAL
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0073
+  certificate_number: BV-JP-000073
+  certificate_date: '2023-03-14'
+  expiration_date: '2025-09-10'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0074
+  certificate_number: BV-JP-000074
+  certificate_date: '2026-02-12'
+  expiration_date: '2026-12-06'
+  certification_office: BV
+  homologation_type: goods
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0075
+  certificate_number: BV-JP-000075
+  certificate_date: '2026-02-13'
+  expiration_date: '2026-12-07'
+  certification_office: BV
+  homologation_type: services
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0076
+  certificate_number: BV-JP-000076
+  certificate_date: '2027-02-14'
+  expiration_date: '2028-02-13'
+  certification_office: BV
+  homologation_type: both
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0077
+  certificate_number: SGS-JP-000077
+  certificate_date: '2026-03-18'
+  expiration_date: '2027-09-14'
+  certification_office: SGS
+  homologation_type: preliminary
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0078
+  certificate_number: TUVRHEINLAND-JP-000078
+  certificate_date: '2026-03-19'
+  expiration_date: '2027-09-15'
+  certification_office: TUV Rheinland
+  homologation_type: goods
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0079
+  certificate_number: BV-JP-000079
+  certificate_date: '2026-03-20'
+  expiration_date: '2027-09-16'
+  certification_office: BV
+  homologation_type: services
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0080
+  certificate_number: BV-JP-000080
+  certificate_date: '2026-03-21'
+  expiration_date: '2027-09-17'
+  certification_office: BV
+  homologation_type: both
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: CERTIFICATION_PORTAL
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0081
+  certificate_number: BV-JP-000081
+  certificate_date: '2023-03-22'
+  expiration_date: '2025-09-18'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0082
+  certificate_number: BV-JP-000082
+  certificate_date: '2023-03-23'
+  expiration_date: '2025-09-19'
+  certification_office: BV
+  homologation_type: goods
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0083
+  certificate_number: SGS-JP-000083
+  certificate_date: '2023-03-24'
+  expiration_date: '2025-09-20'
+  certification_office: SGS
+  homologation_type: services
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0084
+  certificate_number: TUVRHEINLAND-JP-000084
+  certificate_date: '2026-02-22'
+  expiration_date: '2026-12-16'
+  certification_office: TUV Rheinland
+  homologation_type: both
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0085
+  certificate_number: BV-JP-000085
+  certificate_date: '2026-02-23'
+  expiration_date: '2026-12-17'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0086
+  certificate_number: BV-JP-000086
+  certificate_date: '2027-02-24'
+  expiration_date: '2028-02-23'
+  certification_office: BV
+  homologation_type: goods
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0087
+  certificate_number: BV-JP-000087
+  certificate_date: '2026-03-28'
+  expiration_date: '2027-09-24'
+  certification_office: BV
+  homologation_type: services
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0088
+  certificate_number: BV-JP-000088
+  certificate_date: '2026-03-29'
+  expiration_date: '2027-09-25'
+  certification_office: BV
+  homologation_type: both
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: CERTIFICATION_PORTAL
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0089
+  certificate_number: SGS-JP-000089
+  certificate_date: '2026-03-30'
+  expiration_date: '2027-09-26'
+  certification_office: SGS
+  homologation_type: preliminary
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0090
+  certificate_number: TUVRHEINLAND-JP-000090
+  certificate_date: '2026-03-31'
+  expiration_date: '2027-09-27'
+  certification_office: TUV Rheinland
+  homologation_type: goods
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0091
+  certificate_number: BV-JP-000091
+  certificate_date: '2023-04-01'
+  expiration_date: '2025-06-30'
+  certification_office: BV
+  homologation_type: services
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0092
+  certificate_number: BV-JP-000092
+  certificate_date: '2023-04-02'
+  expiration_date: '2025-07-01'
+  certification_office: BV
+  homologation_type: both
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0093
+  certificate_number: BV-JP-000093
+  certificate_date: '2023-04-03'
+  expiration_date: '2025-07-02'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0094
+  certificate_number: BV-JP-000094
+  certificate_date: '2026-03-04'
+  expiration_date: '2026-12-26'
+  certification_office: BV
+  homologation_type: goods
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0095
+  certificate_number: SGS-JP-000095
+  certificate_date: '2026-03-05'
+  expiration_date: '2026-12-27'
+  certification_office: SGS
+  homologation_type: services
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0096
+  certificate_number: TUVRHEINLAND-JP-000096
+  certificate_date: '2027-01-20'
+  expiration_date: '2028-01-19'
+  certification_office: TUV Rheinland
+  homologation_type: both
+  notes: External certification record imported for procurement reference.
+  source_system: CERTIFICATION_PORTAL
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0097
+  certificate_number: BV-JP-000097
+  certificate_date: '2026-04-07'
+  expiration_date: '2027-10-04'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0098
+  certificate_number: BV-JP-000098
+  certificate_date: '2026-04-08'
+  expiration_date: '2027-10-05'
+  certification_office: BV
+  homologation_type: goods
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0099
+  certificate_number: BV-JP-000099
+  certificate_date: '2026-04-09'
+  expiration_date: '2027-10-06'
+  certification_office: BV
+  homologation_type: services
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0100
+  certificate_number: BV-JP-000100
+  certificate_date: '2026-04-10'
+  expiration_date: '2027-10-07'
+  certification_office: BV
+  homologation_type: both
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: '000099001'
+  certificate_number: SGS-JP-000101
+  certificate_date: '2023-04-11'
+  expiration_date: '2025-07-10'
+  certification_office: SGS
+  homologation_type: preliminary
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: '000099002'
+  certificate_number: TUVRHEINLAND-JP-000102
+  certificate_date: '2023-04-12'
+  expiration_date: '2025-07-11'
+  certification_office: TUV Rheinland
+  homologation_type: goods
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: '000099003'
+  certificate_number: BV-JP-000103
+  certificate_date: '2023-04-13'
+  expiration_date: '2025-07-12'
+  certification_office: BV
+  homologation_type: services
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0001
+  certificate_number: BV-JP-000104
+  certificate_date: '2026-03-14'
+  expiration_date: '2026-12-12'
+  certification_office: BV
+  homologation_type: both
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: CERTIFICATION_PORTAL
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0002
+  certificate_number: BV-JP-000105
+  certificate_date: '2026-03-15'
+  expiration_date: '2026-12-13'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0003
+  certificate_number: BV-JP-000106
+  certificate_date: '2027-01-30'
+  expiration_date: '2028-01-29'
+  certification_office: BV
+  homologation_type: goods
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0004
+  certificate_number: SGS-JP-000107
+  certificate_date: '2026-04-17'
+  expiration_date: '2027-10-14'
+  certification_office: SGS
+  homologation_type: services
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0005
+  certificate_number: TUVRHEINLAND-JP-000108
+  certificate_date: '2026-04-18'
+  expiration_date: '2027-10-15'
+  certification_office: TUV Rheinland
+  homologation_type: both
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0006
+  certificate_number: BV-JP-000109
+  certificate_date: '2026-04-19'
+  expiration_date: '2027-10-16'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0007
+  certificate_number: BV-JP-000110
+  certificate_date: '2026-04-20'
+  expiration_date: '2027-10-17'
+  certification_office: BV
+  homologation_type: goods
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0008
+  certificate_number: BV-JP-000111
+  certificate_date: '2023-04-21'
+  expiration_date: '2025-07-20'
+  certification_office: BV
+  homologation_type: services
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0009
+  certificate_number: BV-JP-000112
+  certificate_date: '2023-04-22'
+  expiration_date: '2025-07-21'
+  certification_office: BV
+  homologation_type: both
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: CERTIFICATION_PORTAL
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0010
+  certificate_number: SGS-JP-000113
+  certificate_date: '2023-04-23'
+  expiration_date: '2025-07-22'
+  certification_office: SGS
+  homologation_type: preliminary
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0011
+  certificate_number: TUVRHEINLAND-JP-000114
+  certificate_date: '2026-03-24'
+  expiration_date: '2026-12-22'
+  certification_office: TUV Rheinland
+  homologation_type: goods
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0012
+  certificate_number: BV-JP-000115
+  certificate_date: '2026-03-25'
+  expiration_date: '2026-12-23'
+  certification_office: BV
+  homologation_type: services
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0013
+  certificate_number: BV-JP-000116
+  certificate_date: '2027-02-09'
+  expiration_date: '2028-02-08'
+  certification_office: BV
+  homologation_type: both
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0014
+  certificate_number: BV-JP-000117
+  certificate_date: '2026-04-27'
+  expiration_date: '2027-10-24'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0015
+  certificate_number: BV-JP-000118
+  certificate_date: '2026-04-28'
+  expiration_date: '2027-10-25'
+  certification_office: BV
+  homologation_type: goods
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0016
+  certificate_number: SGS-JP-000119
+  certificate_date: '2026-04-29'
+  expiration_date: '2027-10-26'
+  certification_office: SGS
+  homologation_type: services
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0017
+  certificate_number: TUVRHEINLAND-JP-000120
+  certificate_date: '2026-04-30'
+  expiration_date: '2027-10-27'
+  certification_office: TUV Rheinland
+  homologation_type: both
+  notes: External certification record imported for procurement reference.
+  source_system: CERTIFICATION_PORTAL
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0018
+  certificate_number: BV-JP-000121
+  certificate_date: '2023-05-01'
+  expiration_date: '2025-07-30'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0019
+  certificate_number: BV-JP-000122
+  certificate_date: '2023-05-02'
+  expiration_date: '2025-07-31'
+  certification_office: BV
+  homologation_type: goods
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0020
+  certificate_number: BV-JP-000123
+  certificate_date: '2023-05-03'
+  expiration_date: '2025-08-01'
+  certification_office: BV
+  homologation_type: services
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0021
+  certificate_number: BV-JP-000124
+  certificate_date: '2025-12-04'
+  expiration_date: '2026-12-08'
+  certification_office: BV
+  homologation_type: both
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0022
+  certificate_number: SGS-JP-000125
+  certificate_date: '2025-12-05'
+  expiration_date: '2026-12-09'
+  certification_office: SGS
+  homologation_type: preliminary
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0023
+  certificate_number: TUVRHEINLAND-JP-000126
+  certificate_date: '2027-02-19'
+  expiration_date: '2028-02-18'
+  certification_office: TUV Rheinland
+  homologation_type: goods
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0024
+  certificate_number: BV-JP-000127
+  certificate_date: '2026-05-07'
+  expiration_date: '2027-11-03'
+  certification_office: BV
+  homologation_type: services
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0025
+  certificate_number: BV-JP-000128
+  certificate_date: '2026-05-08'
+  expiration_date: '2027-11-04'
+  certification_office: BV
+  homologation_type: both
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: CERTIFICATION_PORTAL
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0026
+  certificate_number: BV-JP-000129
+  certificate_date: '2026-05-09'
+  expiration_date: '2027-11-05'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0027
+  certificate_number: BV-JP-000130
+  certificate_date: '2026-05-10'
+  expiration_date: '2027-11-06'
+  certification_office: BV
+  homologation_type: goods
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0028
+  certificate_number: SGS-JP-000131
+  certificate_date: '2023-05-11'
+  expiration_date: '2025-08-09'
+  certification_office: SGS
+  homologation_type: services
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0029
+  certificate_number: TUVRHEINLAND-JP-000132
+  certificate_date: '2023-05-12'
+  expiration_date: '2025-08-10'
+  certification_office: TUV Rheinland
+  homologation_type: both
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0030
+  certificate_number: BV-JP-000133
+  certificate_date: '2023-05-13'
+  expiration_date: '2025-08-11'
+  certification_office: BV
+  homologation_type: preliminary
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0031
+  certificate_number: BV-JP-000134
+  certificate_date: '2025-12-14'
+  expiration_date: '2026-12-18'
+  certification_office: BV
+  homologation_type: goods
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0032
+  certificate_number: BV-JP-000135
+  certificate_date: '2025-12-15'
+  expiration_date: '2026-12-19'
+  certification_office: BV
+  homologation_type: services
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0033
+  certificate_number: BV-JP-000136
+  certificate_date: '2027-01-15'
+  expiration_date: '2028-01-14'
+  certification_office: BV
+  homologation_type: both
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: CERTIFICATION_PORTAL
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0034
+  certificate_number: SGS-JP-000137
+  certificate_date: '2026-05-17'
+  expiration_date: '2027-11-13'
+  certification_office: SGS
+  homologation_type: preliminary
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0035
+  certificate_number: TUVRHEINLAND-JP-000138
+  certificate_date: '2026-05-18'
+  expiration_date: '2027-11-14'
+  certification_office: TUV Rheinland
+  homologation_type: goods
+  notes: External certification record imported for procurement reference.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0036
+  certificate_number: BV-JP-000139
+  certificate_date: '2026-05-19'
+  expiration_date: '2027-11-15'
+  certification_office: BV
+  homologation_type: services
+  notes: Fictional demonstration certificate covering documented supplier review.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
+- supplier_erp_vendor_id: DEMO-0037
+  certificate_number: BV-JP-000140
+  certificate_date: '2026-05-20'
+  expiration_date: '2027-11-16'
+  certification_office: BV
+  homologation_type: both
+  notes: Historical certificate retained for date-validity analysis.
+  source_system: BUREAU_VERITAS
+  last_synced_at: '2026-12-01T06:30:00Z'
