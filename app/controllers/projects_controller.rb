@@ -1,4 +1,5 @@
 class ProjectsController < ApplicationController
+  INDEX_PER_PAGE = 12
   after_action :verify_authorized, except: :index
   after_action :verify_policy_scoped, only: :index
 
@@ -173,8 +174,13 @@ class ProjectsController < ApplicationController
 
     @status_counts = projects.group(:status).count
     projects = projects.where(status: @status) if @status
-    @projects = projects.order(updated_at: :desc, id: :desc).to_a
+    @total_count = projects.count
+    @total_pages = [(@total_count.to_f / INDEX_PER_PAGE).ceil, 1].max
+    @page = params[:page].to_i.clamp(1, @total_pages)
+    @projects = projects.order(updated_at: :desc, id: :desc)
+                        .offset((@page - 1) * INDEX_PER_PAGE).limit(INDEX_PER_PAGE).to_a
     load_index_card_counts
+    load_index_workflow_progress
   end
 
   def destroy
@@ -208,6 +214,34 @@ class ProjectsController < ApplicationController
     @selection_counts = GroupSupplier.joins(:item_group)
                                      .where(selected: true, item_groups: { project_id: project_ids })
                                      .group("item_groups.project_id").count
+  end
+
+  def load_index_workflow_progress
+    project_ids = @projects.map(&:id)
+    latest_versions = BidderListVersion.where(project_id: project_ids)
+                                        .order(:project_id, :version_number).group_by(&:project_id)
+                                        .transform_values(&:last)
+    groups_by_project = ItemGroup.where(project_id: project_ids).order(:id).group_by(&:project_id)
+    items_by_project = Item.where(project_id: project_ids).order(:id).group_by(&:project_id)
+    group_ids = groups_by_project.values.flatten.map(&:id)
+    selections = GroupSupplier.where(item_group_id: group_ids, selected: true)
+                              .includes(:supplier).order(:id).group_by(&:item_group_id)
+
+    @workflow_progress = @projects.to_h do |project|
+      current_snapshot = BidderListSnapshot.build(
+        project,
+        groups: groups_by_project.fetch(project.id, []),
+        items: items_by_project.fetch(project.id, []),
+        selections: selections
+      )
+      progress = {
+        materials: @material_counts.fetch(project.id, 0).positive? && @group_counts.fetch(project.id, 0).positive?,
+        groups: @grouped_counts.fetch(project.id, 0) == @material_counts.fetch(project.id, 0),
+        suppliers: latest_versions[project.id]&.snapshot == current_snapshot,
+        approval: project.approved?
+      }
+      [project.id, progress]
+    end
   end
 
   def load_project_for_edit

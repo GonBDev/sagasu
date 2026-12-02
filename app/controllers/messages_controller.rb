@@ -6,8 +6,8 @@ class MessagesController < ApplicationController
     if message.save
       redirect_to chat_path(chat, anchor: "message-composer"), status: :see_other
     else
-      redirect_to chat_path(chat, anchor: "message-composer"),
-                  alert: message.errors.full_messages.to_sentence, status: :see_other
+      flash[:message_error] = message.errors.full_messages.to_sentence
+      redirect_to chat_path(chat, anchor: "message-composer"), status: :see_other
     end
   end
 end

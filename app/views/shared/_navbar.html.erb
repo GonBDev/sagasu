@@ -16,10 +16,16 @@
             <%= link_to "Dashboard", dashboard_path, class: "nav-link", aria: { current: ("page" if current_page?(dashboard_path)) } %>
           </li>
           <li class="nav-item">
-            <%= link_to "My Projects", projects_path, class: "nav-link", aria: { current: ("page" if current_page?(projects_path)) } %>
+            <% projects_active = %w[projects items item_groups bidder_list_versions].include?(controller_name) %>
+            <%= link_to "My Projects", projects_path,
+                        class: class_names("nav-link", active: projects_active),
+                        aria: { current: ("page" if projects_active) } %>
           </li>
           <li class="nav-item">
-            <%= link_to "Suppliers", suppliers_path, class: "nav-link", aria: { current: ("page" if current_page?(suppliers_path)) } %>
+            <% suppliers_active = %w[suppliers reviews].include?(controller_name) %>
+            <%= link_to "Suppliers", suppliers_path,
+                        class: class_names("nav-link", active: suppliers_active),
+                        aria: { current: ("page" if suppliers_active) } %>
           </li>
           <% if policy(Approval).index? %>
             <li class="nav-item">
@@ -67,7 +73,7 @@
                 <p class="sagasu-nav-email"><%= current_user.email %></p>
                 <div class="d-flex flex-wrap gap-1">
                   <% current_user.user_roles.order(:role).each do |user_role| %>
-                    <span class="sagasu-nav-role"><%= user_role.role %></span>
+                    <span class="sagasu-nav-role"><%= user_role.role.humanize %></span>
                   <% end %>
                 </div>
               </div>

@@ -1,0 +1,13 @@
+<section class="supplier-detail__panel supplier-detail__composer" aria-labelledby="supplier-review-form-heading">
+  <div class="supplier-detail__section-heading">
+    <div><p class="supplier-detail__eyebrow">Internal knowledge</p><h2 id="supplier-review-form-heading">Share an observation</h2></div>
+    <i class="fas fa-pen-to-square" aria-hidden="true"></i>
+  </div>
+  <p class="supplier-detail__composer-intro">Help your colleagues make better purchasing decisions by sharing your experience with this supplier.</p>
+  <div class="supplier-detail__author">
+    <%= render "shared/user_avatar", user: current_user, size: 40 %>
+    <div><strong><%= current_user.name.presence || current_user.email %></strong><small>Visible across your organization</small></div>
+  </div>
+  <%= render "reviews/form", supplier: supplier, review: review, submit_label: "Post observation" %>
+  <p class="supplier-detail__form-note"><i class="fas fa-circle-info" aria-hidden="true"></i> New observations are posted as unverified and are not shared with AI.</p>
+</section>

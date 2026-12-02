@@ -1,0 +1,43 @@
+<section class="supplier-filters" aria-label="Search and filter supplier directory">
+  <%= form_with url: suppliers_path, method: :get, class: "supplier-filters__form", local: true do |form| %>
+    <%= form.hidden_field :display, value: @display %>
+    <div class="supplier-filters__search">
+      <%= form.label :q, "Search suppliers", class: "form-label" %>
+      <%= form.search_field :q, value: @query, class: "form-control", placeholder: "Name, ERP reference, category, or tag" %>
+    </div>
+    <div>
+      <%= form.label :category, "Category", class: "form-label" %>
+      <%= form.select :category, options_for_select(@category_options, @filters[:category]), { include_blank: "All categories" }, class: "form-select" %>
+    </div>
+    <div>
+      <%= form.label :country, "Country", class: "form-label" %>
+      <%= form.select :country, options_for_select(@country_options, @filters[:country]), { include_blank: "All countries" }, class: "form-select" %>
+    </div>
+    <div>
+      <%= form.label :location, "Location", class: "form-label" %>
+      <%= form.select :location, options_for_select(@location_options, @filters[:location]), { include_blank: "All locations" }, class: "form-select" %>
+    </div>
+    <div>
+      <%= form.label :size, "Company size", class: "form-label" %>
+      <%= form.select :size, options_for_select(Supplier.sizes.keys.map { |value| [value.humanize, value] }, @filters[:size]),
+                      { include_blank: "All sizes" }, class: "form-select" %>
+    </div>
+    <div>
+      <%= form.label :status, "Status", class: "form-label" %>
+      <%= form.select :status, options_for_select([["Active", "active"], ["Inactive", "inactive"]], @filters[:status]),
+                      { include_blank: "All statuses" }, class: "form-select" %>
+    </div>
+    <div class="supplier-filters__actions">
+      <%= form.submit "Search", class: "btn btn-primary" %>
+      <%= link_to "Clear filters", suppliers_path(display: @display), class: "btn btn-link" %>
+    </div>
+  <% end %>
+  <% active_filters = @filters.compact_blank %>
+  <% if @query.present? || active_filters.any? %>
+    <div class="supplier-filters__active" aria-label="Active filters">
+      <span>Active filters:</span>
+      <% if @query.present? %><span>Search: <%= @query %></span><% end %>
+      <% active_filters.each do |name, value| %><span><%= name.to_s.humanize %>: <%= value.to_s.humanize %></span><% end %>
+    </div>
+  <% end %>
+</section>

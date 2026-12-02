@@ -1,0 +1,24 @@
+<% location = [supplier.city, supplier.state_name, supplier.country_code].filter_map(&:presence).uniq.join(", ") %>
+<% tags = supplier.tags.select(&:present?).uniq %>
+<article class="supplier-card">
+  <div class="supplier-card__top">
+    <span class="supplier-card__icon"><i class="fas fa-building" aria-hidden="true"></i></span>
+    <%= render "suppliers/supplier_status", supplier: supplier %>
+  </div>
+  <h2 class="h5"><%= link_to supplier.name, supplier_path(supplier), data: { turbo_frame: "_top" } %></h2>
+  <dl class="supplier-card__facts">
+    <% if supplier.category.present? %><div><dt>Category</dt><dd><%= supplier.category %></dd></div><% end %>
+    <% if location.present? %><div><dt><i class="fas fa-location-dot" aria-hidden="true"></i> Location</dt><dd><%= location %></dd></div><% end %>
+    <% if supplier.erp_vendor_id.present? %><div><dt>ERP reference</dt><dd><%= supplier.erp_vendor_id %></dd></div><% end %>
+    <% if supplier.size.present? %><div><dt>Company size</dt><dd><%= supplier.size.humanize %></dd></div><% end %>
+  </dl>
+  <% if tags.any? %>
+    <ul class="supplier-card__tags" aria-label="Supplier tags">
+      <% tags.first(3).each do |tag| %><li><%= tag %></li><% end %>
+      <% if tags.size > 3 %><li class="supplier-card__more">+<%= tags.size - 3 %> more</li><% end %>
+    </ul>
+  <% end %>
+  <%= link_to supplier_path(supplier), class: "supplier-card__action", data: { turbo_frame: "_top" } do %>
+    View supplier <i class="fas fa-arrow-right" aria-hidden="true"></i>
+  <% end %>
+</article>

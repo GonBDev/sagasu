@@ -39,13 +39,16 @@ class DashboardsControllerTest < ActionDispatch::IntegrationTest
     sign_in buyer
     get dashboard_path
     assert_response :success
+    assert_select "html[lang='en']"
+    assert_select "a.skip-link[href='#main-content']", text: "Skip to main content"
+    assert_select "main#main-content h1"
     assert_select "section[aria-label='Dashboard summary'] p.h2" do |counts|
       assert_equal %w[2 1 0 1], counts.map { |count| count.text.strip }
     end
-    assert_select "#quick-start a", text: "Own returned RFQ"
+    assert_select "#quick-start a", text: /Own returned RFQ/
     assert_select "article h3", text: "Private approval RFQ", count: 0
-    assert_select "article progress[value='1'][max='1']"
-    assert_select "main a[href=?]", new_project_path, text: /New project/
+    assert_select ".dashboard-workflow .is-complete", minimum: 2
+    assert_select "main a[href=?]", new_project_path, count: 0
     get dashboard_path, params: { status: "returned" }
     assert_select "article h3", text: "Own returned RFQ"
     assert_select "article h3", text: "Own draft RFQ", count: 0
@@ -55,6 +58,21 @@ class DashboardsControllerTest < ActionDispatch::IntegrationTest
     assert_select "article h3", text: "Private approval RFQ"
     assert_select "#quick-start a", text: "Own returned RFQ", count: 0
     assert_select "main a[href=?]", new_project_path, count: 0
+  end
+
+  test "project cards show workflow progress and an authorized continuation action" do
+    buyer = account("dashboard-progress", :buyer)
+    project = buyer.projects.create!(title: "Continue this RFQ")
+    project.items.create!(description: "Steel", quantity: 4, unit_of_measure: "kg")
+    sign_in buyer
+
+    get dashboard_path
+
+    assert_select ".dashboard-project-card", count: 1 do
+      assert_select ".dashboard-workflow .is-current", text: /Materials/
+      assert_select "a[href=?]", bidder_list_materials_project_path(project), text: /Continue/
+    end
+    assert_select ".dashboard-bot[href=?]", messages_path, text: /Sagasu Bot/
   end
 
   test "assigned approver sees a task without seeing the buyer's project grid" do
@@ -68,7 +86,7 @@ class DashboardsControllerTest < ActionDispatch::IntegrationTest
 
     sign_in reviewer
     get dashboard_path
-    assert_select "#quick-start a[href=?]", bidder_list_approval_project_path(project), text: "Assigned review"
+    assert_select "#quick-start a[href=?]", bidder_list_approval_project_path(project), text: /Assigned review/
     assert_select "article h3", text: "Assigned review", count: 0
     assert_select "main a[href=?]", new_project_path, count: 0
 

@@ -39,6 +39,7 @@ class ReviewsControllerTest < ActionDispatch::IntegrationTest # rubocop:disable 
     get supplier_path(@supplier)
     assert_response :success
     assert_select "#review_#{@public_review.id}"
+    assert_select "#review_#{@public_review.id} .supplier-observation__status--unverified", text: /Unverified/
     assert_select "#review_#{@restricted_review.id}", count: 0
     assert_select "form[action=?]", supplier_reviews_path(@supplier)
     assert_select "a[href=?]", edit_supplier_review_path(@supplier, @public_review), count: 0
@@ -113,7 +114,7 @@ class ReviewsControllerTest < ActionDispatch::IntegrationTest # rubocop:disable 
     assert_select "#supplier-reviews article", count: 3
     assert_select "#review_#{@restricted_review.id}"
     assert_select "#supplier-reviews form", count: 0
-    assert_select "#supplier-reviews a", count: 0
+    assert_select "#supplier-reviews .supplier-observation__actions", count: 0
     assert_review_creation_denied
     assert_review_changes_denied(own_review)
     assert_review_changes_denied(@restricted_review)
@@ -146,7 +147,7 @@ class ReviewsControllerTest < ActionDispatch::IntegrationTest # rubocop:disable 
       post supplier_reviews_path(@supplier), params: { review: { comment: " " } }
     end
     assert_response :unprocessable_content
-    assert_select "#supplier-reviews .invalid-feedback", text: "Comment can't be blank"
+    assert_select ".supplier-detail__composer .invalid-feedback", text: "Comment can't be blank"
     assert_select "#review_#{@public_review.id}"
 
     patch supplier_review_path(@supplier, @public_review), params: { review: { comment: "  " } }

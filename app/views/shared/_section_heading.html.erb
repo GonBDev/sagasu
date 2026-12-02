@@ -1,0 +1,10 @@
+<div class="ui-section-heading <%= local_assigns[:class] %>">
+  <div>
+    <% if local_assigns[:eyebrow].present? %><p class="ui-section-heading__eyebrow"><%= eyebrow %></p><% end %>
+    <h2 id="<%= local_assigns[:id] %>" class="<%= local_assigns.fetch(:heading_class, nil) %>">
+      <% if local_assigns[:icon].present? %><i class="fas fa-<%= icon %>" aria-hidden="true"></i><% end %>
+      <%= title %>
+    </h2>
+  </div>
+  <%= yield if block_given? %>
+</div>

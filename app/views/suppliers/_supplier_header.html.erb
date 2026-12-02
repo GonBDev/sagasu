@@ -1,0 +1,15 @@
+<% location = [supplier.city, supplier.state_name, supplier.country_code].filter_map(&:presence).uniq.join(", ") %>
+<header class="supplier-detail__masthead">
+  <div class="supplier-detail__identity-icon" aria-hidden="true"><i class="fas fa-building"></i></div>
+  <div class="supplier-detail__identity">
+    <div class="supplier-detail__title-row">
+      <h1><%= supplier.name %></h1>
+      <%= render "suppliers/supplier_status", supplier: supplier, dark: true %>
+    </div>
+    <div class="supplier-detail__meta">
+      <span><i class="fas fa-barcode" aria-hidden="true"></i> ERP <%= supplier.erp_vendor_id.presence || "Not provided" %></span>
+      <span><i class="fas fa-location-dot" aria-hidden="true"></i> <%= location.presence || "Location not provided" %></span>
+    </div>
+    <p class="supplier-detail__description"><%= supplier.description.presence || "No supplier description has been provided." %></p>
+  </div>
+</header>

@@ -11,4 +11,14 @@ module ApplicationHelper
 
     Cloudinary::Utils.cloudinary_url("sagasu/site-assets/mascot-success", secure: true, format: "webp")
   end
+
+  def safe_supplier_website_url(value)
+    return if value.blank?
+
+    candidate = value.match?(/\Ahttps?:\/\//i) ? value : "https://#{value}"
+    uri = URI.parse(candidate)
+    candidate if uri.host.present? && uri.scheme.downcase.in?(%w[http https])
+  rescue URI::InvalidURIError
+    nil
+  end
 end

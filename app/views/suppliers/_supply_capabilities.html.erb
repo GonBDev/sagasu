@@ -1,0 +1,25 @@
+<section class="supplier-detail__panel" aria-labelledby="supplier-capabilities-heading">
+  <div class="supplier-detail__section-heading">
+    <div><p class="supplier-detail__eyebrow">Purchasing fit</p><h2 id="supplier-capabilities-heading">Supply capabilities</h2></div>
+    <i class="fas fa-boxes-stacked" aria-hidden="true"></i>
+  </div>
+  <dl class="supplier-detail__capabilities">
+    <div><dt>Category</dt><dd><%= supplier.category.presence || "Not provided" %></dd></div>
+    <div>
+      <dt>Tags</dt>
+      <dd class="supplier-detail__tags">
+        <% if supplier.tags.any? %>
+          <% supplier.tags.each do |tag| %><span><%= tag %></span><% end %>
+        <% else %>
+          <span class="supplier-detail__tag-empty">Not provided</span>
+        <% end %>
+      </dd>
+    </div>
+  </dl>
+  <% if supplier.ai_comments.present? %>
+    <div class="supplier-detail__ai">
+      <strong><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> AI-generated context</strong>
+      <p><%= supplier.ai_comments %></p>
+    </div>
+  <% end %>
+</section>
