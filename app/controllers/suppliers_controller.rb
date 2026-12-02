@@ -3,6 +3,11 @@ class SuppliersController < ApplicationController
   PURCHASE_HISTORY_PER_PAGE = 25
   DISPLAY_MODES = %w[grid table].freeze
   PROFILE_SECTIONS = %w[overview purchase_history homologation observations].freeze
+  COMPARISON_SECTIONS = {
+    "reviews" => "observations",
+    "homologations" => "homologation",
+    "purchase_history" => "purchase_history"
+  }.freeze
   after_action :verify_authorized
   after_action :verify_policy_scoped, only: :show
 
@@ -39,7 +44,8 @@ class SuppliersController < ApplicationController
   def show
     @supplier = Supplier.find(params[:id])
     authorize @supplier
-    @section = params[:section].presence_in(PROFILE_SECTIONS) || "overview"
+    @comparison_section = params[:comparison_section].presence_in(COMPARISON_SECTIONS.keys)
+    @section = COMPARISON_SECTIONS[@comparison_section] || params[:section].presence_in(PROFILE_SECTIONS) || "overview"
     @can_view_purchase_history = policy(@supplier).view_purchase_history?
     @can_view_purchase_prices = policy(@supplier).view_purchase_prices?
     @can_view_homologations = policy(@supplier).view_homologations?
@@ -47,13 +53,19 @@ class SuppliersController < ApplicationController
 
     authorize_profile_section!
     policy_scope(@supplier.reviews)
+    load_comparison_context! if comparison_frame_request?
 
     case @section
     when "overview" then load_overview
-    when "purchase_history" then load_purchase_history
+    when "purchase_history" then comparison_frame_request? ? load_comparison_purchase_history : load_purchase_history
     when "homologation" then load_homologations
     when "observations" then load_observations
     end
+
+    return unless comparison_frame_request?
+
+    load_comparison_record
+    render "suppliers/comparison_details", layout: false
   end
 
   private
@@ -82,8 +94,8 @@ class SuppliersController < ApplicationController
 
     @current_homologations = supplier_homologations.date_valid_on(Date.current).recent_first.limit(3)
     @future_homologations = supplier_homologations
-                               .where(certificate_date: (Date.current + 1.day)..)
-                               .recent_first.limit(3)
+                            .where(certificate_date: (Date.current + 1.day)..)
+                            .recent_first.limit(3)
   end
 
   def load_purchase_history
@@ -108,8 +120,8 @@ class SuppliersController < ApplicationController
     @purchase_histories = page_relation
     @purchase_status_options = PurchaseHistory.statuses.keys
     @purchase_currency_options = supplier_purchase_histories
-                                   .where.not(currency: [nil, ""])
-                                   .distinct.order(:currency).pluck(:currency)
+                                 .where.not(currency: [nil, ""])
+                                 .distinct.order(:currency).pluck(:currency)
   end
 
   def filtered_purchase_histories
@@ -135,6 +147,50 @@ class SuppliersController < ApplicationController
   def load_observations
     @reviews = visible_reviews
     @review = @supplier.reviews.build
+  end
+
+  def comparison_frame_request?
+    @comparison_section.present? && request.headers["Turbo-Frame"] == "comparison-details-frame"
+  end
+
+  def load_comparison_context!
+    @comparison_project = Project.find(params.require(:comparison_project_id))
+    authorize @comparison_project, :show?
+    @comparison_item_group = @comparison_project.item_groups.find(params.require(:comparison_item_group_id))
+    @comparison_entry = @comparison_item_group.group_suppliers.comparison_candidates.find_by!(supplier: @supplier)
+    @comparison_context = {
+      project_id: @comparison_project.id,
+      item_group_id: @comparison_item_group.id,
+      section: @comparison_section
+    }
+  end
+
+  def load_comparison_purchase_history
+    material_codes = @comparison_item_group.items.where.not(erp_material: [nil, ""]).distinct.pluck(:erp_material)
+    relation = supplier_purchase_histories.where(erp_material: material_codes).recent_first
+    unless @can_view_purchase_prices
+      relation = relation.select(*(PurchaseHistory.column_names - %w[unit_price price_unit subtotal]))
+    end
+    @purchase_histories = relation
+    @purchase_count = relation.size
+  end
+
+  def load_comparison_record
+    record_id = params[:comparison_record_id].presence
+    return unless record_id
+
+    @comparison_record = case @comparison_section
+                         when "reviews" then @reviews.find { |review| review.id == record_id.to_i }
+                         when "homologations" then comparison_homologations.find do |record|
+                           record.id == record_id.to_i
+                         end
+                         when "purchase_history" then @purchase_histories.find { |record| record.id == record_id.to_i }
+                         end
+    raise ActiveRecord::RecordNotFound unless @comparison_record
+  end
+
+  def comparison_homologations
+    @current_homologations.to_a + @future_homologations.to_a + @expired_homologations.to_a
   end
 
   def supplier_purchase_histories

@@ -12,11 +12,14 @@
       </div>
     <% else %>
       <div class="supplier-detail__feed">
-        <%= render partial: "suppliers/observation", collection: @reviews, as: :review, locals: { supplier: supplier } %>
+        <%= render partial: "suppliers/observation", collection: @reviews, as: :review,
+                   locals: { supplier: supplier, comparison_context: local_assigns[:comparison_context] } %>
       </div>
     <% end %>
   </section>
-  <aside class="supplier-detail__sidebar">
-    <%= render "suppliers/observation_form", supplier: supplier, review: @review if policy(@review).create? %>
-  </aside>
+  <% unless local_assigns[:comparison_context] %>
+    <aside class="supplier-detail__sidebar">
+      <%= render "suppliers/observation_form", supplier: supplier, review: @review if policy(@review).create? %>
+    </aside>
+  <% end %>
 </div>

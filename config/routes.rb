@@ -52,6 +52,14 @@ Rails.application.routes.draw do
       post :import, on: :collection
     end
     resources :item_groups, only: %i[create update destroy] do
+      member do
+        get :comparison, to: "supplier_comparisons#show"
+        post :add_comparison_supplier, to: "supplier_comparisons#add"
+        patch "comparison_suppliers/:group_supplier_id", to: "supplier_comparisons#promote",
+              as: :promote_comparison_supplier
+        delete "comparison_suppliers/:group_supplier_id", to: "supplier_comparisons#remove",
+               as: :remove_comparison_supplier
+      end
       post :suggest_suppliers, on: :member
       post :suggest_suppliers_for_all, on: :collection
       patch :shortlist_supplier, on: :member

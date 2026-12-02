@@ -1,0 +1,18 @@
+<div class="supplier-history__table-wrap">
+  <table class="table supplier-history__table">
+    <caption class="visually-hidden">Purchase history for <%= supplier.name %></caption>
+    <thead>
+      <tr>
+        <th>Purchase order</th><th>Date</th><th>Buyer</th><th>Material</th><th>Description</th><th>UoM</th>
+        <th class="text-end">Quantity</th><th>Currency</th>
+        <% if can_view_prices %><th class="text-end">Unit price</th><th class="text-end">Price unit</th><th class="text-end">Subtotal</th><% end %>
+        <th>Status</th><th>Source</th><% if local_assigns[:comparison_context] %><th><span class="visually-hidden">Actions</span></th><% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <%= render partial: "suppliers/purchase_history_row", collection: purchase_histories, as: :purchase,
+                 locals: { supplier: supplier, can_view_prices: can_view_prices,
+                           comparison_context: local_assigns[:comparison_context] } %>
+    </tbody>
+  </table>
+</div>

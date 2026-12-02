@@ -1,0 +1,23 @@
+<dialog class="comparison-dialog"
+        aria-labelledby="comparison-dialog-title"
+        data-comparison-dialog-target="dialog"
+        data-action="click->comparison-dialog#backdrop cancel->comparison-dialog#cancel close->comparison-dialog#closed">
+  <div class="comparison-dialog__surface">
+    <header class="comparison-dialog__toolbar">
+      <button type="button" class="btn btn-sm btn-outline-primary comparison-dialog__back"
+              hidden disabled data-comparison-dialog-target="back" data-action="comparison-dialog#back">
+        <i class="fas fa-arrow-left" aria-hidden="true"></i> Back
+      </button>
+      <h2 id="comparison-dialog-title" data-comparison-dialog-target="title">Supplier details</h2>
+      <button type="button" class="btn btn-sm btn-primary comparison-dialog__close"
+              data-comparison-dialog-target="close" data-action="comparison-dialog#close">
+        Close <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+    </header>
+    <div class="comparison-dialog__body">
+      <%= turbo_frame_tag "comparison-details-frame",
+                          data: { comparison_dialog_target: "frame",
+                                  action: "turbo:frame-load->comparison-dialog#loaded" } %>
+    </div>
+  </div>
+</dialog>

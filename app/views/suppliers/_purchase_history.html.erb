@@ -32,33 +32,9 @@
       <p>Try changing the filters, or confirm that historical records have been imported for this ERP vendor.</p>
     </div>
   <% else %>
-    <div class="supplier-history__table-wrap">
-      <table class="table supplier-history__table">
-        <caption class="visually-hidden">Purchase history for <%= supplier.name %></caption>
-        <thead><tr><th>Purchase order</th><th>Date</th><th>Buyer</th><th>Material</th><th>Description</th><th>UoM</th><th class="text-end">Quantity</th><th>Currency</th><% if @can_view_purchase_prices %><th class="text-end">Unit price</th><th class="text-end">Price unit</th><th class="text-end">Subtotal</th><% end %><th>Status</th><th>Source</th></tr></thead>
-        <tbody>
-          <% @purchase_histories.each do |purchase| %>
-            <tr>
-              <td><strong><%= purchase.po_order %></strong><span>Position <%= purchase.po_position %></span></td>
-              <td><%= purchase.purchase_date ? l(purchase.purchase_date, format: :long) : "—" %></td>
-              <td><%= purchase.buyer.presence || "—" %></td>
-              <td><%= purchase.erp_material.presence || "—" %></td>
-              <td class="supplier-history__description"><%= purchase.description %></td>
-              <td><%= purchase.unit_of_measure.presence || "—" %></td>
-              <td class="text-end"><%= number_with_precision(purchase.quantity, strip_insignificant_zeros: true) %></td>
-              <td><%= purchase.currency.presence || "—" %></td>
-              <% if @can_view_purchase_prices %>
-                <td class="text-end"><%= number_with_precision(purchase.unit_price, precision: 6, strip_insignificant_zeros: true) %></td>
-                <td class="text-end"><%= number_with_precision(purchase.price_unit, precision: 6, strip_insignificant_zeros: true) %></td>
-                <td class="text-end"><%= number_with_precision(purchase.subtotal || purchase.indicative_subtotal, precision: 2, delimiter: ",") %></td>
-              <% end %>
-              <td><span class="history-status history-status--<%= purchase.status %>"><i class="fas <%= purchase.status.in?(%w[purchased delivered]) ? 'fa-circle-check' : 'fa-clock' %>" aria-hidden="true"></i><%= purchase.status.humanize %></span></td>
-              <td><%= purchase.source_system %></td>
-            </tr>
-          <% end %>
-        </tbody>
-      </table>
-    </div>
+    <%= render "suppliers/purchase_history_table", supplier: supplier,
+                                                      purchase_histories: @purchase_histories,
+                                                      can_view_prices: @can_view_purchase_prices %>
     <nav class="supplier-pagination" aria-label="Purchase history pagination">
       <% pagination_params = request.query_parameters.except("page").merge(section: "purchase_history") %>
       <%= link_to "Previous", supplier_path(supplier, **pagination_params, page: @purchase_page - 1), class: "btn btn-outline-primary", aria: { disabled: @purchase_page == 1 } unless @purchase_page == 1 %>

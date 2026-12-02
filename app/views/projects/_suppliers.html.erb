@@ -1,129 +1,116 @@
-<section aria-labelledby="supplier-suggestions-title">
-  <header class="d-flex flex-wrap flex-md-nowrap justify-content-between align-items-start gap-3 mb-3">
+<section class="supplier-selection" aria-labelledby="supplier-suggestions-title">
+  <header class="supplier-selection__page-header">
     <div>
-      <h2 id="supplier-suggestions-title" class="h4 mb-1">
-        <i class="fas fa-magnifying-glass me-1" aria-hidden="true"></i> Supplier suggestions
-      </h2>
+      <h2 id="supplier-suggestions-title"><i class="fas fa-magnifying-glass" aria-hidden="true"></i> Supplier suggestions</h2>
       <% suggested_count = suggestions_by_group.values.flatten.map(&:supplier_id).uniq.size %>
-      <p class="small text-body-secondary mb-0">
+      <p>
         <%= pluralize(groups.size, "group") %> · <%= pluralize(@items.size, "material") %> ·
         <%= materials_by_group.fetch(nil, []).size %> ungrouped · <%= pluralize(suggested_count, "supplier") %> suggested
       </p>
     </div>
     <% if can_manage_groups && groups.any? { |group| materials_by_group.key?(group.id) } %>
-      <%= button_to suggest_suppliers_for_all_project_item_groups_path(project), method: :post, class: "btn btn-ai text-nowrap",
-                    form: { class: "flex-shrink-0 ms-auto" },
-                    aria: { label: "AI Suggestion for all groups with materials" },
+      <%= button_to suggest_suppliers_for_all_project_item_groups_path(project), method: :post,
+                    class: "btn btn-ai supplier-selection__all-action",
+                    aria: { label: "Generate AI suggestions for all groups with materials" },
                     data: { turbo_submits_with: "Finding suppliers…" } do %>
-        AI Suggestion <i class="fa-solid fa-wand-magic-sparkles ms-1" aria-hidden="true"></i>
+        AI Suggestion <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
       <% end %>
     <% end %>
   </header>
 
   <% if groups.empty? %>
-    <div class="card bg-white rounded-4 p-3">
-      <p class="mb-0">
-        No material groups yet.
-        <%= link_to "View Groups", bidder_list_groups_project_path(project) %>
-      </p>
+    <div class="supplier-selection__empty">
+      <p>No material groups yet. <%= link_to "View Groups", bidder_list_groups_project_path(project) %></p>
     </div>
   <% end %>
 
-  <% groups.each do |group| %>
+  <% groups.each_with_index do |group, index| %>
     <% materials = materials_by_group.fetch(group.id, []) %>
     <% suggestions = suggestions_by_group.fetch(group.id, []) %>
-    <% selected_ids = selected_by_group.fetch(group.id, []).map(&:supplier_id) %>
-    <details open id="<%= dom_id(group, :supplier_search) %>"
-             class="card bg-white rounded-4 mb-3 project-form-disclosure project-form-disclosure--chevron-only"
+    <% selected_entries = selected_by_group.fetch(group.id, []) %>
+    <% selected_ids = selected_entries.map(&:supplier_id) %>
+    <% review_entries = suggestions.reject(&:selected?) %>
+    <details open id="<%= dom_id(group, :supplier_search) %>" class="supplier-group"
              aria-labelledby="<%= dom_id(group, :suppliers_title) %>">
-      <summary class="p-3 p-md-4">
-        <h3 class="h5 d-flex justify-content-between align-items-center gap-3 mb-0">
-          <span class="text-break">
-            <span id="<%= dom_id(group, :suppliers_title) %>" class="d-block"><%= group.title %></span>
-            <span class="d-block small text-body-secondary fw-normal mt-1">
-              <%= pluralize(materials.size, "material") %> · <%= pluralize(selected_ids.size, "supplier") %>
-            </span>
+      <summary class="supplier-group__header">
+        <span class="supplier-group__number"><%= index + 1 %></span>
+        <span class="supplier-group__icon" aria-hidden="true"><i class="fas fa-sitemap"></i></span>
+        <span class="supplier-group__identity">
+          <strong id="<%= dom_id(group, :suppliers_title) %>"><%= group.title %></strong>
+          <small><%= pluralize(materials.size, "material") %></small>
+        </span>
+        <span class="supplier-group__counts">
+          <span class="supplier-group__count supplier-group__count--selected">
+            <i class="fas fa-check" aria-hidden="true"></i> <%= selected_ids.size %> on the bidder list
           </span>
-          <i class="fas fa-chevron-down small text-primary flex-shrink-0 project-form-disclosure__chevron" aria-hidden="true"></i>
-        </h3>
+          <% if review_entries.any? %>
+            <span class="supplier-group__count supplier-group__count--review">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> <%= pluralize(review_entries.size, "to review") %>
+            </span>
+          <% end %>
+        </span>
+        <i class="fas fa-chevron-down supplier-group__chevron" aria-hidden="true"></i>
       </summary>
-      <div class="card-body p-3 p-md-4 border-top">
-        <% if can_manage_groups && materials.any? %>
-          <div class="d-flex justify-content-end">
-            <%= button_to suggest_suppliers_project_item_group_path(project, group),
-                          method: :post, class: "btn btn-outline-ai", title: "Suggest suppliers",
-                          aria: { label: "Suggest suppliers for #{group.title}" },
-                          data: { turbo_submits_with: "Finding suppliers…" } do %>
-              <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+
+      <div class="supplier-group__body">
+        <div class="supplier-group__toolbar">
+          <h3>Suppliers</h3>
+          <div>
+            <%= link_to comparison_project_item_group_path(project, group), class: "btn btn-outline-primary" do %>
+              <i class="fas fa-table-columns" aria-hidden="true"></i> Compare
+            <% end %>
+            <% if can_manage_groups && materials.any? %>
+              <% suggestion_action = suggestions.any? ? "Regenerate AI suggestions for this group" : "Generate AI suggestions for this group" %>
+              <%= button_to suggest_suppliers_project_item_group_path(project, group), method: :post,
+                            class: "btn btn-outline-ai supplier-group__ai-action",
+                            title: suggestion_action,
+                            aria: { label: "#{suggestion_action}: #{group.title}" },
+                            data: { turbo_submits_with: "Finding suppliers…" } do %>
+                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+              <% end %>
             <% end %>
           </div>
+        </div>
+
+        <% if selected_entries.any? %>
+          <section class="supplier-group__section" aria-labelledby="<%= dom_id(group, :selected_suppliers_title) %>">
+            <h4 id="<%= dom_id(group, :selected_suppliers_title) %>">On the bidder list <span><%= selected_entries.size %></span></h4>
+            <div class="supplier-group__selected-list">
+              <% selected_entries.each do |entry| %>
+                <%= render "projects/supplier_selection_row", entry: entry, group: group, project: project,
+                           evidence: recommendation_evidence.fetch(entry.id, {}), selected: true,
+                           can_manage_groups: can_manage_groups %>
+              <% end %>
+            </div>
+          </section>
         <% end %>
 
-        <% if suggestions.empty? %>
-          <p class="text-body-secondary mb-0 mt-3">
-            <%= materials.empty? ? "This group has no materials." : "No AI suggestions for this group yet." %>
-          </p>
-        <% else %>
-          <ul class="list-group list-group-flush mt-2">
-            <% suggestions.each do |suggestion| %>
-              <li class="list-group-item bg-white px-0 py-3 text-break">
-                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                  <%= link_to suggestion.supplier.name, supplier_path(suggestion.supplier), class: "fw-semibold" %>
-                  <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis">AI suggested</span>
-                  <% if suggestion.selected? %>
-                    <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Selected</span>
-                  <% end %>
-                  <% unless suggestion.supplier.active? %>
-                    <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis">Inactive</span>
-                  <% end %>
-                </div>
-                <div class="supplier-recommendation__reason">
-                  <strong><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> AI recommendation</strong>
-                  <p class="mb-0"><%= suggestion.ai_reason %></p>
-                </div>
-                <%= render "projects/supplier_recommendation_evidence",
-                           suggestion: suggestion,
-                           evidence: recommendation_evidence.fetch(suggestion.id, {}) %>
-                <% if can_manage_groups && (suggestion.selected? || suggestion.supplier.active?) %>
-                  <%= button_to(suggestion.selected? ? "Remove from draft" : "Add to group",
-                                shortlist_supplier_project_item_group_path(project, group), method: :patch,
-                                params: { supplier_id: suggestion.supplier_id, selected: (!suggestion.selected?).to_s },
-                                class: "btn btn-sm btn-outline-primary mt-2") %>
-                <% end %>
-              </li>
-            <% end %>
-          </ul>
-        <% end %>
+        <section class="supplier-group__section" aria-labelledby="<%= dom_id(group, :review_suppliers_title) %>">
+          <h4 id="<%= dom_id(group, :review_suppliers_title) %>">Suggestions to review <span><%= review_entries.size %></span></h4>
+          <% if review_entries.empty? %>
+            <p class="supplier-group__empty">
+              <%= materials.empty? ? "This group has no materials." : "No AI suggestions are waiting for review." %>
+            </p>
+          <% else %>
+            <div class="supplier-group__review-list">
+              <% review_entries.each do |entry| %>
+                <%= render "projects/supplier_selection_row", entry: entry, group: group, project: project,
+                           evidence: recommendation_evidence.fetch(entry.id, {}), selected: false,
+                           can_manage_groups: can_manage_groups %>
+              <% end %>
+            </div>
+          <% end %>
+        </section>
+
         <% if can_manage_groups %>
-          <%= turbo_frame_tag dom_id(group, :supplier_results), class: "d-block border-top pt-3 mt-3",
+          <%= turbo_frame_tag dom_id(group, :supplier_results), class: "supplier-group__search",
                               data: { turbo_action: "replace" } do %>
             <%= render "suppliers/searchbar", search_path: bidder_list_suppliers_project_path(project),
                                              query: search_group == group ? search_query : nil,
                                              group_id: group.id, input_id: dom_id(group, :supplier_query) %>
             <% if search_group == group && search_results %>
-              <% if search_results.empty? %>
-                <p class="text-body-secondary mt-3 mb-0">No active suppliers match your search.</p>
-              <% else %>
-                <ul class="list-group list-group-flush mt-2">
-                  <% search_results.each do |supplier| %>
-                    <li class="list-group-item px-0 d-flex flex-wrap align-items-center justify-content-between gap-2">
-                      <div class="text-break">
-                        <%= link_to supplier.name, supplier_path(supplier), class: "fw-semibold", data: { turbo_frame: "_top" } %>
-                        <% if supplier.category.present? %>
-                          <span class="d-block small text-body-secondary"><%= supplier.category %></span>
-                        <% end %>
-                      </div>
-                      <% if selected_ids.include?(supplier.id) %>
-                        <span class="badge bg-success-subtle text-success-emphasis">Selected</span>
-                      <% else %>
-                        <%= button_to "Add to group", shortlist_supplier_project_item_group_path(project, group),
-                                      method: :patch, params: { supplier_id: supplier.id, selected: "true", q: search_query },
-                                      class: "btn btn-sm btn-outline-primary" %>
-                      <% end %>
-                    </li>
-                  <% end %>
-                </ul>
-              <% end %>
+              <%= render "projects/supplier_search_results", search_results: search_results,
+                         selected_ids: selected_ids, project: project, group: group, search_query: search_query %>
             <% end %>
           <% end %>
         <% end %>

@@ -31,4 +31,13 @@
       <% end %>
     </div>
   <% end %>
+  <% if local_assigns[:comparison_context] %>
+    <% context = comparison_context %>
+    <%= link_to supplier_path(supplier, section: "observations", comparison_section: context[:section],
+                              comparison_project_id: context[:project_id], comparison_item_group_id: context[:item_group_id],
+                              comparison_record_id: review.id, anchor: dom_id(review)),
+                class: "supplier-observation__focus", data: { turbo: false, action: "click->comparison-dialog#navigate" } do %>
+      Focus review <i class="fas fa-chevron-right" aria-hidden="true"></i>
+    <% end %>
+  <% end %>
 </article>

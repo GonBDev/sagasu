@@ -2,12 +2,20 @@
 <% homologations = evidence.fetch(:homologations, []) %>
 <% reviews = evidence.fetch(:reviews, []) %>
 <% limitations = evidence.fetch(:limitations, []) %>
+<% explanation_authorized = local_assigns.fetch(:explanation_authorized, evidence.fetch(:explanation_authorized, true)) %>
 <% has_capability = suggestion.supplier.category.present? || suggestion.supplier.tags.present? %>
-<% has_evidence = has_capability || purchases.any? || homologations.any? || reviews.any? || limitations.any? %>
+<% has_explanation = suggestion.ai_suggested? && suggestion.ai_reason.present? && explanation_authorized %>
+<% has_evidence = has_explanation || has_capability || purchases.any? || homologations.any? || reviews.any? || limitations.any? %>
 <% if has_evidence %>
-  <details class="supplier-recommendation__evidence mt-2">
-    <summary><i class="fas fa-database" aria-hidden="true"></i> Supporting evidence</summary>
+  <details class="supplier-recommendation__evidence">
+    <summary><i class="fas fa-caret-right" aria-hidden="true"></i> Details</summary>
     <div class="supplier-recommendation__evidence-body">
+      <% if has_explanation %>
+        <section class="supplier-recommendation__detail-reason" aria-label="AI recommendation">
+          <h4><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> AI recommendation</h4>
+          <p><%= suggestion.ai_reason %></p>
+        </section>
+      <% end %>
       <% if has_capability %>
         <section aria-label="Capability match">
           <h4><i class="fas fa-puzzle-piece" aria-hidden="true"></i> Capability match</h4>
@@ -76,4 +84,10 @@
       <% end %>
     </div>
   </details>
+<% end %>
+<% if suggestion.ai_suggested? && !explanation_authorized %>
+  <p class="supplier-recommendation__restricted">
+    <i class="fas fa-lock" aria-hidden="true"></i>
+    Recommendation explanation is unavailable with your current evidence permissions.
+  </p>
 <% end %>

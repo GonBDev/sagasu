@@ -341,10 +341,11 @@ class ProjectsController < ApplicationController
     entries = GroupSupplier.where(item_group_id: @project.item_groups.select(:id))
                            .where("ai_suggested = ? OR selected = ?", true, true)
                            .includes(:supplier, :ai_run).order(:id).to_a
-    @supplier_suggestions_by_group = entries.select(&:ai_suggested?).group_by(&:item_group_id)
+    active_entries = entries.reject(&:declined?)
+    @supplier_suggestions_by_group = active_entries.select(&:ai_suggested?).group_by(&:item_group_id)
     @selected_suppliers_by_group = entries.select(&:selected?).group_by(&:item_group_id)
     @supplier_recommendation_evidence = SupplierRecommendationEvidenceResolver.new(
-      entries.select(&:ai_suggested?), user: current_user
+      active_entries.select(&:ai_suggested?), user: current_user
     ).call
     @bidder_list_unsaved = @latest_bidder_list_version.present? && !@bidder_list_saved
 

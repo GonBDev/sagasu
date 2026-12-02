@@ -11,7 +11,8 @@
       <section class="supplier-certificates__group" aria-labelledby="<%= heading.parameterize %>">
         <h3 id="<%= heading.parameterize %>"><%= heading %> <span><%= records.size %></span></h3>
         <div class="supplier-certificates__grid">
-          <%= render partial: "suppliers/certificate", collection: records, as: :certificate %>
+          <%= render partial: "suppliers/certificate", collection: records, as: :certificate,
+                     locals: { supplier: supplier, comparison_context: local_assigns[:comparison_context] } %>
         </div>
       </section>
     <% end %>

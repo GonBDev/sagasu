@@ -1,0 +1,21 @@
+<% if search_results.empty? %>
+  <p class="supplier-group__empty">No active suppliers match your search.</p>
+<% else %>
+  <ul class="supplier-search-results">
+    <% search_results.each do |supplier| %>
+      <li>
+        <div>
+          <%= link_to supplier.name, supplier_path(supplier), data: { turbo_frame: "_top" } %>
+          <% if supplier.category.present? %><span><%= supplier.category %></span><% end %>
+        </div>
+        <% if selected_ids.include?(supplier.id) %>
+          <span class="supplier-selection-row__selected-status"><i class="fas fa-check" aria-hidden="true"></i> Selected</span>
+        <% else %>
+          <%= button_to "Add to list", shortlist_supplier_project_item_group_path(project, group), method: :patch,
+                        params: { supplier_id: supplier.id, selected: "true", q: search_query },
+                        class: "btn btn-sm btn-outline-primary" %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

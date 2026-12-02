@@ -1,4 +1,4 @@
-<article class="supplier-certificate">
+<article id="<%= dom_id(certificate) %>" class="supplier-certificate">
   <% state = certificate.validity_state %>
   <header>
     <div><p class="supplier-detail__eyebrow"><%= certificate.certification_office %></p><h4><%= certificate.certificate_number.presence || "Certificate number not provided" %></h4></div>
@@ -11,4 +11,13 @@
     <div><dt>Source system</dt><dd><%= certificate.source_system %></dd></div>
   </dl>
   <% if certificate.notes.present? %><p class="supplier-certificate__notes"><strong>Notes</strong><br><%= certificate.notes %></p><% end %>
+  <% if local_assigns[:comparison_context] %>
+    <% context = comparison_context %>
+    <%= link_to supplier_path(supplier, section: "homologation", comparison_section: context[:section],
+                              comparison_project_id: context[:project_id], comparison_item_group_id: context[:item_group_id],
+                              comparison_record_id: certificate.id, anchor: dom_id(certificate)),
+                class: "supplier-certificate__focus", data: { turbo: false, action: "click->comparison-dialog#navigate" } do %>
+      View record <i class="fas fa-chevron-right" aria-hidden="true"></i>
+    <% end %>
+  <% end %>
 </article>

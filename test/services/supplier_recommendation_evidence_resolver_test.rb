@@ -24,15 +24,18 @@ class SupplierRecommendationEvidenceResolverTest < ActiveSupport::TestCase
     resolved = SupplierRecommendationEvidenceResolver.new([entry], user: buyer).call.fetch(entry.id)
     assert_equal [own_purchase.id], resolved.fetch(:purchases).map(&:id)
     assert_equal [visible_review.id], resolved.fetch(:reviews).map(&:id)
-    assert_equal ["Confirm capacity."], resolved.fetch(:limitations)
+    assert_empty resolved.fetch(:limitations)
+    assert_not resolved.fetch(:explanation_authorized)
 
     v1_run = project.ai_runs.create!(user: buyer, kind: :supplier_suggestion, status: "completed",
                                      output: JSON.generate([{ supplier_id: other.id, reason: "Legacy" }]))
-    v1_entry = group.group_suppliers.create!(supplier: other, source: :ai, ai_suggested: true, ai_run: v1_run)
+    v1_entry = group.group_suppliers.create!(supplier: other, source: :ai, ai_suggested: true,
+                                             ai_reason: "Legacy", ai_run: v1_run)
     legacy = SupplierRecommendationEvidenceResolver.new([v1_entry], user: buyer).call.fetch(v1_entry.id)
     assert_empty legacy.fetch(:purchases)
     assert_empty legacy.fetch(:homologations)
     assert_empty legacy.fetch(:reviews)
+    assert legacy.fetch(:explanation_authorized)
   end
 
   private
