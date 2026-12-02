@@ -83,6 +83,33 @@ class AiSupplierRecommendationsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".supplier-group__review-list ##{ActionView::RecordIdentifier.dom_id(suggestion, :selection)}"
   end
 
+  test "main supplier discovery action owns an accessible hidden activity notification" do
+    get bidder_list_suppliers_project_path(@project)
+
+    assert_response :success
+    assert_select ".supplier-selection[data-controller='ai-activity']" do |sections|
+      actions = sections.first["data-action"]
+      assert_includes actions, "turbo:submit-start->ai-activity#start"
+      assert_includes actions, "turbo:submit-end->ai-activity#finish"
+      assert_includes actions, "turbo:before-visit@document->ai-activity#cancel"
+      assert_includes actions, "turbo:before-cache@document->ai-activity#beforeCache"
+
+      messages = JSON.parse(sections.first["data-ai-activity-messages-value"])
+      assert_equal 7, messages.size
+      assert_equal "Understanding your purchasing requirements...", messages.first
+      assert_equal "Preparing your supplier recommendations...", messages.last
+    end
+    assert_select "form[data-ai-activity-target='form'][action=?]",
+                  suggest_suppliers_for_all_project_item_groups_path(@project)
+    assert_select ".supplier-group form[data-ai-activity-target='form']", count: 0
+    assert_select ".ai-activity[hidden][aria-hidden='true'][data-ai-activity-target='notification']" do
+      assert_select "img.ai-activity__mascot[src*='mascot/research'][width='144'][height='96'][alt='']"
+      assert_select ".ai-activity__title", text: "Sagasu is finding potential suppliers"
+      assert_select ".ai-activity__progress[role='progressbar'][aria-label='Supplier discovery in progress']"
+    end
+    assert_select "[role='status'][aria-live='polite'][data-ai-activity-target='announcement']"
+  end
+
   test "V2 tags use authorized records while restricted explanations never enter the DOM" do
     @supplier.update!(erp_vendor_id: "ERP-UI-EVIDENCE", category: "Electrical")
     purchase = PurchaseHistory.create!(po_order: "UI-PO", po_position: "10",
@@ -147,7 +174,8 @@ class AiSupplierRecommendationsControllerTest < ActionDispatch::IntegrationTest
     get comparison_project_item_group_path(@project, @cables)
     assert_response :success
     assert_select "h1", text: /“#{@cables.title}”/
-    assert_select ".supplier-comparison__table a[href=?]", supplier_path(@supplier), text: /#{Regexp.escape(@supplier.name)}/
+    assert_select ".supplier-comparison__table a[href=?]", supplier_path(@supplier),
+                  text: /#{Regexp.escape(@supplier.name)}/
     assert_select "a[href=?]", bidder_list_suppliers_project_path(@project,
                                                                   anchor: "supplier_search_item_group_#{@cables.id}")
 

@@ -8,7 +8,7 @@
   <div class="supplier-comparison__topbar">
     <div class="supplier-comparison__intro">
       <%= link_to bidder_list_suppliers_project_path(project, anchor: dom_id(item_group, :supplier_search)),
-                  class: "supplier-comparison__back" do %>
+                  class: "supplier-comparison__back", data: { turbo_frame: "_top" } do %>
         <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to <%= project.title %>
       <% end %>
 

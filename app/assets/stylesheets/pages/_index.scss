@@ -963,6 +963,70 @@
   &__empty p { margin: 0; }
 }
 
+.ai-activity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: .75rem 1rem;
+  overflow: hidden;
+  background: $tangerine-soft;
+  border: 1px solid $tangerine;
+  border-radius: .75rem;
+
+  &[hidden] { display: none; }
+
+  &__mascot {
+    flex: 0 0 auto;
+    width: 9rem;
+    height: auto;
+    animation: ai-activity-float 3s ease-in-out infinite;
+  }
+
+  &__content { min-width: 0; flex: 1; }
+  &__title { margin: 0; color: $ink; font-size: 1rem; font-weight: 700; }
+  &__message {
+    margin: .15rem 0 0;
+    color: $ink;
+    font-size: .875rem;
+    transition: opacity .15s ease-in-out;
+
+    &.is-changing { opacity: 0; }
+  }
+  &__description { margin: .1rem 0 .5rem; color: $muted; font-size: .75rem; }
+  &__progress {
+    height: .25rem;
+    overflow: hidden;
+    background: rgba($tangerine, .28);
+    border-radius: 999px;
+  }
+  &__progress span {
+    display: block;
+    width: 38%;
+    height: 100%;
+    background: $tangerine;
+    border-radius: inherit;
+    animation: ai-activity-progress 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes ai-activity-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes ai-activity-progress {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(290%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-activity__mascot,
+  .ai-activity__progress span { animation: none; }
+  .ai-activity__message { transition: none; }
+}
+
 .supplier-group {
   margin-bottom: 1rem;
   overflow: clip;
@@ -1237,6 +1301,10 @@ body.comparison-dialog-open { overflow: hidden; }
 }
 
 @include media-breakpoint-down(sm) {
+  .ai-activity { gap: .75rem; padding: .65rem .75rem; }
+  .ai-activity__mascot { width: 6rem; }
+  .ai-activity__title { font-size: .9rem; }
+  .ai-activity__message { font-size: .8rem; }
   .supplier-history, .supplier-certificates { padding: .875rem; }
   .supplier-history__filter-actions .btn { flex: 1; }
   .supplier-certificates__grid { grid-template-columns: minmax(0, 1fr); }
