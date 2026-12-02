@@ -15,11 +15,19 @@ class SupplierRecommendationEvidenceResolver
 
     entries.to_h do |entry|
       payload = payloads.fetch(entry.id)
+      purchases_for_entry = records_for(entry, payload, "purchase_history_ids", purchases)
+      homologations_for_entry = records_for(entry, payload, "homologation_ids", homologations)
+      reviews_for_entry = records_for(entry, payload, "review_ids", reviews)
+      legacy = legacy_payload?(payload)
+      explanation_authorized = reason_matches?(entry, payload) &&
+        (legacy || all_citations_authorized?(payload, purchases_for_entry, homologations_for_entry, reviews_for_entry))
       [entry.id, {
-        purchases: records_for(entry, payload, "purchase_history_ids", purchases),
-        homologations: records_for(entry, payload, "homologation_ids", homologations),
-        reviews: records_for(entry, payload, "review_ids", reviews),
-        limitations: Array(payload["limitations"]).grep(String).first(5)
+        purchases: purchases_for_entry,
+        homologations: homologations_for_entry,
+        reviews: reviews_for_entry,
+        limitations: explanation_authorized ? Array(payload["limitations"]).grep(String).first(5) : [],
+        legacy: legacy,
+        explanation_authorized: explanation_authorized
       }]
     end
   end
@@ -67,5 +75,32 @@ class SupplierRecommendationEvidenceResolver
                       end
       record if record && same_supplier
     end
+  end
+
+  def legacy_payload?(payload)
+    %w[purchase_history_ids homologation_ids review_ids limitations].none? { |key| payload.key?(key) }
+  end
+
+  def all_citations_authorized?(payload, purchases, homologations, reviews)
+    return false unless valid_citation_arrays?(payload)
+
+    citation_count(payload, "purchase_history_ids") == purchases.size &&
+      citation_count(payload, "homologation_ids") == homologations.size &&
+      citation_count(payload, "review_ids") == reviews.size
+  end
+
+  def citation_count(payload, key)
+    payload.fetch(key).uniq.size
+  end
+
+  def valid_citation_arrays?(payload)
+    %w[purchase_history_ids homologation_ids review_ids].all? do |key|
+      ids = payload[key]
+      ids.is_a?(Array) && ids.all?(Integer) && ids.uniq == ids
+    end
+  end
+
+  def reason_matches?(entry, payload)
+    payload.empty? || payload["reason"] == entry.ai_reason
   end
 end

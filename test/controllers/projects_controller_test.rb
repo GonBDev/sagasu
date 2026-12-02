@@ -336,15 +336,16 @@ end # Finish the cross-owner write test.
     sign_in owner
 
     get bidder_list_suppliers_project_path(@project)
-    assert_select "details[open] > summary" do
-      assert_select "span", text: /1 material\s*·\s*1 supplier/
+    assert_select "details.supplier-group[open] > summary" do
+      assert_select ".supplier-group__identity small", text: "1 material"
+      assert_select ".supplier-group__count--selected", text: /1 on the bidder list/
     end
     assert_select "aside[aria-labelledby='draft-bidder-list-title'] a[title=?]", supplier.name, text: supplier.name
     assert_select "aside button[aria-label=?] .fa-trash-can", "Remove #{supplier.name} from #{@group.title}"
 
     patch shortlist_supplier_project_item_group_path(@project, @group), params: { supplier_id: supplier.id, selected: "false" }
     follow_redirect!
-    assert_select "details > summary span", text: /1 material\s*·\s*0 suppliers/
+    assert_select "details.supplier-group > summary .supplier-group__count--selected", text: /0 on the bidder list/
   end
 
   test "saving returns to the draft heading and only a matching draft shows the saved pill" do
@@ -472,12 +473,13 @@ end # Finish the cross-owner write test.
     assert_equal [certificate.id], persisted.fetch("homologation_ids")
 
     follow_redirect!
-    assert_select ".supplier-recommendation__reason", text: /Relevant cable capability/
-    assert_select ".supplier-recommendation__evidence summary", text: /Supporting evidence/
+    assert_select ".supplier-ai-badge[data-controller='popover'][data-popover-content-value*=?]",
+                  "Relevant cable capability."
+    assert_select ".supplier-recommendation__evidence summary", text: /Details/
     assert_select ".supplier-recommendation__evidence", text: /PO-AI-1/
     assert_select "a[href=?]", supplier_path(supplier, section: "purchase_history")
     assert_select "a[href=?]", supplier_path(supplier, section: "homologation")
-    assert_select ".badge", text: "Selected"
+    assert_select ".supplier-selection-row__selected-status", text: /On bidder list/
   ensure
     AiClient.define_singleton_method(:chat) { original.call } if original
   end

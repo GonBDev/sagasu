@@ -44,6 +44,128 @@ class AiSupplierRecommendationsControllerTest < ActionDispatch::IntegrationTest
     AiClient.define_singleton_method(:chat) { original.call } if original
   end
 
+  test "supplier workspace separates selected suppliers from suggestions and moves them through existing actions" do
+    manual = Supplier.create!(name: "Manual supplier", active: true, category: "Electrical")
+    selected_entry = @cables.group_suppliers.create!(supplier: manual, source: :search, selected: true)
+    run = @project.ai_runs.create!(user: @buyer, kind: :supplier_suggestion, status: "completed",
+                                   output: JSON.generate(valid_content.fetch("suggestions")))
+    suggestion = @cables.group_suppliers.create!(supplier: @supplier, source: :ai, ai_suggested: true,
+                                                 ai_reason: "Relevant electrical capability.", ai_run: run)
+
+    get bidder_list_suppliers_project_path(@project)
+    assert_response :success
+    assert_select ".supplier-group__selected-list ##{ActionView::RecordIdentifier.dom_id(selected_entry, :selection)}"
+    assert_select ".supplier-group__review-list ##{ActionView::RecordIdentifier.dom_id(suggestion, :selection)}"
+    assert_select ".supplier-group__count--selected", text: /1 on the bidder list/
+    assert_select ".supplier-group__count--review", text: /1 to review/
+    assert_select ".supplier-selection__all-action.btn-ai", text: /AI Suggestion/
+    assert_select "form[action=?] .supplier-group__ai-action.btn-outline-ai[title=?][aria-label=?]",
+                  suggest_suppliers_project_item_group_path(@project, @cables),
+                  "Regenerate AI suggestions for this group",
+                  "Regenerate AI suggestions for this group: Electrical cables" do
+      assert_select "i.fa-wand-magic-sparkles"
+    end
+    assert_select ".supplier-ai-badge[data-controller='popover']" \
+                  "[data-popover-content-value*='Relevant electrical capability.']"
+    assert_select ".supplier-recommendation__evidence:not([open]) > summary", text: /Details/
+    assert selected_entry.search?
+
+    patch shortlist_supplier_project_item_group_path(@project, @cables),
+          params: { supplier_id: @supplier.id, selected: "true" }
+    follow_redirect!
+    assert_select ".supplier-group__selected-list ##{ActionView::RecordIdentifier.dom_id(suggestion, :selection)}"
+    assert_select ".supplier-group__count--selected", text: /2 on the bidder list/
+    assert_select "aside[aria-labelledby='draft-bidder-list-title']", text: /Electrical Power Supplier/
+
+    patch shortlist_supplier_project_item_group_path(@project, @cables),
+          params: { supplier_id: @supplier.id, selected: "false" }
+    follow_redirect!
+    assert_select ".supplier-group__review-list ##{ActionView::RecordIdentifier.dom_id(suggestion, :selection)}"
+  end
+
+  test "V2 tags use authorized records while restricted explanations never enter the DOM" do
+    @supplier.update!(erp_vendor_id: "ERP-UI-EVIDENCE", category: "Electrical")
+    purchase = PurchaseHistory.create!(po_order: "UI-PO", po_position: "10",
+                                       supplier_erp_vendor_id: @supplier.erp_vendor_id,
+                                       description: "Power cable", price_unit: 1,
+                                       status: :delivered, source_system: "SAP")
+    certificate = Homologation.create!(supplier_erp_vendor_id: @supplier.erp_vendor_id,
+                                       certificate_number: "UI-CERT", certificate_date: 1.month.ago.to_date,
+                                       expiration_date: 10.days.from_now.to_date, certification_office: "BV",
+                                       homologation_type: :goods, source_system: "PORTAL")
+    content = valid_content
+    content["suggestions"].first.merge!("purchase_history_ids" => [purchase.id],
+                                        "homologation_ids" => [certificate.id],
+                                        "limitations" => ["Confirm current availability."])
+    run = @project.ai_runs.create!(user: @buyer, kind: :supplier_suggestion, status: "completed",
+                                   output: JSON.generate(content.fetch("suggestions")))
+    @cables.group_suppliers.create!(supplier: @supplier, source: :ai, ai_suggested: true,
+                                    ai_reason: "Delivered power cable under UI-PO.", ai_run: run)
+
+    get bidder_list_suppliers_project_path(@project)
+    assert_select ".supplier-evidence-tag", text: /1 cited PO position/
+    assert_select ".supplier-evidence-tag--positive", text: /1 delivered/
+    assert_select ".supplier-evidence-tag--warning", text: /BV · Goods · Expiring soon/
+    assert_select ".supplier-recommendation__evidence", text: /UI-PO/
+    assert_no_match(/scope match/i, response.body)
+
+    base = User.create!(email: "restricted-ui@example.test", password: "test-password")
+    base.user_roles.create!(role: :base)
+    restricted_project = base.projects.create!(title: "Restricted evidence project")
+    restricted_group = restricted_project.item_groups.create!(title: "Cables")
+    restricted_run = restricted_project.ai_runs.create!(
+      user: base, kind: :supplier_suggestion, status: "completed",
+      output: JSON.generate(content.fetch("suggestions"))
+    )
+    restricted_group.group_suppliers.create!(supplier: @supplier, source: :ai, ai_suggested: true,
+                                             ai_reason: "Delivered power cable under UI-PO.", ai_run: restricted_run)
+    sign_in base
+    get bidder_list_suppliers_project_path(restricted_project)
+    assert_response :success
+    assert_no_match "Delivered power cable under UI-PO.", response.body
+    assert_no_match "Confirm current availability.", response.body
+    assert_no_match "UI-PO", response.body
+    assert_select ".supplier-ai-badge--restricted"
+    assert_select ".supplier-recommendation__restricted", text: /unavailable with your current evidence permissions/
+  end
+
+  test "legacy catalog recommendation reason remains available" do
+    run = @project.ai_runs.create!(
+      user: @buyer, kind: :supplier_suggestion, status: "completed",
+      output: JSON.generate([{ supplier_id: @supplier.id, reason: "Legacy catalog fit." }])
+    )
+    @cables.group_suppliers.create!(supplier: @supplier, source: :ai, ai_suggested: true,
+                                    ai_reason: "Legacy catalog fit.", ai_run: run)
+
+    get bidder_list_suppliers_project_path(@project)
+    assert_select ".supplier-ai-badge[data-popover-content-value='Legacy catalog fit.']"
+    assert_select ".supplier-recommendation__detail-reason", text: /Legacy catalog fit/
+  end
+
+  test "comparison workspace uses project authorization and project-scoped group lookup" do
+    @cables.group_suppliers.create!(supplier: @supplier, source: :search, selected: true)
+    get comparison_project_item_group_path(@project, @cables)
+    assert_response :success
+    assert_select "h1", text: /“#{@cables.title}”/
+    assert_select ".supplier-comparison__table a[href=?]", supplier_path(@supplier), text: @supplier.name
+    assert_select "a[href=?]", bidder_list_suppliers_project_path(@project,
+                                                                  anchor: "supplier_search_item_group_#{@cables.id}")
+
+    outsider = User.create!(email: "comparison-outsider@example.test", password: "test-password")
+    outsider.user_roles.create!(role: :base)
+    sign_in outsider
+    assert_raises(Pundit::NotAuthorizedError) do
+      get comparison_project_item_group_path(@project, @cables)
+    end
+
+    outsider_project = outsider.projects.create!(title: "Other project")
+    outsider_group = outsider_project.item_groups.create!(title: "Other group")
+    sign_in outsider
+    get comparison_project_item_group_path(outsider_project, @cables)
+    assert_response :not_found
+    assert outsider_group.persisted?
+  end
+
   private
 
   def group_with_item(title, description)

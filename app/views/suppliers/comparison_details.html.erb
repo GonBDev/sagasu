@@ -1,0 +1,45 @@
+<%= turbo_frame_tag "comparison-details-frame", target: "_top" do %>
+  <section class="comparison-details" aria-labelledby="comparison-details-heading"
+           tabindex="-1" data-comparison-dialog-content>
+    <header class="comparison-details__header">
+      <p class="supplier-detail__eyebrow"><%= @supplier.name %></p>
+      <h3 id="comparison-details-heading">
+        <%= @comparison_section == "reviews" ? "Reviews and observations" : @comparison_section.humanize %>
+      </h3>
+      <% if @comparison_section == "purchase_history" %>
+        <p>These records match ERP materials in “<%= @comparison_item_group.title %>” and support this comparison.</p>
+      <% end %>
+    </header>
+
+    <% if @comparison_record %>
+      <div class="comparison-details__record">
+        <% case @comparison_section %>
+        <% when "reviews" %>
+          <%= render "suppliers/observation", review: @comparison_record, supplier: @supplier %>
+        <% when "homologations" %>
+          <%= render "suppliers/certificate", certificate: @comparison_record, supplier: @supplier %>
+        <% when "purchase_history" %>
+          <%= render "suppliers/purchase_history_table", supplier: @supplier,
+                                                            purchase_histories: [@comparison_record],
+                                                            can_view_prices: @can_view_purchase_prices %>
+        <% end %>
+      </div>
+    <% else %>
+      <% case @comparison_section %>
+      <% when "reviews" %>
+        <%= render "suppliers/observations", supplier: @supplier, comparison_context: @comparison_context %>
+      <% when "homologations" %>
+        <%= render "suppliers/homologations", supplier: @supplier, comparison_context: @comparison_context %>
+      <% when "purchase_history" %>
+        <% if @purchase_histories.empty? %>
+          <div class="supplier-detail__empty"><i class="fas fa-receipt" aria-hidden="true"></i><h4>No relevant purchase records found.</h4></div>
+        <% else %>
+          <%= render "suppliers/purchase_history_table", supplier: @supplier,
+                                                            purchase_histories: @purchase_histories,
+                                                            can_view_prices: @can_view_purchase_prices,
+                                                            comparison_context: @comparison_context %>
+        <% end %>
+      <% end %>
+    <% end %>
+  </section>
+<% end %>

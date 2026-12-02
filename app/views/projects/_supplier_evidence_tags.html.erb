@@ -1,0 +1,10 @@
+<% if tags.any? %>
+  <ul class="supplier-evidence-tags" aria-label="Supporting evidence summary">
+    <% tags.each do |tag| %>
+      <li class="supplier-evidence-tag supplier-evidence-tag--<%= tag.fetch(:tone) %>">
+        <i class="fas <%= tag.fetch(:icon) %>" aria-hidden="true"></i>
+        <%= tag.fetch(:label) %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

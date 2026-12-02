@@ -1,0 +1,28 @@
+<tr id="<%= dom_id(purchase) %>">
+  <td><strong><%= purchase.po_order %></strong><span>Position <%= purchase.po_position %></span></td>
+  <td><%= purchase.purchase_date ? l(purchase.purchase_date, format: :long) : "—" %></td>
+  <td><%= purchase.buyer.presence || "—" %></td>
+  <td><%= purchase.erp_material.presence || "—" %></td>
+  <td class="supplier-history__description"><%= purchase.description %></td>
+  <td><%= purchase.unit_of_measure.presence || "—" %></td>
+  <td class="text-end"><%= number_with_precision(purchase.quantity, strip_insignificant_zeros: true) %></td>
+  <td><%= purchase.currency.presence || "—" %></td>
+  <% if can_view_prices %>
+    <td class="text-end"><%= number_with_precision(purchase.unit_price, precision: 6, strip_insignificant_zeros: true) %></td>
+    <td class="text-end"><%= number_with_precision(purchase.price_unit, precision: 6, strip_insignificant_zeros: true) %></td>
+    <td class="text-end"><%= number_with_precision(purchase.subtotal || purchase.indicative_subtotal, precision: 2, delimiter: ",") %></td>
+  <% end %>
+  <td><span class="history-status history-status--<%= purchase.status %>"><i class="fas <%= purchase.status.in?(%w[purchased delivered]) ? 'fa-circle-check' : 'fa-clock' %>" aria-hidden="true"></i><%= purchase.status.humanize %></span></td>
+  <td><%= purchase.source_system %></td>
+  <% if local_assigns[:comparison_context] %>
+    <% context = comparison_context %>
+    <td>
+      <%= link_to supplier_path(supplier, section: "purchase_history", comparison_section: context[:section],
+                                comparison_project_id: context[:project_id], comparison_item_group_id: context[:item_group_id],
+                                comparison_record_id: purchase.id, anchor: dom_id(purchase)),
+                  class: "btn btn-sm btn-outline-primary text-nowrap", data: { turbo: false, action: "click->comparison-dialog#navigate" } do %>
+        View record
+      <% end %>
+    </td>
+  <% end %>
+</tr>
