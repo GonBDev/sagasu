@@ -3,17 +3,6 @@
 <main id="main-content" class="container-fluid px-3 px-lg-4 py-4 supplier-comparison"
       data-controller="comparison-dialog">
   <div class="supplier-comparison__shell">
-    <%= link_to bidder_list_suppliers_project_path(@project, anchor: dom_id(@item_group, :supplier_search)),
-                class: "supplier-comparison__back" do %>
-      <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to <%= @project.title %>
-    <% end %>
-
-    <header class="supplier-comparison__header">
-      <p>Supplier comparison for</p>
-      <h1>“<%= @item_group.title %>”</h1>
-
-    </header>
-
     <%= render "item_groups/comparison_workspace",
                project: @project, item_group: @item_group, comparison: @comparison,
                can_edit: @can_edit_comparison, query: @comparison_query,

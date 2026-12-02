@@ -92,7 +92,7 @@ class AiSupplierRecommendationsControllerTest < ActionDispatch::IntegrationTest
     certificate = Homologation.create!(supplier_erp_vendor_id: @supplier.erp_vendor_id,
                                        certificate_number: "UI-CERT", certificate_date: 1.month.ago.to_date,
                                        expiration_date: 10.days.from_now.to_date, certification_office: "BV",
-                                       homologation_type: :goods, source_system: "PORTAL")
+                                       homologation_type: :full_goods, source_system: "PORTAL")
     content = valid_content
     content["suggestions"].first.merge!("purchase_history_ids" => [purchase.id],
                                         "homologation_ids" => [certificate.id],
@@ -105,7 +105,7 @@ class AiSupplierRecommendationsControllerTest < ActionDispatch::IntegrationTest
     get bidder_list_suppliers_project_path(@project)
     assert_select ".supplier-evidence-tag", text: /1 cited PO position/
     assert_select ".supplier-evidence-tag--positive", text: /1 delivered/
-    assert_select ".supplier-evidence-tag--warning", text: /BV · Goods · Expiring soon/
+    assert_select ".supplier-evidence-tag--warning", text: /BV · Full-Goods · Expiring soon/
     assert_select ".supplier-recommendation__evidence", text: /UI-PO/
     assert_no_match(/scope match/i, response.body)
 
@@ -147,7 +147,7 @@ class AiSupplierRecommendationsControllerTest < ActionDispatch::IntegrationTest
     get comparison_project_item_group_path(@project, @cables)
     assert_response :success
     assert_select "h1", text: /“#{@cables.title}”/
-    assert_select ".supplier-comparison__table a[href=?]", supplier_path(@supplier), text: @supplier.name
+    assert_select ".supplier-comparison__table a[href=?]", supplier_path(@supplier), text: /#{Regexp.escape(@supplier.name)}/
     assert_select "a[href=?]", bidder_list_suppliers_project_path(@project,
                                                                   anchor: "supplier_search_item_group_#{@cables.id}")
 

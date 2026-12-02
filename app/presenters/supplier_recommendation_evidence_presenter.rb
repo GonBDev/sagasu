@@ -50,8 +50,8 @@ class SupplierRecommendationEvidencePresenter
   def homologation_tags
     evidence.fetch(:homologations, []).first(2).map do |certificate|
       state = certificate.validity_state
-      scope = certificate.preliminary? ? "Preliminary" : certificate.homologation_type.humanize
-      tag(certificate_icon(state), "#{certificate.certification_office} · #{scope} · #{state.to_s.humanize}",
+      label = "#{certificate.certification_office} · #{certificate.type_label} · #{state.to_s.humanize}"
+      tag(certificate_icon(state), label,
           certificate_tone(state))
     end
   end

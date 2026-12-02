@@ -1,14 +1,17 @@
 class SupplierComparisonPresenter
   HistoricalPrice = Struct.new(:amount, :currency, :unit, :purchase_date, keyword_init: true)
+  PriceBenchmark = Struct.new(:erp_material, :description, :unit_of_measure, :supplier_count, keyword_init: true)
+  HomologationSummary = Struct.new(:record, :label, :state, keyword_init: true)
 
   class Column
     attr_reader :entry, :supplier, :reviews, :purchases, :homologations, :rationale
 
-    def initialize(entry:, reviews:, purchases:, homologations:, rationale:, visibility:)
+    def initialize(entry:, reviews:, purchases:, price_purchase:, homologations:, rationale:, visibility:)
       @entry = entry
       @supplier = entry.supplier
       @reviews = reviews
       @purchases = purchases
+      @price_purchase = price_purchase
       @homologations = homologations
       @rationale = rationale
       @visibility = visibility
@@ -41,31 +44,33 @@ class SupplierComparisonPresenter
     end
 
     def review_summary
-      verified = reviews.select { |review| review.verified? && review.rating.present? }
+      verified_count = reviews.count(&:verified?)
+      rated_verified = reviews.select { |review| review.verified? && review.rating.present? }
       unverified_count = reviews.count(&:unverified?)
+      disputed_count = reviews.count(&:disputed?)
       parts = []
-      if verified.any?
-        average = verified.sum(&:rating).fdiv(verified.size)
+      parts << "#{verified_count} verified #{'review'.pluralize(verified_count)}" if verified_count.positive?
+      if rated_verified.any?
+        average = rated_verified.sum(&:rating).fdiv(rated_verified.size)
         parts << format(
-          "%<average>.1f/5 from %<count>d verified %<noun>s",
-          average: average, count: verified.size, noun: "review".pluralize(verified.size)
+          "%<average>.1f/5 average from %<count>d rated verified %<noun>s",
+          average: average, count: rated_verified.size, noun: "review".pluralize(rated_verified.size)
         )
       end
       parts << "#{unverified_count} unverified #{'review'.pluralize(unverified_count)}" if unverified_count.positive?
+      parts << "#{disputed_count} disputed #{'review'.pluralize(disputed_count)}" if disputed_count.positive?
       parts.join(" · ").presence
     end
 
-    def homologation_summary
-      certificate = preferred_homologation
-      return unless certificate
-
-      scope = certificate.preliminary? ? "Preliminary" : certificate.homologation_type.humanize
-      state = certificate.validity_state.to_s.humanize
-      "#{certificate.certification_office} · #{scope} · #{state}"
-    end
-
-    def homologation_state
-      preferred_homologation&.validity_state || :missing
+    def homologation_summaries
+      homologations
+        .group_by(&:homologation_type)
+        .values
+        .map { |records| records.max_by { |record| [record.certificate_date, record.id] } }
+        .sort_by { |record| Homologation.homologation_types.keys.index(record.homologation_type) }
+        .map do |record|
+          HomologationSummary.new(record:, label: record.type_label, state: record.validity_state)
+        end
     end
 
     def reviews_linkable?
@@ -80,6 +85,10 @@ class SupplierComparisonPresenter
       @visibility.fetch(:homologations)
     end
 
+    def prices_visible?
+      @visibility.fetch(:prices)
+    end
+
     def purchase_summary
       return if purchases.empty?
 
@@ -92,10 +101,7 @@ class SupplierComparisonPresenter
     def historical_price
       return unless @visibility.fetch(:prices)
 
-      purchase = purchases.find do |record|
-        record.unit_price.present? && record.price_unit.present? && record.currency.present? &&
-          record.unit_of_measure.present?
-      end
+      purchase = @price_purchase
       return unless purchase
 
       HistoricalPrice.new(
@@ -104,12 +110,6 @@ class SupplierComparisonPresenter
         unit: purchase.unit_of_measure,
         purchase_date: purchase.purchase_date
       )
-    end
-
-    private
-
-    def preferred_homologation
-      homologations.find { |record| %i[valid expiring_soon].include?(record.validity_state) } || homologations.first
     end
   end
 
@@ -129,10 +129,13 @@ class SupplierComparisonPresenter
     @columns ||= entries.map do |entry|
       evidence = evidence_by_entry.fetch(entry.id, {})
       rationale = entry.ai_reason if entry.ai_suggested? && evidence.fetch(:explanation_authorized, false)
+      matching_purchases = purchases_by_supplier.fetch(entry.supplier_id, [])
+      cited_purchases = evidence.fetch(:purchases, [])
       Column.new(
         entry: entry,
         reviews: reviews_by_supplier.fetch(entry.supplier_id, []),
-        purchases: purchases_by_supplier.fetch(entry.supplier_id, []),
+        purchases: merge_purchases(cited_purchases, matching_purchases),
+        price_purchase: benchmark_purchases_by_supplier[entry.supplier_id],
         homologations: homologations_by_supplier.fetch(entry.supplier_id, []),
         rationale: rationale,
         visibility: {
@@ -147,6 +150,17 @@ class SupplierComparisonPresenter
 
   def comparable?
     columns.size >= 2
+  end
+
+  def price_benchmark
+    @price_benchmark ||= begin
+      candidates = benchmark_candidates
+      candidates.min_by { |candidate| [-candidate.supplier_count, candidate.erp_material] }
+    end
+  end
+
+  def prices_visible?
+    @prices_visible
   end
 
   private
@@ -164,6 +178,52 @@ class SupplierComparisonPresenter
     @evidence_by_entry ||= SupplierRecommendationEvidenceResolver.new(
       entries.select(&:ai_suggested?), user: user
     ).call
+  end
+
+  def merge_purchases(cited_purchases, matching_purchases)
+    (cited_purchases + matching_purchases)
+      .uniq(&:id)
+      .sort_by { |purchase| [purchase.purchase_date || Date.new, purchase.id] }
+      .reverse
+  end
+
+  def benchmark_candidates
+    return [] unless @prices_visible
+
+    item_group.items.where.not(erp_material: [nil, ""]).order(:erp_material, :id).filter_map do |item|
+      eligible = eligible_price_purchases.select do |purchase|
+        purchase.erp_material == item.erp_material && purchase.unit_of_measure == item.unit_of_measure
+      end
+      supplier_count = eligible.map(&:supplier_erp_vendor_id).uniq.size
+      next if supplier_count < 2
+
+      PriceBenchmark.new(erp_material: item.erp_material, description: item.description,
+                         unit_of_measure: item.unit_of_measure, supplier_count:)
+    end
+  end
+
+  def benchmark_purchases_by_supplier
+    @benchmark_purchases_by_supplier ||= begin
+      benchmark = price_benchmark
+      if benchmark
+        eligible_price_purchases
+          .select do |purchase|
+            purchase.erp_material == benchmark.erp_material &&
+              purchase.unit_of_measure == benchmark.unit_of_measure
+          end
+          .group_by { |purchase| supplier_id_by_vendor[purchase.supplier_erp_vendor_id] }
+          .transform_values { |records| records.max_by { |record| [record.purchase_date || Date.new, record.id] } }
+      else
+        {}
+      end
+    end
+  end
+
+  def eligible_price_purchases
+    @eligible_price_purchases ||= purchases_by_supplier.values.flatten.select do |record|
+      record.status.in?(%w[purchased delivered]) && record.unit_price.present? && record.price_unit.present? &&
+        record.currency.present? && record.unit_of_measure.present?
+    end
   end
 
   def reviews_by_supplier

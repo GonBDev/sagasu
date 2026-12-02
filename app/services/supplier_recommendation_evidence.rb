@@ -3,7 +3,7 @@ class SupplierRecommendationEvidence
   MAX_CATALOG_CANDIDATES = 20
   MAX_HISTORY_CANDIDATES = 20
   MAX_PURCHASES_PER_CANDIDATE = 5
-  MAX_HOMOLOGATIONS_PER_CANDIDATE = 3
+  MAX_HOMOLOGATIONS_PER_CANDIDATE = 4
   MAX_REVIEWS_PER_CANDIDATE = 3
   MAX_TEXT_LENGTH = 500
   HISTORY_POOL_LIMIT = 250
@@ -214,11 +214,14 @@ class SupplierRecommendationEvidence
       certification_office: bounded(record.certification_office, 100),
       certificate_number: bounded(record.certificate_number, 100),
       homologation_type: record.homologation_type,
+      homologation_label: record.type_label,
       certificate_date: record.certificate_date.iso8601,
       expiration_date: record.expiration_date.iso8601,
       validity: record.validity_state.to_s,
       covers_goods: record.covers_goods?,
       covers_services: record.covers_services?,
+      covers_general_services: record.covers_general_services?,
+      covers_onsite_services: record.covers_onsite_services?,
       source_system: record.source_system
     }
   end

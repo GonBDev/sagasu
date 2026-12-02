@@ -36,14 +36,14 @@ class HomologationTest < ActiveSupport::TestCase
 
   test "validity scopes retain historical and upcoming certificates" do
     expired = Homologation.create!(valid_attributes(certificate_number: "CERT-OLD",
-                                                     certificate_date: Date.new(2024, 1, 1),
-                                                     expiration_date: Date.new(2025, 1, 1)))
+                                                    certificate_date: Date.new(2024, 1, 1),
+                                                    expiration_date: Date.new(2025, 1, 1)))
     current = Homologation.create!(valid_attributes(certificate_number: "CERT-CURRENT",
-                                                     certificate_date: Date.new(2026, 1, 1),
-                                                     expiration_date: Date.new(2026, 12, 20)))
+                                                    certificate_date: Date.new(2026, 1, 1),
+                                                    expiration_date: Date.new(2026, 12, 20)))
     future = Homologation.create!(valid_attributes(certificate_number: "CERT-FUTURE",
-                                                    certificate_date: Date.new(2027, 1, 1),
-                                                    expiration_date: Date.new(2028, 1, 1)))
+                                                   certificate_date: Date.new(2027, 1, 1),
+                                                   expiration_date: Date.new(2028, 1, 1)))
     date = Date.new(2026, 12, 1)
     assert_equal [current], Homologation.date_valid_on(date).to_a
     assert_equal [expired], Homologation.expired_on(date).to_a
@@ -51,19 +51,38 @@ class HomologationTest < ActiveSupport::TestCase
     assert_not_includes Homologation.date_valid_on(date), future
   end
 
-  test "scope helpers distinguish preliminary goods services and both" do
+  test "supports V2 labels and independent assessment coverage" do
     preliminary = Homologation.new(homologation_type: :preliminary)
-    goods = Homologation.new(homologation_type: :goods)
-    services = Homologation.new(homologation_type: :services)
-    both = Homologation.new(homologation_type: :both)
+    goods = Homologation.new(homologation_type: :full_goods)
+    general = Homologation.new(homologation_type: :full_services_general)
+    onsite = Homologation.new(homologation_type: :full_services_onsite)
+
+    assert_equal "Preliminary", preliminary.type_label
+    assert_equal "Full-Goods", goods.type_label
+    assert_equal "Full-Services-General", general.type_label
+    assert_equal "Full-Services-OnSite", onsite.type_label
     assert_not preliminary.covers_goods?
     assert_not preliminary.covers_services?
+    assert_not preliminary.covers_general_services?
+    assert_not preliminary.covers_onsite_services?
     assert goods.covers_goods?
     assert_not goods.covers_services?
-    assert services.covers_services?
-    assert_not services.covers_goods?
-    assert both.covers_goods?
-    assert both.covers_services?
+    assert general.covers_services?
+    assert general.covers_general_services?
+    assert_not general.covers_onsite_services?
+    assert_not general.covers_goods?
+    assert onsite.covers_services?
+    assert onsite.covers_onsite_services?
+    assert_not onsite.covers_general_services?
+    assert_not onsite.covers_goods?
+  end
+
+  test "rejects legacy assessment classifications" do
+    %w[goods services both].each do |legacy_type|
+      homologation = Homologation.new(valid_attributes(homologation_type: legacy_type))
+      assert_not homologation.valid?
+      assert_includes homologation.errors[:homologation_type], "is not included in the list"
+    end
   end
 
   test "certificate uniqueness is scoped and missing numbers remain allowed" do
@@ -72,14 +91,15 @@ class HomologationTest < ActiveSupport::TestCase
     different_supplier = Homologation.new(valid_attributes(supplier_erp_vendor_id: "00009999"))
     assert_not duplicate.valid?
     assert_predicate different_supplier, :valid?
-    assert Homologation.create!(valid_attributes(certificate_number: nil, homologation_type: :goods))
-    assert Homologation.create!(valid_attributes(certificate_number: nil, homologation_type: :services))
+    assert Homologation.create!(valid_attributes(certificate_number: nil, homologation_type: :full_goods))
+    assert Homologation.create!(valid_attributes(certificate_number: nil,
+                                                 homologation_type: :full_services_general))
   end
 
   test "association is optional and certificates survive supplier deletion" do
     matched = Homologation.create!(valid_attributes)
     unknown = Homologation.create!(valid_attributes(certificate_number: "CERT-UNKNOWN",
-                                                     supplier_erp_vendor_id: "00009999"))
+                                                    supplier_erp_vendor_id: "00009999"))
     assert_equal @supplier, matched.supplier
     assert_nil unknown.supplier
     @supplier.destroy!
@@ -93,7 +113,7 @@ class HomologationTest < ActiveSupport::TestCase
     {
       supplier_erp_vendor_id: @supplier.erp_vendor_id, certificate_number: "BV-JP-000001",
       certificate_date: Date.new(2026, 1, 1), expiration_date: Date.new(2027, 1, 1),
-      certification_office: "BV", homologation_type: "both", source_system: "BUREAU_VERITAS"
+      certification_office: "BV", homologation_type: "full_goods", source_system: "BUREAU_VERITAS"
     }.merge(overrides)
   end
 end

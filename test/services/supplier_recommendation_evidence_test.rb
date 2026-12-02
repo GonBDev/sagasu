@@ -50,18 +50,28 @@ class SupplierRecommendationEvidenceTest < ActiveSupport::TestCase
 
   test "provides calculated certificate states and scope without interpreting preliminary as full coverage" do
     supplier = Supplier.create!(name: "Cable certificate supplier", active: true, erp_vendor_id: "ERP-CERT-EVIDENCE")
-    current = certificate_for(supplier, :goods, Date.current - 1.month, Date.current + 1.year)
-    future = certificate_for(supplier, :both, Date.current + 1.month, Date.current + 1.year, number: "FUTURE")
+    current = certificate_for(supplier, :full_goods, Date.current - 1.month, Date.current + 1.year)
+    future = certificate_for(supplier, :full_services_onsite, Date.current + 1.month, Date.current + 1.year,
+                             number: "FUTURE")
     preliminary = certificate_for(supplier, :preliminary, Date.current - 1.month, Date.current + 10.days,
                                   number: "PRELIMINARY")
+    general = certificate_for(supplier, :full_services_general, Date.current - 1.month, Date.current + 1.year,
+                              number: "GENERAL")
 
     records = service.call.fetch(:candidates).find { |candidate| candidate.fetch(:supplier_id) == supplier.id }
                      .fetch(:homologation_evidence).index_by { |record| record.fetch(:homologation_id) }
     assert_equal "valid", records.fetch(current.id).fetch(:validity)
+    assert_equal "Full-Goods", records.fetch(current.id).fetch(:homologation_label)
     assert records.fetch(current.id).fetch(:covers_goods)
     assert_equal "not_yet_valid", records.fetch(future.id).fetch(:validity)
+    assert records.fetch(future.id).fetch(:covers_services)
+    assert records.fetch(future.id).fetch(:covers_onsite_services)
+    assert_not records.fetch(future.id).fetch(:covers_general_services)
+    assert records.fetch(general.id).fetch(:covers_general_services)
+    assert_not records.fetch(general.id).fetch(:covers_onsite_services)
     assert_not records.fetch(preliminary.id).fetch(:covers_goods)
     assert_not records.fetch(preliminary.id).fetch(:covers_services)
+    assert_equal 4, records.size
   end
 
   test "includes only policy-visible AI-usable observations" do
@@ -85,7 +95,7 @@ class SupplierRecommendationEvidenceTest < ActiveSupport::TestCase
     supplier = Supplier.create!(name: "Cable catalog only", active: true, erp_vendor_id: "ERP-BASE-EVIDENCE",
                                 category: "Cable trays")
     purchase_for(supplier, erp_material: "MAT-CABLE-01", description: "Cable trays")
-    certificate_for(supplier, :goods, Date.current - 1.month, Date.current + 1.year)
+    certificate_for(supplier, :full_goods, Date.current - 1.month, Date.current + 1.year)
 
     candidate = SupplierRecommendationEvidence.new(@group, user: base).call.fetch(:candidates)
                                               .find { |record| record.fetch(:supplier_id) == supplier.id }

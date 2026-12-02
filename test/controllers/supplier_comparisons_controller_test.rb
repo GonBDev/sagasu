@@ -21,11 +21,15 @@ class SupplierComparisonsControllerTest < ActionDispatch::IntegrationTest
     get comparison_project_item_group_path(@project, @group)
 
     assert_response :success
-    assert_select ".supplier-comparison__header", text: /Supplier comparison for/
-    assert_select "h1", text: /“Masonry”/
-    assert_select "#comparison-search-title"
+    assert_select ".supplier-comparison__topbar" do
+      assert_select ".supplier-comparison__header", text: /Supplier comparison for/
+      assert_select "h1", text: /“Masonry”/
+      assert_select ".supplier-comparison__search-card #comparison-search-title"
+    end
     assert_select ".supplier-comparison__table thead th", minimum: 3
-    assert_select ".supplier-comparison__table th", text: "Historical unit price"
+    assert_select ".supplier-comparison__table th", text: /Historical unit price/
+    assert_select ".supplier-comparison__table thead a[href=?][target='_blank'][rel='noopener noreferrer'][data-turbo='false']",
+                  supplier_path(@listed_supplier), text: /opens in a new tab/
     assert_select ".comparison-homologation--missing", text: /No homologation record/
     assert_select "a[data-action='click->comparison-dialog#open']", count: 0
     assert_select "dialog.comparison-dialog[aria-labelledby='comparison-dialog-title']" \
@@ -47,10 +51,10 @@ class SupplierComparisonsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "a[href*='comparison_section=reviews'][data-action='click->comparison-dialog#open']"
     assert_select "a[href*='comparison_section=homologations'][data-action='click->comparison-dialog#open']"
-    assert_select "a[href*='comparison_section=purchase_history'][data-action='click->comparison-dialog#open']", minimum: 2
+    assert_select "a[href*='comparison_section=purchase_history'][data-action='click->comparison-dialog#open']", minimum: 1
     assert_select "a[href$='#supplier-reviews']"
     assert_select "a[href$='#homologations-heading']"
-    assert_select "a[href$='#purchase-history-heading']", minimum: 2
+    assert_select "a[href$='#purchase-history-heading']", minimum: 1
 
     get comparison_details_path("reviews", section: "observations"), headers: frame_headers
     assert_response :success
@@ -99,6 +103,40 @@ class SupplierComparisonsControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "AI-cited related purchases appear in comparison and its details frame" do
+    @ai_supplier.update!(erp_vendor_id: "ERP-AI-RELATED")
+    cited_purchase = PurchaseHistory.create!(
+      po_order: "PO-AI-CITED", po_position: "10", supplier_erp_vendor_id: @ai_supplier.erp_vendor_id,
+      purchase_date: Date.current, erp_material: "RELATED-MATERIAL", description: "Related masonry finish",
+      unit_of_measure: "EA", quantity: 20, currency: "USD", unit_price: 50, price_unit: 10,
+      subtotal: 100, status: :delivered, source_system: "SAP"
+    )
+    ai_run = AiRun.create!(
+      project: @project, user: @buyer, kind: :supplier_suggestion, status: "completed",
+      output: [{ supplier_id: @ai_supplier.id, reason: @ai_candidate.ai_reason,
+                 purchase_history_ids: [cited_purchase.id], homologation_ids: [], review_ids: [],
+                 limitations: [] }].to_json
+    )
+    @ai_candidate.update!(ai_run: ai_run)
+
+    get comparison_project_item_group_path(@project, @group)
+    assert_response :success
+    assert_select ".supplier-comparison__table", text: /1 relevant PO position/
+
+    path = supplier_path(
+      @ai_supplier,
+      section: "purchase_history",
+      comparison_section: "purchase_history",
+      comparison_project_id: @project.id,
+      comparison_item_group_id: @group.id
+    )
+    get path, headers: frame_headers
+
+    assert_response :success
+    assert_select "##{ActionView::RecordIdentifier.dom_id(cited_purchase)}", text: /PO-AI-CITED/
+    assert_select ".comparison-details__header", text: /explicitly cited by.*saved AI recommendation/m
+  end
+
   test "auditor can read but cannot mutate comparison" do
     auditor = account("comparison-auditor", :auditor)
     sign_in auditor
@@ -132,6 +170,14 @@ class SupplierComparisonsControllerTest < ActionDispatch::IntegrationTest
     get comparison_project_item_group_path(@project, @group, q: "Newcomer")
     assert_response :success
     assert_select "form[action=?]", add_comparison_supplier_project_item_group_path(@project, @group)
+    assert_select "[data-controller='comparison-search'] input[data-comparison-search-target='input']"
+    assert_select "[data-comparison-search-target='results']" do
+      assert_select "header", text: /Search results.*1 supplier/
+      assert_select "button[data-action='comparison-search#close']", text: /Close results/
+      assert_select "a[href=?][target='_blank'][rel='noopener noreferrer'][data-turbo='false']",
+                    supplier_path(newcomer), text: /opens in a new tab/
+    end
+    assert_equal 2, @group.group_suppliers.count, "searching and closing results must not mutate candidates"
 
     assert_difference -> { @group.group_suppliers.count }, 1 do
       post add_comparison_supplier_project_item_group_path(@project, @group), params: { supplier_id: newcomer.id }
@@ -244,7 +290,7 @@ class SupplierComparisonsControllerTest < ActionDispatch::IntegrationTest
     certificate = Homologation.create!(supplier_erp_vendor_id: @listed_supplier.erp_vendor_id,
                                        certificate_number: "CERT-COMPARE", certificate_date: 1.year.ago.to_date,
                                        expiration_date: 1.year.from_now.to_date, certification_office: "BV",
-                                       homologation_type: :goods, source_system: "PORTAL")
+                                       homologation_type: :full_goods, source_system: "PORTAL")
     [review, certificate, purchase_for("PO-RELEVANT", "MAT-BRICK")]
   end
 

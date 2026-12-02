@@ -24,6 +24,9 @@ class SupplierSuggesterTest < ActiveSupport::TestCase
     assert_includes input, "purchase_evidence"
     refute_includes input, "unit_price"
     assert_match "buyer decides", SupplierSuggester::INSTRUCTIONS
+    assert_match "Full-Services-General", SupplierSuggester::INSTRUCTIONS
+    assert_match "Full-Services-OnSite", SupplierSuggester::INSTRUCTIONS
+    assert_match "exact ERP material matches", SupplierSuggester::INSTRUCTIONS
   end
 
   test "rejects fabricated and cross-supplier evidence identifiers" do

@@ -1,5 +1,11 @@
 class Homologation < ApplicationRecord
   EXPIRATION_WARNING_DAYS = 30
+  HOMOLOGATION_LABELS = {
+    "preliminary" => "Preliminary",
+    "full_goods" => "Full-Goods",
+    "full_services_general" => "Full-Services-General",
+    "full_services_onsite" => "Full-Services-OnSite"
+  }.freeze
 
   belongs_to :supplier,
              primary_key: :erp_vendor_id,
@@ -8,9 +14,9 @@ class Homologation < ApplicationRecord
 
   enum :homologation_type, {
     preliminary: "preliminary",
-    goods: "goods",
-    services: "services",
-    both: "both"
+    full_goods: "full_goods",
+    full_services_general: "full_services_general",
+    full_services_onsite: "full_services_onsite"
   }, validate: true
 
   normalizes :supplier_erp_vendor_id, :certificate_number, :certification_office, :source_system,
@@ -44,12 +50,24 @@ class Homologation < ApplicationRecord
     certificate_date <= on && expiration_date >= on
   end
 
+  def type_label
+    HOMOLOGATION_LABELS[homologation_type]
+  end
+
   def covers_goods?
-    goods? || both?
+    full_goods?
   end
 
   def covers_services?
-    services? || both?
+    full_services_general? || full_services_onsite?
+  end
+
+  def covers_general_services?
+    full_services_general?
+  end
+
+  def covers_onsite_services?
+    full_services_onsite?
   end
 
   private

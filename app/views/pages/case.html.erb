@@ -4,9 +4,16 @@
 <% assignment_email = capture do %>
   <figure class="sagasu-case__email mb-0">
     <figcaption class="small mb-2">Email · From my manager</figcaption>
-    <p class="h5">The Kagoshima Harbor Project</p>
+    <p class="h5">Kagoshima Harbor Expansion</p>
     <blockquote class="mb-0">
-      Please arrange the purchase of the materials for our next construction project, Kagoshima Harbor, for Mr. Takeshi in Engineering. The budget is US$2 million. The material list is attached.
+      Welcome to the team! For your first assignment, please prepare the supplier shortlist for the electrical
+      infrastructure materials required for our Kagoshima Harbor Expansion Project.<br><br>
+      Engineering requisition: P201-E001.<br>
+      Requester: Mr. Takeshi — Electrical Engineering.<br>
+      Approved budget: USD 2,000,000.<br><br>
+      The material list is attached. Some items are already in our ERP catalog, while others are new or require
+      manufacturing according to Engineering specifications. Please identify suitable suppliers and prepare the
+      bidder list for my approval.
     </blockquote>
   </figure>
 <% end %>
@@ -128,6 +135,7 @@
               <caption class="caption-top pt-0">Materials list</caption>
               <thead>
                 <tr>
+                  <th scope="col">ERP material</th>
                   <th scope="col">Material</th>
                   <th scope="col" class="text-end">Quantity</th>
                   <th scope="col">Unit</th>
@@ -135,14 +143,17 @@
               </thead>
               <tbody>
                 <% [
-                    ["Steel reinforcing bars", "450", "t"],
-                    ["Electrical protection pipes", "12,000", "m"],
-                    ["Steel anchor bolts", "5,000", "pcs"],
-                    ["Electrical distribution panels", "30", "pcs"],
-                    ["Steel reinforcement mesh", "15,000", "m²"],
-                    ["Electrical cable trays", "8,000", "m"]
-                  ].each do |material, quantity, unit| %>
+                    ["10002001", "Power cable, 0.6/1 kV, 4C × 95 mm²", "12,000", "M"],
+                    [nil, "Custom LV distribution panel, per Engineering drawings", "12", "EA"],
+                    ["10002002", "Power cable, 0.6/1 kV, 4C × 240 mm²", "5,000", "M"],
+                    ["10003001", "Molded case circuit breaker, 250 A, 3P", "48", "EA"],
+                    [nil, "Marine-grade flexible power cable, 4C × 35 mm²", "2,000", "M"],
+                    [nil, "Custom motor control center (MCC), per Engineering drawings", "6", "EA"],
+                    ["10002003", "Shielded control cable, 12C × 1.5 mm²", "6,000", "M"],
+                    ["10003002", "Industrial weatherproof distribution enclosure, IP66", "24", "EA"]
+                  ].each do |erp_material, material, quantity, unit| %>
                   <tr>
+                    <td><%= erp_material || "New" %></td>
                     <th scope="row"><%= material %></th>
                     <td class="text-end"><%= quantity %></td>
                     <td><%= unit %></td>

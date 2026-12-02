@@ -36,4 +36,19 @@ A local seed-supplier.yml at the Sagasu project root gives you a file you can pr
 Require erp_vendor_id and name for each seed row. The app allows suppliers without an ERP ID, but the seed needs a stable key. Quote identifiers to preserve leading zeroes.
 Use the existing supplier column names. Keep contact and location fields optional. Use two-letter country codes, YAML booleans for active, and a YAML list for tags. Leave tax IDs, supplier-management IDs, and AI comments out of the starter data.
 Update matching suppliers by ERP ID. Apply the fields present in the YAML and preserve omitted fields. Keep suppliers absent from the file. If a row is invalid or an ID appears twice in the file, report the offending row and roll back the batch.
-Commit fictional demo data. Use DEMO- IDs and example.test contacts. Include overlapping capabilities for future search tests, plus one inactive supplier and one without an email.
+Commit fictional demo data with the synthetic-data notice retained in every dataset. Supplier master records use
+`ERP-XXXX` identifiers and `example.test` contacts. Historical external records may intentionally retain unmatched
+vendor identifiers to exercise reconciliation behavior. Include overlapping capabilities for search tests, plus one
+inactive supplier and one without an email.
+
+The project/item seed treats a nonblank ERP material code as the stable catalog identity within a project. For seeded
+non-catalog requirements, the composite of description, quantity, and unit is sufficient for this demonstration
+dataset; it is not a permanent external requisition-line identity.
+
+Synthetic demo accounts and business datasets load automatically only in development. An intentional production demo
+seed requires `SAGASU_SEED_DEMO=1` and a separate, environment-provided password for every demo account. The
+supplier-history dataset remains a separate command:
+
+```sh
+bin/rails runner db/seeds/supplier_history.rb
+```

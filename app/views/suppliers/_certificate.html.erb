@@ -5,7 +5,7 @@
     <span class="certificate-status certificate-status--<%= state %>"><i class="fas <%= { valid: 'fa-circle-check', expiring_soon: 'fa-triangle-exclamation', expired: 'fa-circle-xmark', not_yet_valid: 'fa-clock' }.fetch(state) %>" aria-hidden="true"></i><%= state.to_s.humanize %></span>
   </header>
   <dl>
-    <div><dt>Scope</dt><dd><%= certificate.homologation_type.humanize %></dd></div>
+    <div><dt>Scope</dt><dd><%= certificate.type_label %></dd></div>
     <div><dt>Certificate date</dt><dd><%= l(certificate.certificate_date, format: :long) %></dd></div>
     <div><dt>Expiration date</dt><dd><%= l(certificate.expiration_date, format: :long) %></dd></div>
     <div><dt>Source system</dt><dd><%= certificate.source_system %></dd></div>

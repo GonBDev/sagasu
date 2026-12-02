@@ -12,12 +12,10 @@ load Rails.root.join("db/seeds/enablement.rb")
 # [5, "manager@sagasu.ai"], [6, "keyuser@sagasu.ai"],
 # [7, "auditor@sagasu.ai"], [8, "admin@sagasu.ai"]]
 
-#
 seed_demo_data = Rails.env.development? ||
-                 (Rails.env.production? )#&& ENV["SAGASU_SEED_DEMO"] == "1")
+                 (Rails.env.production? && ENV["SAGASU_SEED_DEMO"] == "1")
 
 if seed_demo_data
-
   demo_accounts = { # List the grants each account receives in addition to BASE.
     "base" => [], # Exercise the default signup access.
     "buyer01" => %i[buyer], # Own the main demo RFQ.
@@ -29,21 +27,26 @@ if seed_demo_data
     "admin" => %i[admin] # Provision the development role administrator.z
   } # Finish defining the demo accounts.
 
-  if false #Rails.env.production?   # I don't want right now a distinction, production mush have all demo_accounts
-    demo_accounts = demo_accounts.slice("buyer01", "buyer02")
-    passwords = demo_accounts.keys.to_h do |username|
-      [username, ENV.fetch("SAGASU_DEMO_#{username.upcase}_PASSWORD")]
+  passwords = if Rails.env.production?
+                demo_accounts.keys.to_h do |username|
+                  [username, ENV.fetch("SAGASU_DEMO_#{username.upcase}_PASSWORD")]
+                end
+              else
+                password = ENV.fetch("SAGASU_DEMO_PASSWORD")
+                demo_accounts.keys.index_with(password)
+              end
+
+  if Rails.env.production?
+    invalid_accounts = passwords.filter_map do |username, password|
+      username unless User.password_length.cover?(password.length)
     end
-    minimum_length = User.password_length.min
-    if passwords.values.any? { |password| password.blank? || !User.password_length.cover?(password.length) }
-      raise ArgumentError, "Production demo passwords must meet the account password length requirements (minimum #{minimum_length} characters)"
+    if invalid_accounts.any?
+      raise ArgumentError,
+            "Production demo passwords do not meet password requirements for: #{invalid_accounts.join(', ')}"
     end
-    if passwords.values.uniq.size != demo_accounts.size
-      raise ArgumentError, "Production demo buyers must have distinct passwords"
+    unless passwords.values.uniq.size == passwords.size
+      raise ArgumentError, "Production demo accounts require distinct passwords"
     end
-  else
-    password = ENV.fetch("SAGASU_DEMO_PASSWORD")
-    passwords = demo_accounts.keys.index_with(password)
   end
 
   puts "Creating users…"
@@ -58,7 +61,6 @@ if seed_demo_data
   end # Finish provisioning demo users.
 end # Finish demo account provisioning.
 
-
 require "yaml" # Load the YAML parser.
 
 if seed_demo_data # Load the fictional supplier catalog.
@@ -68,9 +70,8 @@ if seed_demo_data # Load the fictional supplier catalog.
   raise ArgumentError, "#{path.basename}: expected a suppliers list" unless suppliers.is_a?(Array) # Reject an invalid file structure.
 
   allowed_fields = %w[ # Allow only supplier data fields from the template.
-    erp_vendor_id name sm_vendor_id source_system primary_email country_code state_name city
-    tax_id tax_id_type_code active category business_activity description website ai_comments tags size
-  ] # Rails manages IDs and timestamps.
+                       erp_vendor_id name sm_vendor_id source_system primary_email country_code state_name city
+                       tax_id tax_id_type_code active category business_activity description website ai_comments tags size] # Rails manages IDs and timestamps.
 
   puts "Importing suppliers..." # Announce the import.
   seen_ids = {} # Track ERP IDs already encountered in this file.
@@ -93,6 +94,7 @@ if seed_demo_data # Load the fictional supplier catalog.
 
       erp_id = erp_id.strip # Match the supplier model's ERP ID normalization.
       raise ArgumentError, "#{location}: duplicate ERP ID #{erp_id}" if seen_ids.key?(erp_id) # Reject duplicate IDs within the file.
+
       seen_ids[erp_id] = true # Remember the ID for subsequent entries.
 
       if row.key?("tags") && !(row["tags"].is_a?(Array) && row["tags"].all?(String)) # Require tags to be a list of strings when supplied.
@@ -111,38 +113,20 @@ if seed_demo_data # Load the fictional supplier catalog.
 end # Finish the demo supplier seed.
 
 if seed_demo_data
+  require Rails.root.join("db/seeds/demo_project_loader")
+
   project_sample = YAML.safe_load_file(Rails.root.join("seed-projects.yml"))
   item_sample = YAML.safe_load_file(Rails.root.join("seed-items.yml"))
   project_rows = project_sample.fetch("projects")
   item_rows = item_sample.fetch("items")
 
-  Project.transaction do
-    puts "Creating demo projects..."
-    projects = {} # YAML slug => Project
-    project_rows.each do |row|
-      slug = row.fetch("slug")
-      raise ArgumentError, "seed-projects.yml: duplicate project slug #{slug.inspect}" if projects.key?(slug)
-
-      buyer = User.find_by!(email: row.fetch("buyer_email"))
-      projects[slug] = buyer.projects.find_or_create_by!(erp_rfq: row.fetch("erp_rfq")) do |project|
-        project.assign_attributes(row.slice("title", "scope", "client_name", "client_area", "budget_amount", "budget_currency"))
-      end
-    end
-
-    puts "Creating demo items..."
-    item_rows.each do |row|
-      slug = row.fetch("project_slug")
-      project = projects.fetch(slug) do
-        raise ArgumentError, "seed-items.yml: unknown project slug #{slug.inspect}"
-      end
-
-      project.items.find_or_create_by!(erp_material: row.fetch("erp_material")) do |item|
-        item.assign_attributes(row.slice("description", "quantity", "unit_of_measure"))
-      end
-    end
-  end
-
-  puts "Seeded #{project_rows.size} demo projects and #{item_rows.size} demo items."
+  result = DemoProjectLoader.load!(project_rows:, item_rows:)
+  project_result = result.fetch(:projects)
+  item_result = result.fetch(:items)
+  puts "Projects: #{project_result.fetch(:rows)} total, #{project_result.fetch(:created)} created, " \
+       "#{project_result.fetch(:unchanged)} unchanged."
+  puts "Items: #{item_result.fetch(:rows)} total, #{item_result.fetch(:created)} created, " \
+       "#{item_result.fetch(:unchanged)} unchanged."
 end
 
 # Seed historical supplier reviews.
@@ -187,7 +171,6 @@ if seed_demo_data
       else
         skipped_count += 1
       end
-
     rescue ActiveRecord::RecordInvalid,
            ActiveRecord::RecordNotFound,
            KeyError => error
