@@ -126,7 +126,7 @@ class ItemGroupsController < ApplicationController
       raise SupplierSuggester::NoMaterials, "Add materials to a group before suggesting suppliers."
     end
 
-    results = groups.to_h { |group| [group, SupplierSuggester.new(group).call] }
+    results = groups.to_h { |group| [group, SupplierSuggester.new(group, user: current_user).call] }
     @project.with_lock do
       authorize @project, :manage_item_groups?
       supplier_ids = results.values.flat_map { |result| result.fetch(:suggestions).pluck("supplier_id") }.uniq.sort

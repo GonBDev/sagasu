@@ -197,7 +197,8 @@
           <%= render "projects/suppliers", project: @project, groups: groups, materials_by_group: materials_by_group,
                                           suggestions_by_group: @supplier_suggestions_by_group, can_manage_groups: can_manage_groups,
                                           selected_by_group: @selected_suppliers_by_group, search_group: @supplier_search_group,
-                                          search_query: @supplier_query, search_results: @supplier_search_results %>
+                                          search_query: @supplier_query, search_results: @supplier_search_results,
+                                          recommendation_evidence: @supplier_recommendation_evidence %>
         </div>
         <aside class="col-lg-4 project-workspace-sidebar" aria-labelledby="draft-bidder-list-title">
           <div class="card bg-white rounded-4">

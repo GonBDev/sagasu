@@ -77,7 +77,13 @@
                     <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis">Inactive</span>
                   <% end %>
                 </div>
-                <p class="mb-0"><%= suggestion.ai_reason %></p>
+                <div class="supplier-recommendation__reason">
+                  <strong><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> AI recommendation</strong>
+                  <p class="mb-0"><%= suggestion.ai_reason %></p>
+                </div>
+                <%= render "projects/supplier_recommendation_evidence",
+                           suggestion: suggestion,
+                           evidence: recommendation_evidence.fetch(suggestion.id, {}) %>
                 <% if can_manage_groups && (suggestion.selected? || suggestion.supplier.active?) %>
                   <%= button_to(suggestion.selected? ? "Remove from draft" : "Add to group",
                                 shortlist_supplier_project_item_group_path(project, group), method: :patch,

@@ -853,6 +853,36 @@
   &__notes { margin: 1rem 0 0; padding: .75rem; color: $muted; background: $canvas; border-radius: .5rem; font-size: .8rem; }
 }
 
+.supplier-recommendation {
+  &__reason {
+    margin-top: .5rem;
+    padding: .75rem;
+    background: $tangerine-soft;
+    border-radius: .5rem;
+
+    strong { display: flex; align-items: center; gap: .35rem; margin-bottom: .25rem; color: $ink; font-size: .8rem; }
+  }
+
+  &__evidence {
+    border: 1px solid $border-subtle;
+    border-radius: .5rem;
+
+    summary { padding: .65rem .75rem; color: $blue-slate; background: $pacific-soft; cursor: pointer; font-size: .8rem; font-weight: 700; }
+    summary i { margin-right: .3rem; }
+  }
+
+  &__evidence-body { display: grid; gap: 0; padding: 0 .75rem; }
+  &__evidence-body section { padding: .75rem 0; }
+  &__evidence-body section + section { border-top: 1px solid $platinum; }
+  &__evidence-body h4 { margin: 0 0 .5rem; color: $blue-slate; font-size: .8rem; }
+  &__evidence-body h4 i { width: 1rem; margin-right: .25rem; text-align: center; }
+  &__evidence-body p { margin: 0; font-size: .78rem; }
+  &__evidence-body ul { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+  &__evidence-body li { font-size: .78rem; }
+  &__evidence-body li span { display: block; color: $muted; font-size: .72rem; }
+  &__evidence-body a { display: inline-block; margin-top: .5rem; font-size: .75rem; font-weight: 700; }
+}
+
 @include media-breakpoint-down(sm) {
   .supplier-history, .supplier-certificates { padding: .875rem; }
   .supplier-history__filter-actions .btn { flex: 1; }
