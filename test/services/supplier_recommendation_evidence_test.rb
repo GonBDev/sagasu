@@ -76,17 +76,21 @@ class SupplierRecommendationEvidenceTest < ActiveSupport::TestCase
 
   test "includes only policy-visible AI-usable observations" do
     supplier = Supplier.create!(name: "Cable review supplier", active: true, category: "Cable trays")
-    visible = supplier.reviews.create!(user: @buyer, comment: "Eligible factual note", ai_usable: true)
-    supplier.reviews.create!(user: @buyer, comment: "Opted out", ai_usable: false)
+    rated = supplier.reviews.create!(user: @buyer, comment: "Eligible rated note", rating: 5, ai_usable: true,
+                                     status: :verified)
+    unrated = supplier.reviews.create!(user: @buyer, comment: "Eligible unrated note", ai_usable: true)
+    supplier.reviews.create!(user: @buyer, comment: "Opted out", rating: 1, ai_usable: false)
     other = User.create!(email: "other-reviewer@example.test", password: "test-password")
     restricted_project = other.projects.create!(title: "Restricted")
     supplier.reviews.create!(user: other, project: restricted_project, visibility: :project,
-                             comment: "Restricted note", ai_usable: true)
+                             comment: "Restricted note", rating: 2, ai_usable: true)
 
     observations = service.call.fetch(:candidates).find { |candidate| candidate.fetch(:supplier_id) == supplier.id }
                           .fetch(:observations)
-    assert_equal [visible.id], observations.pluck(:review_id)
-    assert_equal "unverified", observations.first.fetch(:status)
+    assert_equal [unrated.id, rated.id], observations.pluck(:review_id)
+    assert_nil observations.first.fetch(:rating)
+    assert_equal 5, observations.second.fetch(:rating)
+    assert_equal "verified", observations.second.fetch(:status)
   end
 
   test "base-only requester receives catalog candidates without protected evidence" do

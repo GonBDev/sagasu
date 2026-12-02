@@ -15,6 +15,7 @@
       <% end %>
     </div>
   </header>
+  <%= render "shared/review_rating", rating: review.rating if review.rating.present? %>
   <div class="supplier-observation__comment"><%= simple_format(h(review.comment), class: "text-break") %></div>
   <% if review.project.present? && policy(review.project).show? %>
     <p class="supplier-observation__project"><i class="fas fa-folder" aria-hidden="true"></i> <%= link_to review.project.title, project_path(review.project) %></p>

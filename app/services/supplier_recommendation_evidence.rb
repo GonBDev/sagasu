@@ -236,7 +236,13 @@ class SupplierRecommendationEvidence
   end
 
   def review_payload(review)
-    { review_id: review.id, comment: bounded(review.comment), status: review.status, visibility: review.visibility }
+    {
+      review_id: review.id,
+      comment: bounded(review.comment),
+      rating: review.rating,
+      status: review.status,
+      visibility: review.visibility
+    }
   end
 
   def purchase_history_authorized?

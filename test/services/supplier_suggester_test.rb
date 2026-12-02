@@ -27,6 +27,8 @@ class SupplierSuggesterTest < ActiveSupport::TestCase
     assert_match "Full-Services-General", SupplierSuggester::INSTRUCTIONS
     assert_match "Full-Services-OnSite", SupplierSuggester::INSTRUCTIONS
     assert_match "exact ERP material matches", SupplierSuggester::INSTRUCTIONS
+    assert_match "Missing ratings are neutral", SupplierSuggester::INSTRUCTIONS
+    assert_match "must not override concerns", SupplierSuggester::INSTRUCTIONS
   end
 
   test "rejects fabricated and cross-supplier evidence identifiers" do

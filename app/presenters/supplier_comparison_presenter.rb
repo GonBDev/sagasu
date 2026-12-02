@@ -44,22 +44,11 @@ class SupplierComparisonPresenter
     end
 
     def review_summary
-      verified_count = reviews.count(&:verified?)
-      rated_verified = reviews.select { |review| review.verified? && review.rating.present? }
-      unverified_count = reviews.count(&:unverified?)
-      disputed_count = reviews.count(&:disputed?)
-      parts = []
-      parts << "#{verified_count} verified #{'review'.pluralize(verified_count)}" if verified_count.positive?
-      if rated_verified.any?
-        average = rated_verified.sum(&:rating).fdiv(rated_verified.size)
-        parts << format(
-          "%<average>.1f/5 average from %<count>d rated verified %<noun>s",
-          average: average, count: rated_verified.size, noun: "review".pluralize(rated_verified.size)
-        )
-      end
-      parts << "#{unverified_count} unverified #{'review'.pluralize(unverified_count)}" if unverified_count.positive?
-      parts << "#{disputed_count} disputed #{'review'.pluralize(disputed_count)}" if disputed_count.positive?
-      parts.join(" · ").presence
+      review_rating_summary.label
+    end
+
+    def review_rating_summary
+      @review_rating_summary ||= ReviewRatingSummaryPresenter.new(reviews)
     end
 
     def homologation_summaries

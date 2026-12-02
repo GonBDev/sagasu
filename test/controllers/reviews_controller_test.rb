@@ -46,24 +46,36 @@ class ReviewsControllerTest < ActionDispatch::IntegrationTest # rubocop:disable 
     assert_select "form[action=?]", supplier_review_path(@supplier, @public_review), count: 0
   end
 
-  test "review forms escape comments and accept only comment input" do
+  test "supplier page presents only the authorized verified rating aggregate" do
+    visible_five = @supplier.reviews.create!(user: @author, comment: "Excellent delivery", rating: 5,
+                                             status: :verified)
+    @supplier.reviews.create!(user: @author, comment: "Good communication", rating: 4, status: :verified)
+    @supplier.reviews.create!(user: @author, comment: "Verified without score", status: :verified)
+    @restricted_review.update!(rating: 1, status: :verified)
+    sign_in account("rating-reader", :buyer)
+
+    get supplier_path(@supplier, section: "observations")
+
+    assert_response :success
+    assert_select ".review-rating--aggregate", text: %r{4.5/5 from 2 rated verified reviews}
+    assert_select ".review-rating--aggregate", text: /3 verified reviews total/
+    assert_select "#review_#{visible_five.id} .review-rating", text: %r{5/5}
+    assert_select "#review_#{@restricted_review.id}", count: 0
+    assert_select ".review-rating--aggregate", text: %r{1.0/5}, count: 0
+  end
+
+  test "review forms escape comments accept ratings and reject protected input" do
     buyer = account("buyer", :buyer)
     sign_in buyer
-    post supplier_reviews_path(@supplier), params: { review: {
-      comment: "<em>Confirmed</em> by receiving.", user_id: @author.id, supplier_id: 0,
-      project_id: @restricted_review.project_id, visibility: "project", status: "verified", ai_usable: true, rating: 5
-    } }
+    post_review_with_protected_params
     review = @supplier.reviews.find_by!(user: buyer)
-    assert review.visibility_organization?
-    assert review.unverified?
-    assert_not review.ai_usable?
-    assert_nil review.project_id
-    assert_nil review.rating
+    assert_protected_attributes_ignored(review)
 
     follow_redirect!
     assert_select "#review_#{review.id}" do
       assert_select "p", text: "<em>Confirmed</em> by receiving."
       assert_select "em", count: 0
+      assert_select ".review-rating strong", text: "5/5"
       assert_select "a[href=?]", edit_supplier_review_path(@supplier, review)
       assert_select "form[data-turbo-confirm][action=?]", supplier_review_path(@supplier, review)
     end
@@ -71,9 +83,63 @@ class ReviewsControllerTest < ActionDispatch::IntegrationTest # rubocop:disable 
     get edit_supplier_review_path(@supplier, review)
     assert_response :success
     assert_select "textarea#review_comment", text: review.comment
-    patch supplier_review_path(@supplier, review), params: { review: { comment: "Updated", user_id: @author.id } }
+    assert_select "input[type='radio'][name='review[rating]']", count: 6
+    patch supplier_review_path(@supplier, review),
+          params: { review: { comment: "Updated", rating: 4, user_id: @author.id, status: "verified" } }
     assert_redirected_to supplier_path(@supplier, section: "observations", anchor: "supplier-reviews")
-    assert_equal buyer, review.reload.user
+    review.reload
+    assert_equal buyer, review.user
+    assert_equal 4, review.rating
+    assert review.unverified?
+  end
+
+  test "author clearing a verified rating returns the observation to unverified" do
+    @public_review.update!(rating: 2, status: :verified)
+    sign_in @author
+
+    patch supplier_review_path(@supplier, @public_review),
+          params: { review: { comment: @public_review.comment, rating: "", status: "disputed" } }
+
+    assert_redirected_to supplier_path(@supplier, section: "observations", anchor: "supplier-reviews")
+    @public_review.reload
+    assert_nil @public_review.rating
+    assert @public_review.unverified?
+  end
+
+  test "verified aggregate immediately excludes an observation after its content changes" do
+    @public_review.update!(rating: 5, status: :verified)
+    @supplier.reviews.create!(user: @author, comment: "Second verified review", rating: 3, status: :verified)
+    sign_in @author
+
+    patch supplier_review_path(@supplier, @public_review),
+          params: { review: { comment: @public_review.comment, rating: 4 } }
+    follow_redirect!
+
+    assert @public_review.reload.unverified?
+    assert_select ".review-rating--aggregate", text: %r{3.0/5 from 1 rated verified review}
+    assert_select ".review-rating--aggregate", text: %r{4.0/5}, count: 0
+  end
+
+  test "saving a verified observation without content changes keeps it verified" do
+    @public_review.update!(rating: 4, status: :verified)
+    sign_in @author
+
+    patch supplier_review_path(@supplier, @public_review),
+          params: { review: { comment: @public_review.comment, rating: @public_review.rating } }
+
+    assert_redirected_to supplier_path(@supplier, section: "observations", anchor: "supplier-reviews")
+    assert @public_review.reload.verified?
+  end
+
+  test "invalid rating is rejected with form feedback" do
+    sign_in @author
+
+    assert_no_difference "Review.count" do
+      post supplier_reviews_path(@supplier), params: { review: { comment: "Invalid rating", rating: 6 } }
+    end
+
+    assert_response :unprocessable_content
+    assert_select ".review-rating-input .invalid-feedback", text: /less than or equal to 5/i
   end
 
   test "author can read and edit their existing project-restricted review" do
@@ -189,13 +255,30 @@ class ReviewsControllerTest < ActionDispatch::IntegrationTest # rubocop:disable 
     end
   end
 
+  def post_review_with_protected_params
+    post supplier_reviews_path(@supplier), params: { review: {
+      comment: "<em>Confirmed</em> by receiving.", user_id: @author.id, supplier_id: 0,
+      project_id: @restricted_review.project_id, visibility: "project", status: "verified", ai_usable: true, rating: 5
+    } }
+  end
+
+  def assert_protected_attributes_ignored(review)
+    assert review.visibility_organization?
+    assert review.unverified?
+    assert_not review.ai_usable?
+    assert_nil review.project_id
+    assert_equal 5, review.rating
+  end
+
   def assert_review_changes_denied(review)
+    original_rating = review.rating
     get edit_supplier_review_path(@supplier, review)
     assert_response :forbidden
-    patch supplier_review_path(@supplier, review), params: { review: { comment: "Blocked" } }
+    patch supplier_review_path(@supplier, review), params: { review: { comment: "Blocked", rating: 1 } }
     assert_response :forbidden
     delete supplier_review_path(@supplier, review)
     assert_response :forbidden
     assert_equal review.comment, review.reload.comment
+    original_rating.nil? ? assert_nil(review.rating) : assert_equal(original_rating, review.rating)
   end
 end

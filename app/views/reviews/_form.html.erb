@@ -1,5 +1,43 @@
 <%= simple_form_for [supplier, review] do |form| %>
   <%= hidden_field_tag :return_to, supplier_path(supplier, section: "observations", anchor: "supplier-reviews") %>
+  <% selected_rating_label = Review::RATING_LABELS[review.rating] %>
+  <fieldset class="review-rating-input<%= ' is-invalid' if review.errors[:rating].any? %>"
+            data-controller="rating-input"
+            aria-describedby="review-rating-status"
+            aria-invalid="<%= review.errors[:rating].any? %>">
+    <legend>
+      Overall experience
+      <span>Optional</span>
+    </legend>
+    <div class="review-rating-input__options">
+      <% Review::RATING_LABELS.each do |value, label| %>
+        <label class="review-rating-input__option"
+               data-rating-input-target="option"
+               data-rating-value="<%= value %>">
+          <%= form.radio_button :rating, value,
+                                data: { rating_input_target: "input", action: "change->rating-input#sync" } %>
+          <span aria-hidden="true">
+            <i class="fa-regular fa-star review-rating-input__outline"></i>
+            <i class="fa-solid fa-star review-rating-input__filled"></i>
+          </span>
+          <span class="visually-hidden"><%= value %> out of 5 — <%= label %></span>
+        </label>
+      <% end %>
+    </div>
+    <div class="review-rating-input__meta">
+      <span id="review-rating-status" data-rating-input-target="status" aria-live="polite">
+        <%= selected_rating_label ? "#{review.rating}/5 · #{selected_rating_label}" : "Not rated" %>
+      </span>
+      <label class="review-rating-input__clear">
+        <%= form.radio_button :rating, "", checked: selected_rating_label.blank?,
+                              data: { rating_input_target: "input", action: "change->rating-input#sync" } %>
+        <span>Clear</span>
+      </label>
+    </div>
+    <% review.errors.full_messages_for(:rating).each do |message| %>
+      <p class="invalid-feedback d-block"><%= message %></p>
+    <% end %>
+  </fieldset>
   <%= form.input :comment, as: :text, label: "Observation", placeholder: "Share delivery, quality, communication, or service experience…", input_html: { rows: 5 } %>
   <%= form.button :submit, submit_label, class: "btn btn-primary" %>
 <% end %>

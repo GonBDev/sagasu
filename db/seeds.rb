@@ -131,53 +131,14 @@ end
 
 # Seed historical supplier reviews.
 if seed_demo_data
+  require Rails.root.join("db/seeds/demo_review_loader")
+
   path = Rails.root.join("seed-reviews.yml")
   review_sample = YAML.safe_load_file(path)
   review_rows = review_sample.fetch("reviews")
 
   puts "Creating demo supplier reviews..."
-
-  created_count = 0
-  skipped_count = 0
-
-  Review.transaction do
-    review_rows.each.with_index(1) do |row, number|
-      location = "#{path.basename}, review entry #{number}"
-
-      supplier = Supplier.find_by!(
-        erp_vendor_id: row.fetch("supplier_erp_vendor_id")
-      )
-
-      user = User.find_by!(
-        email: row.fetch("user_email")
-      )
-
-      review = Review.find_or_initialize_by(
-        supplier: supplier,
-        user: user,
-        comment: row.fetch("comment")
-      )
-
-      if review.new_record?
-        review.visibility = row.fetch("visibility")
-        review.status = row.fetch("status")
-        review.created_at = Time.zone.parse(
-          row.fetch("created_at")
-        )
-        review.updated_at = review.created_at
-
-        review.save!
-        created_count += 1
-      else
-        skipped_count += 1
-      end
-    rescue ActiveRecord::RecordInvalid,
-           ActiveRecord::RecordNotFound,
-           KeyError => error
-      raise ArgumentError, "#{location}: #{error.message}"
-    end
-  end
-
-  puts "Created #{created_count} demo reviews."
-  puts "Skipped #{skipped_count} existing reviews."
+  review_result = DemoReviewLoader.load!(review_rows, source_name: path.basename.to_s)
+  puts "Created #{review_result.fetch(:created)} demo reviews."
+  puts "Skipped #{review_result.fetch(:unchanged)} existing reviews."
 end

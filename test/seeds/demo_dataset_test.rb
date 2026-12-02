@@ -1,6 +1,6 @@
 require "test_helper"
 
-class DemoDatasetTest < ActiveSupport::TestCase
+class DemoDatasetTest < ActiveSupport::TestCase # rubocop:disable Metrics/ClassLength
   ROOT_FILES = {
     suppliers: ["seed-supplier.yml", "suppliers"],
     projects: ["seed-projects.yml", "projects"],
@@ -24,16 +24,22 @@ class DemoDatasetTest < ActiveSupport::TestCase
     assert_unique(rows(:homologations).map do |row|
       row.values_at("source_system", "supplier_erp_vendor_id", "certification_office", "certificate_number")
     end)
+    assert_unique(rows(:reviews).map do |row|
+      row.values_at("supplier_erp_vendor_id", "user_email", "comment")
+    end)
   end
 
   test "references classifications and configured project values are consistent" do
     supplier_ids = rows(:suppliers).pluck("erp_vendor_id").to_set
     project_slugs = rows(:projects).pluck("slug").to_set
+    demo_users = %w[base buyer01 buyer02 boss manager keyuser auditor admin]
+                 .to_set { |name| "#{name}@sagasu.ai" }
     enablement = rows(:enablement).to_h do |list|
       [list.fetch("code"), list.fetch("values").select { |value| value.fetch("active", true) }.pluck("code").to_set]
     end
 
     assert_empty(rows(:reviews).reject { |row| supplier_ids.include?(row.fetch("supplier_erp_vendor_id")) })
+    assert_empty(rows(:reviews).reject { |row| demo_users.include?(row.fetch("user_email")) })
     assert_empty(rows(:items).reject { |row| project_slugs.include?(row.fetch("project_slug")) })
     assert_empty(rows(:projects).reject { |row| enablement.fetch("CURRENCIES").include?(row.fetch("budget_currency")) })
     unsupported_items = rows(:items).reject do |row|
