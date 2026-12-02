@@ -166,8 +166,10 @@ class SuppliersController < ApplicationController
   end
 
   def load_comparison_purchase_history
-    material_codes = @comparison_item_group.items.where.not(erp_material: [nil, ""]).distinct.pluck(:erp_material)
-    relation = supplier_purchase_histories.where(erp_material: material_codes).recent_first
+    column = SupplierComparisonPresenter.new(@comparison_item_group, user: current_user).columns.find do |candidate|
+      candidate.entry.id == @comparison_entry.id
+    end
+    relation = PurchaseHistory.where(id: column.purchases.map(&:id)).recent_first
     unless @can_view_purchase_prices
       relation = relation.select(*(PurchaseHistory.column_names - %w[unit_price price_unit subtotal]))
     end

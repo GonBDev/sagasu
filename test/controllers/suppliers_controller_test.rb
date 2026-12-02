@@ -189,6 +189,6 @@ class SuppliersControllerTest < ActionDispatch::IntegrationTest
   def create_certificate(supplier, number, starts_on, expires_on)
     Homologation.create!(supplier_erp_vendor_id: supplier.erp_vendor_id, certificate_number: number,
                          certificate_date: starts_on, expiration_date: expires_on,
-                         certification_office: "BV", homologation_type: :goods, source_system: "SAP")
+                         certification_office: "BV", homologation_type: :full_goods, source_system: "SAP")
   end
 end

@@ -1,2034 +1,2010 @@
-# Fictional demo reviews; not real supplier performance records.
+# Synthetic fictional data for Sagasu; not actual supplier or commercial records.
 reviews:
-- supplier_erp_vendor_id: DEMO-0001
+- supplier_erp_vendor_id: ERP-0001
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-08-02 09:01:00'
-  comment: Reinforcing bars and anchor bolts arrived on schedule; all material certificates were
-    included.
-- supplier_erp_vendor_id: DEMO-0001
+  comment: Reinforcing bars and anchor bolts arrived on schedule; all material certificates were included.
+- supplier_erp_vendor_id: ERP-0001
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-07-17 11:14:00'
   comment: Their quotation was not the cheapest, but delivery reliability justified the difference.
-- supplier_erp_vendor_id: DEMO-0001
+- supplier_erp_vendor_id: ERP-0001
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-07-29 16:05:00'
   comment: The team accommodated a late quantity increase without disrupting the delivery schedule.
-- supplier_erp_vendor_id: DEMO-0001
+- supplier_erp_vendor_id: ERP-0001
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-05-14 08:01:00'
   comment: Welded wire mesh arrived correctly labeled and ready for site distribution.
-- supplier_erp_vendor_id: DEMO-0001
+- supplier_erp_vendor_id: ERP-0001
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-03-23 11:32:00'
   comment: Commercial team answered our RFQ within two working days.
-- supplier_erp_vendor_id: DEMO-0001
+- supplier_erp_vendor_id: ERP-0001
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-02-24 16:12:00'
   comment: Mill certificates were easy to reconcile with the delivered steel.
-- supplier_erp_vendor_id: DEMO-0001
+- supplier_erp_vendor_id: ERP-0001
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-08-23 16:26:00'
   comment: They coordinated phased deliveries with our site supervisor.
-- supplier_erp_vendor_id: DEMO-0001
+- supplier_erp_vendor_id: ERP-0001
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-07-08 12:51:00'
   comment: A damaged bundle was replaced promptly after our inspection.
-- supplier_erp_vendor_id: DEMO-0001
+- supplier_erp_vendor_id: ERP-0001
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-11-23 14:21:00'
   comment: Engineering received clear answers about available bar sizes.
-- supplier_erp_vendor_id: DEMO-0001
+- supplier_erp_vendor_id: ERP-0001
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-11-15 11:48:00'
   comment: Would invite again for a combined reinforcement package.
-- supplier_erp_vendor_id: DEMO-0004
+- supplier_erp_vendor_id: ERP-0004
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-07-29 09:24:00'
   comment: Cut and bent rebar accurately against our drawings.
-- supplier_erp_vendor_id: DEMO-0004
+- supplier_erp_vendor_id: ERP-0004
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-01-05 13:38:00'
   comment: The installation team coordinated well with the concrete contractor.
-- supplier_erp_vendor_id: DEMO-0004
+- supplier_erp_vendor_id: ERP-0004
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-03-30 15:34:00'
   comment: Quotation clearly separated fabrication and installation costs.
-- supplier_erp_vendor_id: DEMO-0004
+- supplier_erp_vendor_id: ERP-0004
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-02-14 09:35:00'
   comment: Good workmanship, although the fabrication lead time was longer than expected.
-- supplier_erp_vendor_id: DEMO-0004
+- supplier_erp_vendor_id: ERP-0004
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2026-07-11 13:36:00'
   comment: Strong rebar specialist; confirm mesh and anchor bolt availability separately.
-- supplier_erp_vendor_id: DEMO-0007
+- supplier_erp_vendor_id: ERP-0007
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-05-23 08:42:00'
   comment: Conduit, cable trays and distribution boards arrived in the agreed sequence.
-- supplier_erp_vendor_id: DEMO-0007
+- supplier_erp_vendor_id: ERP-0007
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-08-15 09:54:00'
   comment: Their Fukuoka team coordinated deliveries to our Kyushu construction site reliably.
-- supplier_erp_vendor_id: DEMO-0007
+- supplier_erp_vendor_id: ERP-0007
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-07-26 14:17:00'
   comment: Quotation covered the full electrical installation package with clear exclusions.
-- supplier_erp_vendor_id: DEMO-0007
+- supplier_erp_vendor_id: ERP-0007
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-07-25 13:10:00'
   comment: Technical team clarified cable tray dimensions before order placement.
-- supplier_erp_vendor_id: DEMO-0007
+- supplier_erp_vendor_id: ERP-0007
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-12-28 11:42:00'
   comment: Replacement for a damaged distribution board component was arranged quickly.
-- supplier_erp_vendor_id: DEMO-0007
+- supplier_erp_vendor_id: ERP-0007
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-10-31 09:38:00'
   comment: Electrical product documentation was complete at receiving inspection.
-- supplier_erp_vendor_id: DEMO-0007
+- supplier_erp_vendor_id: ERP-0007
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-12-17 16:46:00'
   comment: They accommodated a change to conduit quantities before dispatch.
-- supplier_erp_vendor_id: DEMO-0007
+- supplier_erp_vendor_id: ERP-0007
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-12-01 15:24:00'
   comment: Would invite again for a combined electrical materials RFQ.
-- supplier_erp_vendor_id: DEMO-0011
+- supplier_erp_vendor_id: ERP-0011
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-08-03 16:14:00'
   comment: Structural steel beams arrived with complete mill certificates.
-- supplier_erp_vendor_id: DEMO-0011
+- supplier_erp_vendor_id: ERP-0011
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-10-26 08:14:00'
   comment: H-sections were prepared to the requested dimensions.
-- supplier_erp_vendor_id: DEMO-0011
+- supplier_erp_vendor_id: ERP-0011
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-10-08 14:17:00'
   comment: The quotation for structural plates was detailed and easy to compare.
-- supplier_erp_vendor_id: DEMO-0011
+- supplier_erp_vendor_id: ERP-0011
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-03-08 13:13:00'
   comment: Reliable communication during fabrication planning.
-- supplier_erp_vendor_id: DEMO-0011
+- supplier_erp_vendor_id: ERP-0011
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-10-19 14:56:00'
   comment: Excellent structural steel supplier, but our purchase did not include reinforcement bars.
-- supplier_erp_vendor_id: DEMO-0012
+- supplier_erp_vendor_id: ERP-0012
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-07-28 10:16:00'
   comment: Competitive reinforcement steel pricing, but two deliveries arrived a week late.
-- supplier_erp_vendor_id: DEMO-0012
+- supplier_erp_vendor_id: ERP-0012
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-05-20 16:34:00'
   comment: Welded wire mesh met the requested dimensions; certificates required repeated follow-up.
-- supplier_erp_vendor_id: DEMO-0012
+- supplier_erp_vendor_id: ERP-0012
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-04-12 14:57:00'
   comment: Anchor bolts arrived correctly packed and labeled.
-- supplier_erp_vendor_id: DEMO-0012
+- supplier_erp_vendor_id: ERP-0012
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2025-03-28 13:14:00'
   comment: The delivery schedule changed twice after order confirmation.
-- supplier_erp_vendor_id: DEMO-0012
+- supplier_erp_vendor_id: ERP-0012
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-11-09 15:05:00'
   comment: Their revised quotation was commercially attractive, though lead times need careful review.
-- supplier_erp_vendor_id: DEMO-0012
+- supplier_erp_vendor_id: ERP-0012
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2023-08-13 10:40:00'
   comment: Site team reported a late steel shipment; the cause of the delay is still under discussion.
-- supplier_erp_vendor_id: DEMO-0012
+- supplier_erp_vendor_id: ERP-0012
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2026-10-25 14:38:00'
   comment: Would invite for price competition but require a firm delivery plan before award.
-- supplier_erp_vendor_id: DEMO-0059
+- supplier_erp_vendor_id: ERP-0059
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-02-27 14:38:00'
   comment: Quotation covered conduit, cable trays and distribution boards at competitive prices.
-- supplier_erp_vendor_id: DEMO-0059
+- supplier_erp_vendor_id: ERP-0059
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-12-19 12:35:00'
   comment: The first cable tray shipment arrived late and required schedule adjustments.
-- supplier_erp_vendor_id: DEMO-0059
+- supplier_erp_vendor_id: ERP-0059
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-10-25 09:43:00'
   comment: Product quality was satisfactory at receiving inspection.
-- supplier_erp_vendor_id: DEMO-0059
+- supplier_erp_vendor_id: ERP-0059
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2024-06-30 13:07:00'
   comment: Commercial team was slow to confirm the revised delivery date.
-- supplier_erp_vendor_id: DEMO-0059
+- supplier_erp_vendor_id: ERP-0059
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-06-09 10:29:00'
   comment: Distribution boards arrived with complete technical documentation.
-- supplier_erp_vendor_id: DEMO-0059
+- supplier_erp_vendor_id: ERP-0059
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2024-06-23 16:48:00'
   comment: Would consider again if the supplier commits to a realistic phased delivery plan.
-- supplier_erp_vendor_id: DEMO-0061
+- supplier_erp_vendor_id: ERP-0061
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-11-05 09:55:00'
   comment: Distribution panels passed our receiving inspection without issues.
-- supplier_erp_vendor_id: DEMO-0061
+- supplier_erp_vendor_id: ERP-0061
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-09-03 16:38:00'
   comment: Technical team clarified the switchgear specifications promptly.
-- supplier_erp_vendor_id: DEMO-0061
+- supplier_erp_vendor_id: ERP-0061
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-11-10 13:48:00'
   comment: Their equipment quotation was detailed and commercially transparent.
-- supplier_erp_vendor_id: DEMO-0061
+- supplier_erp_vendor_id: ERP-0061
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-01-09 16:58:00'
   comment: Good support when Engineering requested revised panel documentation.
-- supplier_erp_vendor_id: DEMO-0061
+- supplier_erp_vendor_id: ERP-0061
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-05-11 13:31:00'
-  comment: Reliable distribution equipment specialist; other electrical installation materials were
-    not part of our purchase.
-- supplier_erp_vendor_id: DEMO-0064
+  comment: Reliable distribution equipment specialist; other electrical installation materials were not part of
+    our purchase.
+- supplier_erp_vendor_id: ERP-0064
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-08-18 13:56:00'
   comment: Distribution boards met the agreed requirements.
-- supplier_erp_vendor_id: DEMO-0064
+- supplier_erp_vendor_id: ERP-0064
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-05-05 08:15:00'
   comment: Installation team provided helpful technical support.
-- supplier_erp_vendor_id: DEMO-0064
+- supplier_erp_vendor_id: ERP-0064
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-06-11 09:46:00'
   comment: Quotation turnaround was slower than our RFQ schedule allowed.
-- supplier_erp_vendor_id: DEMO-0064
+- supplier_erp_vendor_id: ERP-0064
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-05-22 16:49:00'
   comment: Good coordination on wiring work, but confirm material-only supply scope before inviting.
-- supplier_erp_vendor_id: DEMO-0106
+- supplier_erp_vendor_id: ERP-0106
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-09-20 15:35:00'
   comment: Mechanical anchors arrived properly labeled with product documentation.
-- supplier_erp_vendor_id: DEMO-0106
+- supplier_erp_vendor_id: ERP-0106
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-06-26 16:55:00'
   comment: Technical support helped clarify fixing system options.
-- supplier_erp_vendor_id: DEMO-0106
+- supplier_erp_vendor_id: ERP-0106
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-05-16 11:59:00'
   comment: Chemical anchor deliveries were on schedule.
-- supplier_erp_vendor_id: DEMO-0106
+- supplier_erp_vendor_id: ERP-0106
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2026-11-13 11:45:00'
   comment: Good fastener specialist; confirm the exact steel anchor bolt specification before award.
-- supplier_erp_vendor_id: DEMO-0069
+- supplier_erp_vendor_id: ERP-0069
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-04-30 16:03:00'
-  comment: We requested information on duct fabrication; the technical response was helpful, but
-    pricing took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0069
+  comment: We requested information on duct fabrication; the technical response was helpful, but pricing took several
+    follow-ups.
+- supplier_erp_vendor_id: ERP-0069
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-04-28 08:37:00'
-  comment: Our order involving duct installation was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0069
+  comment: Our order involving duct installation was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0069
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2025-12-23 10:03:00'
-  comment: Initial discussions about dampers were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0108
+  comment: Initial discussions about dampers were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0108
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-05-03 09:43:00'
-  comment: Our order involving welding consumables was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0108
+  comment: Our order involving welding consumables was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0108
   user_email: manager@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2023-09-03 11:37:00'
-  comment: There was a disagreement about the agreed scope for abrasives; the project team has not
-    yet resolved it.
-- supplier_erp_vendor_id: DEMO-0108
+  comment: There was a disagreement about the agreed scope for abrasives; the project team has not yet resolved
+    it.
+- supplier_erp_vendor_id: ERP-0108
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2026-06-22 09:26:00'
-  comment: Initial discussions about welding consumables were promising, but we have not completed
-    a purchase yet.
-- supplier_erp_vendor_id: DEMO-0105
+  comment: Initial discussions about welding consumables were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0105
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-05-03 12:25:00'
   comment: We received a competitive proposal for washers, although the exclusions needed clarification.
-- supplier_erp_vendor_id: DEMO-0105
+- supplier_erp_vendor_id: ERP-0105
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2025-07-25 13:59:00'
-  comment: We requested information on washers; the technical response was helpful, but pricing took
-    several follow-ups.
-- supplier_erp_vendor_id: DEMO-0105
+  comment: We requested information on washers; the technical response was helpful, but pricing took several follow-ups.
+- supplier_erp_vendor_id: ERP-0105
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-07-27 09:04:00'
-  comment: Our order involving bolts was completed within the agreed schedule. Communication was
-    straightforward.
-- supplier_erp_vendor_id: DEMO-0063
+  comment: Our order involving bolts was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0063
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-12-15 09:56:00'
-  comment: The supplier coordinated the scope for grounding rods well with our project team. Documentation
-    was complete.
-- supplier_erp_vendor_id: DEMO-0063
+  comment: The supplier coordinated the scope for grounding rods well with our project team. Documentation was complete.
+- supplier_erp_vendor_id: ERP-0063
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-08-06 10:28:00'
-  comment: The proposed schedule for bonding conductors was revised after our initial agreement.
-    Confirm lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0063
+  comment: The proposed schedule for bonding conductors was revised after our initial agreement. Confirm lead times
+    before placing another order.
+- supplier_erp_vendor_id: ERP-0063
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2024-09-11 16:00:00'
-  comment: We requested information on lightning protection; the technical response was helpful,
-    but pricing took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0074
+  comment: We requested information on lightning protection; the technical response was helpful, but pricing took
+    several follow-ups.
+- supplier_erp_vendor_id: ERP-0074
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-06-25 09:56:00'
-  comment: The proposed schedule for pumps was revised after our initial agreement. Confirm lead
-    times before placing another order.
-- supplier_erp_vendor_id: DEMO-0074
+  comment: The proposed schedule for pumps was revised after our initial agreement. Confirm lead times before placing
+    another order.
+- supplier_erp_vendor_id: ERP-0074
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-02-07 10:17:00'
-  comment: We received a competitive proposal for booster systems, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0074
+  comment: We received a competitive proposal for booster systems, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0074
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-03-07 13:13:00'
-  comment: The quotation for booster systems was clear and the commercial team responded within two
-    working days.
-- supplier_erp_vendor_id: DEMO-0141
+  comment: The quotation for booster systems was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0141
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-04-15 09:40:00'
-  comment: The proposed schedule for HVAC maintenance was revised after our initial agreement. Confirm
-    lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0141
+  comment: The proposed schedule for HVAC maintenance was revised after our initial agreement. Confirm lead times
+    before placing another order.
+- supplier_erp_vendor_id: ERP-0141
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-04-01 08:21:00'
-  comment: Initial discussions about HVAC maintenance were promising, but we have not completed a
-    purchase yet.
-- supplier_erp_vendor_id: DEMO-0141
+  comment: Initial discussions about HVAC maintenance were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0141
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-06-20 10:47:00'
-  comment: The supplier coordinated the scope for repairs well with our project team. Documentation
-    was complete.
-- supplier_erp_vendor_id: DEMO-0085
+  comment: The supplier coordinated the scope for repairs well with our project team. Documentation was complete.
+- supplier_erp_vendor_id: ERP-0085
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2023-06-04 10:34:00'
-  comment: There was a disagreement about the agreed scope for roof insulation; the project team
-    has not yet resolved it.
-- supplier_erp_vendor_id: DEMO-0085
+  comment: There was a disagreement about the agreed scope for roof insulation; the project team has not yet resolved
+    it.
+- supplier_erp_vendor_id: ERP-0085
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-04-07 16:09:00'
-  comment: The proposed schedule for roof membranes was revised after our initial agreement. Confirm
-    lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0085
+  comment: The proposed schedule for roof membranes was revised after our initial agreement. Confirm lead times
+    before placing another order.
+- supplier_erp_vendor_id: ERP-0085
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-03-27 12:23:00'
-  comment: The quotation for roof insulation was clear and the commercial team responded within two
-    working days.
-- supplier_erp_vendor_id: DEMO-0075
+  comment: The quotation for roof insulation was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0075
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-09-27 09:22:00'
   comment: We received a competitive proposal for chemicals, although the exclusions needed clarification.
-- supplier_erp_vendor_id: DEMO-0075
+- supplier_erp_vendor_id: ERP-0075
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-06-25 10:59:00'
-  comment: Our order involving chemicals was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0075
+  comment: Our order involving chemicals was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0075
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-12-29 14:01:00'
-  comment: Initial discussions about chemicals were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0024
+  comment: Initial discussions about chemicals were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0024
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-05-23 12:10:00'
-  comment: We received a competitive proposal for crushed concrete, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0024
+  comment: We received a competitive proposal for crushed concrete, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0024
   user_email: boss@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2025-02-22 08:54:00'
-  comment: There was a disagreement about the agreed scope for recycled aggregate; the project team
-    has not yet resolved it.
-- supplier_erp_vendor_id: DEMO-0024
+  comment: There was a disagreement about the agreed scope for recycled aggregate; the project team has not yet
+    resolved it.
+- supplier_erp_vendor_id: ERP-0024
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-02-13 15:22:00'
-  comment: The supplier coordinated the scope for recycled aggregate well with our project team.
-    Documentation was complete.
-- supplier_erp_vendor_id: DEMO-0043
+  comment: The supplier coordinated the scope for recycled aggregate well with our project team. Documentation was
+    complete.
+- supplier_erp_vendor_id: ERP-0043
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-01-31 14:21:00'
-  comment: The supplier coordinated the scope for excavation well with our project team. Documentation
-    was complete.
-- supplier_erp_vendor_id: DEMO-0043
+  comment: The supplier coordinated the scope for excavation well with our project team. Documentation was complete.
+- supplier_erp_vendor_id: ERP-0043
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-07-25 13:41:00'
-  comment: Our order involving dewatering was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0043
+  comment: Our order involving dewatering was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0043
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-10-23 16:21:00'
-  comment: The quotation for pumps was clear and the commercial team responded within two working
-    days.
-- supplier_erp_vendor_id: DEMO-0040
+  comment: The quotation for pumps was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0040
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-06-27 08:06:00'
-  comment: Our order involving settlement monitoring was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0040
+  comment: Our order involving settlement monitoring was completed within the agreed schedule. Communication was
+    straightforward.
+- supplier_erp_vendor_id: ERP-0040
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2024-12-08 13:27:00'
-  comment: We requested information on soil testing; the technical response was helpful, but pricing
-    took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0040
+  comment: We requested information on soil testing; the technical response was helpful, but pricing took several
+    follow-ups.
+- supplier_erp_vendor_id: ERP-0040
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-08-25 14:57:00'
-  comment: Initial discussions about settlement monitoring were promising, but we have not completed
-    a purchase yet.
-- supplier_erp_vendor_id: DEMO-0017
+  comment: Initial discussions about settlement monitoring were promising, but we have not completed a purchase
+    yet.
+- supplier_erp_vendor_id: ERP-0017
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-06-12 08:33:00'
-  comment: The supplier coordinated the scope for retaining walls well with our project team. Documentation
-    was complete.
-- supplier_erp_vendor_id: DEMO-0017
+  comment: The supplier coordinated the scope for retaining walls well with our project team. Documentation was
+    complete.
+- supplier_erp_vendor_id: ERP-0017
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2026-10-05 11:23:00'
-  comment: We requested information on retaining walls; the technical response was helpful, but pricing
-    took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0017
+  comment: We requested information on retaining walls; the technical response was helpful, but pricing took several
+    follow-ups.
+- supplier_erp_vendor_id: ERP-0017
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-09-22 13:39:00'
-  comment: The quotation for high-strength concrete was clear and the commercial team responded within
-    two working days.
-- supplier_erp_vendor_id: DEMO-0056
+  comment: The quotation for high-strength concrete was clear and the commercial team responded within two working
+    days.
+- supplier_erp_vendor_id: ERP-0056
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-09-25 14:20:00'
-  comment: Our order involving route coordination was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0056
+  comment: Our order involving route coordination was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0056
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-08-28 16:08:00'
-  comment: We received a competitive proposal for route coordination, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0056
+  comment: We received a competitive proposal for route coordination, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0056
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2026-09-23 14:43:00'
-  comment: We requested information on heavy haulage; the technical response was helpful, but pricing
-    took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0006
+  comment: We requested information on heavy haulage; the technical response was helpful, but pricing took several
+    follow-ups.
+- supplier_erp_vendor_id: ERP-0006
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2025-04-11 16:53:00'
-  comment: We requested information on pumps; the technical response was helpful, but pricing took
-    several follow-ups.
-- supplier_erp_vendor_id: DEMO-0006
+  comment: We requested information on pumps; the technical response was helpful, but pricing took several follow-ups.
+- supplier_erp_vendor_id: ERP-0006
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-08-10 11:27:00'
-  comment: The proposed schedule for pumps was revised after our initial agreement. Confirm lead
-    times before placing another order.
-- supplier_erp_vendor_id: DEMO-0006
+  comment: The proposed schedule for pumps was revised after our initial agreement. Confirm lead times before placing
+    another order.
+- supplier_erp_vendor_id: ERP-0006
   user_email: boss@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2026-09-02 13:29:00'
-  comment: There was a disagreement about the agreed scope for excavation; the project team has not
-    yet resolved it.
-- supplier_erp_vendor_id: DEMO-0096
+  comment: There was a disagreement about the agreed scope for excavation; the project team has not yet resolved
+    it.
+- supplier_erp_vendor_id: ERP-0096
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2025-08-27 10:42:00'
-  comment: Initial discussions about tile adhesive were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0096
+  comment: Initial discussions about tile adhesive were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0096
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-11-21 13:05:00'
-  comment: We received a competitive proposal for porcelain tiles, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0096
+  comment: We received a competitive proposal for porcelain tiles, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0096
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-09-27 11:51:00'
-  comment: Our order involving tile adhesive was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0089
+  comment: Our order involving tile adhesive was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0089
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2025-08-31 09:29:00'
-  comment: We requested information on tempered glass; the technical response was helpful, but pricing
-    took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0089
+  comment: We requested information on tempered glass; the technical response was helpful, but pricing took several
+    follow-ups.
+- supplier_erp_vendor_id: ERP-0089
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-03-24 11:45:00'
-  comment: The quotation for insulated glass was clear and the commercial team responded within two
-    working days.
-- supplier_erp_vendor_id: DEMO-0089
+  comment: The quotation for insulated glass was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0089
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2025-10-09 14:15:00'
-  comment: There was a disagreement about the agreed scope for laminated glass; the project team
-    has not yet resolved it.
-- supplier_erp_vendor_id: DEMO-0041
+  comment: There was a disagreement about the agreed scope for laminated glass; the project team has not yet resolved
+    it.
+- supplier_erp_vendor_id: ERP-0041
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-03-24 10:51:00'
-  comment: The quotation for piling was clear and the commercial team responded within two working
-    days.
-- supplier_erp_vendor_id: DEMO-0041
+  comment: The quotation for piling was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0041
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2025-08-09 08:35:00'
-  comment: There was a disagreement about the agreed scope for deep foundations; the project team
-    has not yet resolved it.
-- supplier_erp_vendor_id: DEMO-0041
+  comment: There was a disagreement about the agreed scope for deep foundations; the project team has not yet resolved
+    it.
+- supplier_erp_vendor_id: ERP-0041
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2025-07-23 10:51:00'
-  comment: Initial discussions about bored piles were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0135
+  comment: Initial discussions about bored piles were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0135
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-10-30 14:53:00'
-  comment: We received a competitive proposal for compression tests, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0135
+  comment: We received a competitive proposal for compression tests, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0135
   user_email: boss@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2023-11-22 15:28:00'
-  comment: There was a disagreement about the agreed scope for slump tests; the project team has
-    not yet resolved it.
-- supplier_erp_vendor_id: DEMO-0135
+  comment: There was a disagreement about the agreed scope for slump tests; the project team has not yet resolved
+    it.
+- supplier_erp_vendor_id: ERP-0135
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-07-29 12:49:00'
-  comment: The supplier coordinated the scope for concrete testing well with our project team. Documentation
-    was complete.
-- supplier_erp_vendor_id: DEMO-0139
+  comment: The supplier coordinated the scope for concrete testing well with our project team. Documentation was
+    complete.
+- supplier_erp_vendor_id: ERP-0139
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2025-06-19 09:45:00'
-  comment: Initial discussions about functional testing were promising, but we have not completed
-    a purchase yet.
-- supplier_erp_vendor_id: DEMO-0139
+  comment: Initial discussions about functional testing were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0139
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-07-10 13:20:00'
-  comment: We received a competitive proposal for MEP commissioning, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0139
+  comment: We received a competitive proposal for MEP commissioning, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0139
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-10-11 10:14:00'
-  comment: Our order involving MEP commissioning was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0003
+  comment: Our order involving MEP commissioning was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0003
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2025-04-29 14:21:00'
-  comment: We requested information on ready-mix concrete; the technical response was helpful, but
-    pricing took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0003
+  comment: We requested information on ready-mix concrete; the technical response was helpful, but pricing took
+    several follow-ups.
+- supplier_erp_vendor_id: ERP-0003
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-05-01 08:13:00'
-  comment: We received a competitive proposal for concrete pumping, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0003
+  comment: We received a competitive proposal for concrete pumping, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0003
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-04-11 08:54:00'
-  comment: Our order involving concrete pumping was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0018
+  comment: Our order involving concrete pumping was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0018
   user_email: boss@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2024-09-03 14:54:00'
-  comment: There was a disagreement about the agreed scope for culverts; the project team has not
-    yet resolved it.
-- supplier_erp_vendor_id: DEMO-0018
+  comment: There was a disagreement about the agreed scope for culverts; the project team has not yet resolved it.
+- supplier_erp_vendor_id: ERP-0018
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-01-23 11:31:00'
-  comment: The supplier coordinated the scope for manholes well with our project team. Documentation
-    was complete.
-- supplier_erp_vendor_id: DEMO-0018
+  comment: The supplier coordinated the scope for manholes well with our project team. Documentation was complete.
+- supplier_erp_vendor_id: ERP-0018
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-06-11 15:01:00'
-  comment: The quotation for culverts was clear and the commercial team responded within two working
-    days.
-- supplier_erp_vendor_id: DEMO-0113
+  comment: The quotation for culverts was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0113
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-12-05 15:58:00'
-  comment: We received a competitive proposal for hazardous material assessment, although the exclusions
-    needed clarification.
-- supplier_erp_vendor_id: DEMO-0113
+  comment: We received a competitive proposal for hazardous material assessment, although the exclusions needed
+    clarification.
+- supplier_erp_vendor_id: ERP-0113
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2025-12-29 08:58:00'
-  comment: Initial discussions about air monitoring were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0113
+  comment: Initial discussions about air monitoring were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0113
   user_email: manager@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2026-03-01 08:05:00'
-  comment: There was a disagreement about the agreed scope for air monitoring; the project team has
-    not yet resolved it.
-- supplier_erp_vendor_id: DEMO-0101
+  comment: There was a disagreement about the agreed scope for air monitoring; the project team has not yet resolved
+    it.
+- supplier_erp_vendor_id: ERP-0101
   user_email: boss@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2023-04-13 12:24:00'
-  comment: There was a disagreement about the agreed scope for painting; the project team has not
-    yet resolved it.
-- supplier_erp_vendor_id: DEMO-0101
+  comment: There was a disagreement about the agreed scope for painting; the project team has not yet resolved it.
+- supplier_erp_vendor_id: ERP-0101
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-07-20 13:21:00'
-  comment: Our order involving painting was completed within the agreed schedule. Communication was
-    straightforward.
-- supplier_erp_vendor_id: DEMO-0101
+  comment: Our order involving painting was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0101
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-05-13 12:53:00'
-  comment: The supplier coordinated the scope for surface preparation well with our project team.
-    Documentation was complete.
-- supplier_erp_vendor_id: DEMO-0016
+  comment: The supplier coordinated the scope for surface preparation well with our project team. Documentation
+    was complete.
+- supplier_erp_vendor_id: ERP-0016
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-04-17 13:14:00'
   comment: Initial discussions about slabs were promising, but we have not completed a purchase yet.
-- supplier_erp_vendor_id: DEMO-0016
+- supplier_erp_vendor_id: ERP-0016
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-08-27 08:48:00'
-  comment: The quotation for ready-mix concrete was clear and the commercial team responded within
-    two working days.
-- supplier_erp_vendor_id: DEMO-0016
+  comment: The quotation for ready-mix concrete was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0016
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-02-13 08:39:00'
-  comment: We received a competitive proposal for ready-mix concrete, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0133
+  comment: We received a competitive proposal for ready-mix concrete, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0133
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-08-23 11:29:00'
-  comment: The supplier coordinated the scope for Revit well with our project team. Documentation
-    was complete.
-- supplier_erp_vendor_id: DEMO-0133
+  comment: The supplier coordinated the scope for Revit well with our project team. Documentation was complete.
+- supplier_erp_vendor_id: ERP-0133
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-01-25 10:38:00'
-  comment: Our order involving clash detection was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0133
+  comment: Our order involving clash detection was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0133
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-08-23 10:19:00'
   comment: Initial discussions about Revit were promising, but we have not completed a purchase yet.
-- supplier_erp_vendor_id: DEMO-0138
+- supplier_erp_vendor_id: ERP-0138
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-02-07 14:45:00'
-  comment: The quotation for noise assessment was clear and the commercial team responded within
-    two working days.
-- supplier_erp_vendor_id: DEMO-0138
+  comment: The quotation for noise assessment was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0138
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2026-04-27 11:06:00'
-  comment: We requested information on acoustic testing; the technical response was helpful, but
-    pricing took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0138
+  comment: We requested information on acoustic testing; the technical response was helpful, but pricing took several
+    follow-ups.
+- supplier_erp_vendor_id: ERP-0138
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-11-02 09:50:00'
-  comment: The proposed schedule for sound insulation was revised after our initial agreement. Confirm
-    lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0010
+  comment: The proposed schedule for sound insulation was revised after our initial agreement. Confirm lead times
+    before placing another order.
+- supplier_erp_vendor_id: ERP-0010
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-09-16 13:04:00'
-  comment: The quotation for flatbed transport was clear and the commercial team responded within
-    two working days.
-- supplier_erp_vendor_id: DEMO-0010
+  comment: The quotation for flatbed transport was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0010
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2024-11-29 08:54:00'
-  comment: We requested information on site delivery; the technical response was helpful, but pricing
-    took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0010
+  comment: We requested information on site delivery; the technical response was helpful, but pricing took several
+    follow-ups.
+- supplier_erp_vendor_id: ERP-0010
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-08-05 14:23:00'
-  comment: The proposed schedule for flatbed transport was revised after our initial agreement. Confirm
-    lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0055
+  comment: The proposed schedule for flatbed transport was revised after our initial agreement. Confirm lead times
+    before placing another order.
+- supplier_erp_vendor_id: ERP-0055
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-12-27 16:41:00'
-  comment: Initial discussions about crane unloading were promising, but we have not completed a
-    purchase yet.
-- supplier_erp_vendor_id: DEMO-0055
+  comment: Initial discussions about crane unloading were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0055
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-01-07 15:29:00'
   comment: We received a competitive proposal for site delivery, although the exclusions needed clarification.
-- supplier_erp_vendor_id: DEMO-0055
+- supplier_erp_vendor_id: ERP-0055
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-04-28 12:20:00'
-  comment: Our order involving site delivery was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0128
+  comment: Our order involving site delivery was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0128
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-08-09 14:21:00'
-  comment: Our order involving fiber optic cable was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0128
+  comment: Our order involving fiber optic cable was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0128
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2024-10-27 10:31:00'
-  comment: We requested information on structured cabling; the technical response was helpful, but
-    pricing took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0128
+  comment: We requested information on structured cabling; the technical response was helpful, but pricing took
+    several follow-ups.
+- supplier_erp_vendor_id: ERP-0128
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-06-13 13:17:00'
-  comment: The supplier coordinated the scope for structured cabling well with our project team.
-    Documentation was complete.
-- supplier_erp_vendor_id: DEMO-0084
+  comment: The supplier coordinated the scope for structured cabling well with our project team. Documentation was
+    complete.
+- supplier_erp_vendor_id: ERP-0084
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-01-27 09:15:00'
-  comment: The proposed schedule for roof panels was revised after our initial agreement. Confirm
-    lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0084
+  comment: The proposed schedule for roof panels was revised after our initial agreement. Confirm lead times before
+    placing another order.
+- supplier_erp_vendor_id: ERP-0084
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2025-09-27 16:48:00'
-  comment: Initial discussions about gutters were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0084
+  comment: Initial discussions about gutters were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0084
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-09-02 15:28:00'
-  comment: The quotation for roof panels was clear and the commercial team responded within two working
-    days.
-- supplier_erp_vendor_id: DEMO-0042
+  comment: The quotation for roof panels was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0042
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-11-17 11:19:00'
-  comment: Our order involving underpinning was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0042
+  comment: Our order involving underpinning was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0042
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2025-01-25 15:35:00'
-  comment: We requested information on grouting; the technical response was helpful, but pricing
-    took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0042
+  comment: We requested information on grouting; the technical response was helpful, but pricing took several follow-ups.
+- supplier_erp_vendor_id: ERP-0042
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2025-05-21 16:21:00'
-  comment: Initial discussions about underpinning were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0047
+  comment: Initial discussions about underpinning were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0047
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2024-04-17 09:46:00'
-  comment: Initial discussions about point clouds were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0047
+  comment: Initial discussions about point clouds were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0047
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-09-02 16:48:00'
-  comment: We requested information on point clouds; the technical response was helpful, but pricing
-    took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0047
+  comment: We requested information on point clouds; the technical response was helpful, but pricing took several
+    follow-ups.
+- supplier_erp_vendor_id: ERP-0047
   user_email: boss@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2024-01-28 11:47:00'
-  comment: There was a disagreement about the agreed scope for laser scanning; the project team has
-    not yet resolved it.
-- supplier_erp_vendor_id: DEMO-0149
+  comment: There was a disagreement about the agreed scope for laser scanning; the project team has not yet resolved
+    it.
+- supplier_erp_vendor_id: ERP-0149
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-05-07 12:06:00'
-  comment: The proposed schedule for exhaust hoods was revised after our initial agreement. Confirm
-    lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0149
+  comment: The proposed schedule for exhaust hoods was revised after our initial agreement. Confirm lead times before
+    placing another order.
+- supplier_erp_vendor_id: ERP-0149
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-04-10 13:11:00'
-  comment: We received a competitive proposal for stainless counters, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0149
+  comment: We received a competitive proposal for stainless counters, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0149
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2025-12-29 10:17:00'
-  comment: Initial discussions about kitchen equipment were promising, but we have not completed
-    a purchase yet.
-- supplier_erp_vendor_id: DEMO-0081
+  comment: Initial discussions about kitchen equipment were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0081
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-09-16 15:06:00'
-  comment: The quotation for waterproofing was clear and the commercial team responded within two
-    working days.
-- supplier_erp_vendor_id: DEMO-0081
+  comment: The quotation for waterproofing was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0081
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-08-05 15:30:00'
-  comment: The proposed schedule for waterproofing was revised after our initial agreement. Confirm
-    lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0081
+  comment: The proposed schedule for waterproofing was revised after our initial agreement. Confirm lead times before
+    placing another order.
+- supplier_erp_vendor_id: ERP-0081
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2024-01-13 08:16:00'
-  comment: We requested information on roofing; the technical response was helpful, but pricing took
-    several follow-ups.
-- supplier_erp_vendor_id: DEMO-0038
+  comment: We requested information on roofing; the technical response was helpful, but pricing took several follow-ups.
+- supplier_erp_vendor_id: ERP-0038
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-10-04 09:36:00'
-  comment: Our order involving spoil removal was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0038
+  comment: Our order involving spoil removal was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0038
   user_email: manager@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2023-04-20 10:09:00'
-  comment: There was a disagreement about the agreed scope for dump trucks; the project team has
-    not yet resolved it.
-- supplier_erp_vendor_id: DEMO-0038
+  comment: There was a disagreement about the agreed scope for dump trucks; the project team has not yet resolved
+    it.
+- supplier_erp_vendor_id: ERP-0038
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-06-24 11:07:00'
-  comment: The quotation for spoil removal was clear and the commercial team responded within two
-    working days.
-- supplier_erp_vendor_id: DEMO-0088
+  comment: The quotation for spoil removal was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0088
   user_email: boss@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2024-04-07 16:24:00'
-  comment: There was a disagreement about the agreed scope for rope access; the project team has
-    not yet resolved it.
-- supplier_erp_vendor_id: DEMO-0088
+  comment: There was a disagreement about the agreed scope for rope access; the project team has not yet resolved
+    it.
+- supplier_erp_vendor_id: ERP-0088
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-08-31 14:19:00'
-  comment: The proposed schedule for sealant replacement was revised after our initial agreement.
-    Confirm lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0088
+  comment: The proposed schedule for sealant replacement was revised after our initial agreement. Confirm lead times
+    before placing another order.
+- supplier_erp_vendor_id: ERP-0088
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-05-04 09:48:00'
-  comment: Initial discussions about rope access were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0025
+  comment: Initial discussions about rope access were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0025
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-11-18 11:11:00'
-  comment: The supplier coordinated the scope for cement well with our project team. Documentation
-    was complete.
-- supplier_erp_vendor_id: DEMO-0025
+  comment: The supplier coordinated the scope for cement well with our project team. Documentation was complete.
+- supplier_erp_vendor_id: ERP-0025
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-11-17 08:26:00'
-  comment: We requested information on cement; the technical response was helpful, but pricing took
-    several follow-ups.
-- supplier_erp_vendor_id: DEMO-0025
+  comment: We requested information on cement; the technical response was helpful, but pricing took several follow-ups.
+- supplier_erp_vendor_id: ERP-0025
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-05-01 15:18:00'
   comment: We received a competitive proposal for grout, although the exclusions needed clarification.
-- supplier_erp_vendor_id: DEMO-0094
+- supplier_erp_vendor_id: ERP-0094
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-07-18 09:43:00'
-  comment: The supplier coordinated the scope for partitions well with our project team. Documentation
-    was complete.
-- supplier_erp_vendor_id: DEMO-0094
+  comment: The supplier coordinated the scope for partitions well with our project team. Documentation was complete.
+- supplier_erp_vendor_id: ERP-0094
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2026-07-04 11:27:00'
-  comment: We requested information on partitions; the technical response was helpful, but pricing
-    took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0094
+  comment: We requested information on partitions; the technical response was helpful, but pricing took several
+    follow-ups.
+- supplier_erp_vendor_id: ERP-0094
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-04-05 10:58:00'
-  comment: We received a competitive proposal for suspended ceilings, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0109
+  comment: We received a competitive proposal for suspended ceilings, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0109
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2024-09-21 12:28:00'
-  comment: We requested information on helmets; the technical response was helpful, but pricing took
-    several follow-ups.
-- supplier_erp_vendor_id: DEMO-0109
+  comment: We requested information on helmets; the technical response was helpful, but pricing took several follow-ups.
+- supplier_erp_vendor_id: ERP-0109
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-11-11 12:44:00'
-  comment: The quotation for safety harnesses was clear and the commercial team responded within
-    two working days.
-- supplier_erp_vendor_id: DEMO-0109
+  comment: The quotation for safety harnesses was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0109
   user_email: boss@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2025-10-21 16:31:00'
-  comment: There was a disagreement about the agreed scope for safety harnesses; the project team
-    has not yet resolved it.
-- supplier_erp_vendor_id: DEMO-0079
+  comment: There was a disagreement about the agreed scope for safety harnesses; the project team has not yet resolved
+    it.
+- supplier_erp_vendor_id: ERP-0079
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-10-22 12:01:00'
-  comment: Our order involving penetration seals was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0079
+  comment: Our order involving penetration seals was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0079
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-10-12 08:48:00'
-  comment: The proposed schedule for firestopping was revised after our initial agreement. Confirm
-    lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0079
+  comment: The proposed schedule for firestopping was revised after our initial agreement. Confirm lead times before
+    placing another order.
+- supplier_erp_vendor_id: ERP-0079
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-03-26 08:48:00'
-  comment: The quotation for penetration seals was clear and the commercial team responded within
-    two working days.
-- supplier_erp_vendor_id: DEMO-0140
+  comment: The quotation for penetration seals was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0140
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2024-07-23 10:37:00'
-  comment: Initial discussions about final cleaning were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0140
+  comment: Initial discussions about final cleaning were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0140
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-10-04 09:30:00'
-  comment: The proposed schedule for handover cleaning was revised after our initial agreement. Confirm
-    lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0140
+  comment: The proposed schedule for handover cleaning was revised after our initial agreement. Confirm lead times
+    before placing another order.
+- supplier_erp_vendor_id: ERP-0140
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-11-13 13:42:00'
-  comment: We received a competitive proposal for final cleaning, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0107
+  comment: We received a competitive proposal for final cleaning, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0107
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2025-10-11 12:42:00'
-  comment: We requested information on cutting discs; the technical response was helpful, but pricing
-    took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0107
+  comment: We requested information on cutting discs; the technical response was helpful, but pricing took several
+    follow-ups.
+- supplier_erp_vendor_id: ERP-0107
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-03-17 15:05:00'
-  comment: Initial discussions about cutting discs were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0107
+  comment: Initial discussions about cutting discs were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0107
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-10-24 09:49:00'
-  comment: The supplier coordinated the scope for drill bits well with our project team. Documentation
-    was complete.
-- supplier_erp_vendor_id: DEMO-0070
+  comment: The supplier coordinated the scope for drill bits well with our project team. Documentation was complete.
+- supplier_erp_vendor_id: ERP-0070
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-04-26 08:12:00'
-  comment: The quotation for balancing was clear and the commercial team responded within two working
-    days.
-- supplier_erp_vendor_id: DEMO-0070
+  comment: The quotation for balancing was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0070
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-06-29 15:40:00'
   comment: We received a competitive proposal for balancing, although the exclusions needed clarification.
-- supplier_erp_vendor_id: DEMO-0070
+- supplier_erp_vendor_id: ERP-0070
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-02-21 12:35:00'
-  comment: The proposed schedule for HVAC commissioning was revised after our initial agreement.
-    Confirm lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0035
+  comment: The proposed schedule for HVAC commissioning was revised after our initial agreement. Confirm lead times
+    before placing another order.
+- supplier_erp_vendor_id: ERP-0035
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-09-06 08:40:00'
-  comment: The proposed schedule for steel sheet piles was revised after our initial agreement. Confirm
-    lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0035
+  comment: The proposed schedule for steel sheet piles was revised after our initial agreement. Confirm lead times
+    before placing another order.
+- supplier_erp_vendor_id: ERP-0035
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-11-21 12:35:00'
-  comment: The supplier coordinated the scope for trench boxes well with our project team. Documentation
-    was complete.
-- supplier_erp_vendor_id: DEMO-0035
+  comment: The supplier coordinated the scope for trench boxes well with our project team. Documentation was complete.
+- supplier_erp_vendor_id: ERP-0035
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-04-15 09:14:00'
   comment: We received a competitive proposal for shoring, although the exclusions needed clarification.
-- supplier_erp_vendor_id: DEMO-0021
+- supplier_erp_vendor_id: ERP-0021
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-11-12 15:59:00'
-  comment: Initial discussions about demolition were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0021
+  comment: Initial discussions about demolition were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0021
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-11-08 12:26:00'
-  comment: The quotation for core drilling was clear and the commercial team responded within two
-    working days.
-- supplier_erp_vendor_id: DEMO-0100
+  comment: The quotation for core drilling was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0100
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2026-02-02 10:24:00'
-  comment: Initial discussions about primers were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0100
+  comment: Initial discussions about primers were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0100
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-11-06 10:55:00'
-  comment: Our order involving sealers was completed within the agreed schedule. Communication was
-    straightforward.
-- supplier_erp_vendor_id: DEMO-0073
+  comment: Our order involving sealers was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0073
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-11-27 16:17:00'
-  comment: The proposed schedule for drainage fittings was revised after our initial agreement. Confirm
-    lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0073
+  comment: The proposed schedule for drainage fittings was revised after our initial agreement. Confirm lead times
+    before placing another order.
+- supplier_erp_vendor_id: ERP-0073
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2024-09-03 15:55:00'
-  comment: There was a disagreement about the agreed scope for drainage fittings; the project team
-    has not yet resolved it.
-- supplier_erp_vendor_id: DEMO-0058
+  comment: There was a disagreement about the agreed scope for drainage fittings; the project team has not yet resolved
+    it.
+- supplier_erp_vendor_id: ERP-0058
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2024-12-07 13:35:00'
-  comment: Initial discussions about aggregate transport were promising, but we have not completed
-    a purchase yet.
-- supplier_erp_vendor_id: DEMO-0058
+  comment: Initial discussions about aggregate transport were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0058
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-07-21 13:55:00'
-  comment: The proposed schedule for aggregate transport was revised after our initial agreement.
-    Confirm lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0072
+  comment: The proposed schedule for aggregate transport was revised after our initial agreement. Confirm lead times
+    before placing another order.
+- supplier_erp_vendor_id: ERP-0072
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-04-23 14:02:00'
-  comment: The supplier coordinated the scope for valves well with our project team. Documentation
-    was complete.
-- supplier_erp_vendor_id: DEMO-0072
+  comment: The supplier coordinated the scope for valves well with our project team. Documentation was complete.
+- supplier_erp_vendor_id: ERP-0072
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-08-26 14:24:00'
-  comment: The proposed schedule for fittings was revised after our initial agreement. Confirm lead
-    times before placing another order.
-- supplier_erp_vendor_id: DEMO-0102
+  comment: The proposed schedule for fittings was revised after our initial agreement. Confirm lead times before
+    placing another order.
+- supplier_erp_vendor_id: ERP-0102
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-09-16 16:37:00'
-  comment: We requested information on anti-corrosion coatings; the technical response was helpful,
-    but pricing took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0102
+  comment: We requested information on anti-corrosion coatings; the technical response was helpful, but pricing
+    took several follow-ups.
+- supplier_erp_vendor_id: ERP-0102
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-06-20 09:33:00'
-  comment: The supplier coordinated the scope for anti-corrosion coatings well with our project team.
-    Documentation was complete.
-- supplier_erp_vendor_id: DEMO-0077
+  comment: The supplier coordinated the scope for anti-corrosion coatings well with our project team. Documentation
+    was complete.
+- supplier_erp_vendor_id: ERP-0077
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-04-19 10:04:00'
-  comment: The quotation for sprinklers was clear and the commercial team responded within two working
-    days.
-- supplier_erp_vendor_id: DEMO-0077
+  comment: The quotation for sprinklers was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0077
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-11-24 14:41:00'
   comment: We received a competitive proposal for fire pumps, although the exclusions needed clarification.
-- supplier_erp_vendor_id: DEMO-0015
+- supplier_erp_vendor_id: ERP-0015
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-12-28 14:20:00'
   comment: We received a competitive proposal for platforms, although the exclusions needed clarification.
-- supplier_erp_vendor_id: DEMO-0015
+- supplier_erp_vendor_id: ERP-0015
   user_email: manager@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2025-09-26 16:02:00'
-  comment: There was a disagreement about the agreed scope for platforms; the project team has not
-    yet resolved it.
-- supplier_erp_vendor_id: DEMO-0099
+  comment: There was a disagreement about the agreed scope for platforms; the project team has not yet resolved
+    it.
+- supplier_erp_vendor_id: ERP-0099
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-11-02 12:14:00'
-  comment: Our order involving skirting was completed within the agreed schedule. Communication was
-    straightforward.
-- supplier_erp_vendor_id: DEMO-0099
+  comment: Our order involving skirting was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0099
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2025-06-07 09:48:00'
-  comment: Initial discussions about timber flooring were promising, but we have not completed a
-    purchase yet.
-- supplier_erp_vendor_id: DEMO-0125
+  comment: Initial discussions about timber flooring were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0125
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-11-22 12:57:00'
-  comment: Our order involving elevator maintenance was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0125
+  comment: Our order involving elevator maintenance was completed within the agreed schedule. Communication was
+    straightforward.
+- supplier_erp_vendor_id: ERP-0125
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-10-26 08:18:00'
-  comment: The supplier coordinated the scope for elevator maintenance well with our project team.
-    Documentation was complete.
-- supplier_erp_vendor_id: DEMO-0150
+  comment: The supplier coordinated the scope for elevator maintenance well with our project team. Documentation
+    was complete.
+- supplier_erp_vendor_id: ERP-0150
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-05-15 16:26:00'
-  comment: We received a competitive proposal for office furniture, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0150
+  comment: We received a competitive proposal for office furniture, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0150
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-01-04 10:11:00'
-  comment: The supplier coordinated the scope for shelving well with our project team. Documentation
-    was complete.
-- supplier_erp_vendor_id: DEMO-0137
+  comment: The supplier coordinated the scope for shelving well with our project team. Documentation was complete.
+- supplier_erp_vendor_id: ERP-0137
   user_email: manager@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2024-05-08 15:58:00'
-  comment: There was a disagreement about the agreed scope for inspections; the project team has
-    not yet resolved it.
-- supplier_erp_vendor_id: DEMO-0137
+  comment: There was a disagreement about the agreed scope for inspections; the project team has not yet resolved
+    it.
+- supplier_erp_vendor_id: ERP-0137
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-04-20 15:40:00'
-  comment: The proposed schedule for anchor pull testing was revised after our initial agreement.
-    Confirm lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0022
+  comment: The proposed schedule for anchor pull testing was revised after our initial agreement. Confirm lead times
+    before placing another order.
+- supplier_erp_vendor_id: ERP-0022
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-01-20 15:57:00'
-  comment: Initial discussions about grouting were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0022
+  comment: Initial discussions about grouting were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0022
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2026-01-24 10:04:00'
-  comment: We requested information on grouting; the technical response was helpful, but pricing
-    took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0148
+  comment: We requested information on grouting; the technical response was helpful, but pricing took several follow-ups.
+- supplier_erp_vendor_id: ERP-0148
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-08-01 14:44:00'
   comment: We received a competitive proposal for toilets, although the exclusions needed clarification.
-- supplier_erp_vendor_id: DEMO-0148
+- supplier_erp_vendor_id: ERP-0148
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-09-10 11:24:00'
-  comment: The proposed schedule for toilets was revised after our initial agreement. Confirm lead
-    times before placing another order.
-- supplier_erp_vendor_id: DEMO-0126
+  comment: The proposed schedule for toilets was revised after our initial agreement. Confirm lead times before
+    placing another order.
+- supplier_erp_vendor_id: ERP-0126
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-03-17 13:36:00'
-  comment: Our order involving sensors was completed within the agreed schedule. Communication was
-    straightforward.
-- supplier_erp_vendor_id: DEMO-0126
+  comment: Our order involving sensors was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0126
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2024-08-27 08:53:00'
-  comment: Initial discussions about HVAC controls were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0118
+  comment: Initial discussions about HVAC controls were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0118
   user_email: manager@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2026-03-05 08:58:00'
-  comment: There was a disagreement about the agreed scope for building demolition; the project team
-    has not yet resolved it.
-- supplier_erp_vendor_id: DEMO-0118
+  comment: There was a disagreement about the agreed scope for building demolition; the project team has not yet
+    resolved it.
+- supplier_erp_vendor_id: ERP-0118
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2025-10-14 12:49:00'
-  comment: We requested information on site clearance; the technical response was helpful, but pricing
-    took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0142
+  comment: We requested information on site clearance; the technical response was helpful, but pricing took several
+    follow-ups.
+- supplier_erp_vendor_id: ERP-0142
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-01-25 12:43:00'
-  comment: We received a competitive proposal for off-site fabrication, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0142
+  comment: We received a competitive proposal for off-site fabrication, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0142
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-10-26 10:40:00'
-  comment: Our order involving off-site fabrication was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0122
+  comment: Our order involving off-site fabrication was completed within the agreed schedule. Communication was
+    straightforward.
+- supplier_erp_vendor_id: ERP-0122
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-03-10 13:46:00'
-  comment: The quotation for kerbs was clear and the commercial team responded within two working
-    days.
-- supplier_erp_vendor_id: DEMO-0122
+  comment: The quotation for kerbs was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0122
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2024-08-27 13:47:00'
-  comment: We requested information on interlocking pavers; the technical response was helpful, but
-    pricing took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0112
+  comment: We requested information on interlocking pavers; the technical response was helpful, but pricing took
+    several follow-ups.
+- supplier_erp_vendor_id: ERP-0112
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2026-01-09 13:33:00'
-  comment: We requested information on traffic marshals; the technical response was helpful, but
-    pricing took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0112
+  comment: We requested information on traffic marshals; the technical response was helpful, but pricing took several
+    follow-ups.
+- supplier_erp_vendor_id: ERP-0112
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-12-03 12:58:00'
-  comment: Our order involving site security was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0020
+  comment: Our order involving site security was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0020
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-08-24 15:04:00'
-  comment: The proposed schedule for boom pumps was revised after our initial agreement. Confirm
-    lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0020
+  comment: The proposed schedule for boom pumps was revised after our initial agreement. Confirm lead times before
+    placing another order.
+- supplier_erp_vendor_id: ERP-0020
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-10-17 14:54:00'
-  comment: We received a competitive proposal for concrete pumping, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0027
+  comment: We received a competitive proposal for concrete pumping, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0027
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-01-29 12:34:00'
   comment: We received a competitive proposal for facing bricks, although the exclusions needed clarification.
-- supplier_erp_vendor_id: DEMO-0027
+- supplier_erp_vendor_id: ERP-0027
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-01-24 12:37:00'
-  comment: The quotation for facing bricks was clear and the commercial team responded within two
-    working days.
-- supplier_erp_vendor_id: DEMO-0123
+  comment: The quotation for facing bricks was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0123
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-04-23 15:01:00'
-  comment: We received a competitive proposal for street furniture, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0123
+  comment: We received a competitive proposal for street furniture, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0123
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-11-02 11:41:00'
-  comment: The quotation for street furniture was clear and the commercial team responded within
-    two working days.
-- supplier_erp_vendor_id: DEMO-0145
+  comment: The quotation for street furniture was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0145
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2026-08-22 14:07:00'
-  comment: Initial discussions about steel bracing were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0145
+  comment: Initial discussions about steel bracing were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0145
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-03-18 12:31:00'
-  comment: We received a competitive proposal for seismic retrofitting, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0098
+  comment: We received a competitive proposal for seismic retrofitting, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0098
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-10-05 14:29:00'
-  comment: Our order involving floor preparation was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0098
+  comment: Our order involving floor preparation was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0098
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2026-11-27 16:26:00'
-  comment: Initial discussions about floor preparation were promising, but we have not completed
-    a purchase yet.
-- supplier_erp_vendor_id: DEMO-0121
+  comment: Initial discussions about floor preparation were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0121
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-07-22 15:39:00'
-  comment: We requested information on road surfacing; the technical response was helpful, but pricing
-    took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0121
+  comment: We requested information on road surfacing; the technical response was helpful, but pricing took several
+    follow-ups.
+- supplier_erp_vendor_id: ERP-0121
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-03-09 13:13:00'
-  comment: The supplier coordinated the scope for paving well with our project team. Documentation
-    was complete.
-- supplier_erp_vendor_id: DEMO-0131
+  comment: The supplier coordinated the scope for paving well with our project team. Documentation was complete.
+- supplier_erp_vendor_id: ERP-0131
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-07-23 13:34:00'
-  comment: Initial discussions about coordination were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0131
+  comment: Initial discussions about coordination were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0131
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-05-05 14:17:00'
-  comment: Our order involving coordination was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0111
+  comment: Our order involving coordination was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0111
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-07-07 11:41:00'
-  comment: Our order involving site inspections was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0111
+  comment: Our order involving site inspections was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0111
   user_email: boss@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2023-02-13 08:50:00'
-  comment: There was a disagreement about the agreed scope for risk assessments; the project team
-    has not yet resolved it.
-- supplier_erp_vendor_id: DEMO-0115
+  comment: There was a disagreement about the agreed scope for risk assessments; the project team has not yet resolved
+    it.
+- supplier_erp_vendor_id: ERP-0115
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-02-25 09:53:00'
-  comment: The supplier coordinated the scope for skip rental well with our project team. Documentation
-    was complete.
-- supplier_erp_vendor_id: DEMO-0115
+  comment: The supplier coordinated the scope for skip rental well with our project team. Documentation was complete.
+- supplier_erp_vendor_id: ERP-0115
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-04-15 11:52:00'
-  comment: Our order involving construction waste was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0092
+  comment: Our order involving construction waste was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0092
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-05-05 08:17:00'
-  comment: We received a competitive proposal for automatic doors, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0092
+  comment: We received a competitive proposal for automatic doors, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0092
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2026-01-11 12:51:00'
-  comment: There was a disagreement about the agreed scope for automatic doors; the project team
-    has not yet resolved it.
-- supplier_erp_vendor_id: DEMO-0009
+  comment: There was a disagreement about the agreed scope for automatic doors; the project team has not yet resolved
+    it.
+- supplier_erp_vendor_id: ERP-0009
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-09-27 08:22:00'
-  comment: Our order involving waterproofing was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0009
+  comment: Our order involving waterproofing was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0009
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-10-25 08:11:00'
   comment: We received a competitive proposal for roofing, although the exclusions needed clarification.
-- supplier_erp_vendor_id: DEMO-0054
+- supplier_erp_vendor_id: ERP-0054
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-05-12 16:07:00'
-  comment: The quotation for spare parts was clear and the commercial team responded within two working
-    days.
-- supplier_erp_vendor_id: DEMO-0054
+  comment: The quotation for spare parts was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0054
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-09-02 15:49:00'
-  comment: Our order involving hydraulic repairs was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0046
+  comment: Our order involving hydraulic repairs was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0046
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-03-29 08:46:00'
-  comment: Our order involving setting out was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0046
+  comment: Our order involving setting out was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0046
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-09-09 15:41:00'
-  comment: The supplier coordinated the scope for setting out well with our project team. Documentation
-    was complete.
-- supplier_erp_vendor_id: DEMO-0129
+  comment: The supplier coordinated the scope for setting out well with our project team. Documentation was complete.
+- supplier_erp_vendor_id: ERP-0129
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-05-23 09:31:00'
-  comment: The quotation for temporary networks was clear and the commercial team responded within
-    two working days.
-- supplier_erp_vendor_id: DEMO-0129
+  comment: The quotation for temporary networks was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0129
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-05-31 09:20:00'
-  comment: The supplier coordinated the scope for temporary networks well with our project team.
-    Documentation was complete.
-- supplier_erp_vendor_id: DEMO-0014
+  comment: The supplier coordinated the scope for temporary networks well with our project team. Documentation was
+    complete.
+- supplier_erp_vendor_id: ERP-0014
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2024-07-17 16:45:00'
-  comment: We requested information on steel columns; the technical response was helpful, but pricing
-    took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0014
+  comment: We requested information on steel columns; the technical response was helpful, but pricing took several
+    follow-ups.
+- supplier_erp_vendor_id: ERP-0014
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-05-08 16:18:00'
-  comment: The quotation for beams was clear and the commercial team responded within two working
-    days.
-- supplier_erp_vendor_id: DEMO-0082
+  comment: The quotation for beams was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0082
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2023-08-23 16:46:00'
-  comment: There was a disagreement about the agreed scope for basement waterproofing; the project
-    team has not yet resolved it.
-- supplier_erp_vendor_id: DEMO-0082
+  comment: There was a disagreement about the agreed scope for basement waterproofing; the project team has not
+    yet resolved it.
+- supplier_erp_vendor_id: ERP-0082
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-07-13 11:26:00'
-  comment: The quotation for sealants was clear and the commercial team responded within two working
-    days.
-- supplier_erp_vendor_id: DEMO-0019
+  comment: The quotation for sealants was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0019
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-07-14 13:27:00'
-  comment: Initial discussions about paving blocks were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0019
+  comment: Initial discussions about paving blocks were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0019
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-06-06 13:09:00'
-  comment: The supplier coordinated the scope for kerbs well with our project team. Documentation
-    was complete.
-- supplier_erp_vendor_id: DEMO-0037
+  comment: The supplier coordinated the scope for kerbs well with our project team. Documentation was complete.
+- supplier_erp_vendor_id: ERP-0037
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-06-24 09:27:00'
-  comment: Initial discussions about soil stabilization were promising, but we have not completed
-    a purchase yet.
-- supplier_erp_vendor_id: DEMO-0037
+  comment: Initial discussions about soil stabilization were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0037
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-02-02 10:35:00'
-  comment: The quotation for ground improvement was clear and the commercial team responded within
-    two working days.
-- supplier_erp_vendor_id: DEMO-0144
+  comment: The quotation for ground improvement was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0144
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-04-21 13:55:00'
-  comment: We received a competitive proposal for seismic dampers, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0144
+  comment: We received a competitive proposal for seismic dampers, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0144
   user_email: boss@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-04-16 12:38:00'
-  comment: Initial discussions about base isolation were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0116
+  comment: Initial discussions about base isolation were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0116
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-11-05 11:09:00'
   comment: We received a competitive proposal for gypsum waste, although the exclusions needed clarification.
-- supplier_erp_vendor_id: DEMO-0116
+- supplier_erp_vendor_id: ERP-0116
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-04-04 09:22:00'
-  comment: The quotation for metal scrap was clear and the commercial team responded within two working
-    days.
-- supplier_erp_vendor_id: DEMO-0086
+  comment: The quotation for metal scrap was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0086
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-03-21 11:51:00'
-  comment: We received a competitive proposal for aluminum glazing, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0086
+  comment: We received a competitive proposal for aluminum glazing, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0086
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-06-27 16:01:00'
-  comment: The quotation for facade panels was clear and the commercial team responded within two
-    working days.
-- supplier_erp_vendor_id: DEMO-0036
+  comment: The quotation for facade panels was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0036
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-07-13 12:58:00'
-  comment: The proposed schedule for excavation was revised after our initial agreement. Confirm
-    lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0036
+  comment: The proposed schedule for excavation was revised after our initial agreement. Confirm lead times before
+    placing another order.
+- supplier_erp_vendor_id: ERP-0036
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-01-13 10:55:00'
-  comment: The quotation for grading was clear and the commercial team responded within two working
-    days.
-- supplier_erp_vendor_id: DEMO-0068
+  comment: The quotation for grading was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0068
   user_email: manager@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2026-07-20 08:05:00'
-  comment: There was a disagreement about the agreed scope for heat pumps; the project team has not
-    yet resolved it.
-- supplier_erp_vendor_id: DEMO-0068
+  comment: There was a disagreement about the agreed scope for heat pumps; the project team has not yet resolved
+    it.
+- supplier_erp_vendor_id: ERP-0068
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-03-16 14:26:00'
-  comment: The quotation for HVAC equipment was clear and the commercial team responded within two
-    working days.
-- supplier_erp_vendor_id: DEMO-0057
+  comment: The quotation for HVAC equipment was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0057
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-09-30 13:49:00'
-  comment: We received a competitive proposal for inventory staging, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0057
+  comment: We received a competitive proposal for inventory staging, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0057
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-06-23 08:09:00'
-  comment: Our order involving just-in-time delivery was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0083
+  comment: Our order involving just-in-time delivery was completed within the agreed schedule. Communication was
+    straightforward.
+- supplier_erp_vendor_id: ERP-0083
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-07-11 15:42:00'
-  comment: The quotation for waterstops was clear and the commercial team responded within two working
-    days.
-- supplier_erp_vendor_id: DEMO-0083
+  comment: The quotation for waterstops was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0083
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-05-28 15:26:00'
-  comment: We received a competitive proposal for bentonite membranes, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0147
+  comment: We received a competitive proposal for bentonite membranes, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0147
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-08-22 13:27:00'
-  comment: The supplier coordinated the scope for dock levelers well with our project team. Documentation
-    was complete.
-- supplier_erp_vendor_id: DEMO-0147
+  comment: The supplier coordinated the scope for dock levelers well with our project team. Documentation was complete.
+- supplier_erp_vendor_id: ERP-0147
   user_email: manager@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2026-10-20 15:33:00'
-  comment: There was a disagreement about the agreed scope for loading docks; the project team has
-    not yet resolved it.
-- supplier_erp_vendor_id: DEMO-0048
+  comment: There was a disagreement about the agreed scope for loading docks; the project team has not yet resolved
+    it.
+- supplier_erp_vendor_id: ERP-0048
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-03-20 08:00:00'
-  comment: The proposed schedule for drone mapping was revised after our initial agreement. Confirm
-    lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0048
+  comment: The proposed schedule for drone mapping was revised after our initial agreement. Confirm lead times before
+    placing another order.
+- supplier_erp_vendor_id: ERP-0048
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-03-08 10:48:00'
-  comment: The quotation for photogrammetry was clear and the commercial team responded within two
-    working days.
-- supplier_erp_vendor_id: DEMO-0110
+  comment: The quotation for photogrammetry was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0110
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-01-16 15:47:00'
-  comment: The proposed schedule for safety signs was revised after our initial agreement. Confirm
-    lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0110
+  comment: The proposed schedule for safety signs was revised after our initial agreement. Confirm lead times before
+    placing another order.
+- supplier_erp_vendor_id: ERP-0110
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-09-22 14:34:00'
-  comment: We requested information on safety signs; the technical response was helpful, but pricing
-    took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0076
+  comment: We requested information on safety signs; the technical response was helpful, but pricing took several
+    follow-ups.
+- supplier_erp_vendor_id: ERP-0076
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-09-30 13:04:00'
-  comment: The supplier coordinated the scope for CCTV surveys well with our project team. Documentation
-    was complete.
-- supplier_erp_vendor_id: DEMO-0076
+  comment: The supplier coordinated the scope for CCTV surveys well with our project team. Documentation was complete.
+- supplier_erp_vendor_id: ERP-0076
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-03-28 14:01:00'
-  comment: The proposed schedule for CCTV surveys was revised after our initial agreement. Confirm
-    lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0028
+  comment: The proposed schedule for CCTV surveys was revised after our initial agreement. Confirm lead times before
+    placing another order.
+- supplier_erp_vendor_id: ERP-0028
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-03-25 14:36:00'
-  comment: Our order involving lightweight blocks was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0028
+  comment: Our order involving lightweight blocks was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0028
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2026-08-04 14:18:00'
-  comment: There was a disagreement about the agreed scope for masonry installation; the project
-    team has not yet resolved it.
-- supplier_erp_vendor_id: DEMO-0053
+  comment: There was a disagreement about the agreed scope for masonry installation; the project team has not yet
+    resolved it.
+- supplier_erp_vendor_id: ERP-0053
   user_email: manager@sagasu.ai
   visibility: organization
   status: disputed
   created_at: '2023-12-18 15:53:00'
-  comment: There was a disagreement about the agreed scope for telehandlers; the project team has
-    not yet resolved it.
-- supplier_erp_vendor_id: DEMO-0053
+  comment: There was a disagreement about the agreed scope for telehandlers; the project team has not yet resolved
+    it.
+- supplier_erp_vendor_id: ERP-0053
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-06-30 14:54:00'
-  comment: The quotation for telehandlers was clear and the commercial team responded within two
-    working days.
-- supplier_erp_vendor_id: DEMO-0033
+  comment: The quotation for telehandlers was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0033
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-03-31 16:05:00'
-  comment: The supplier coordinated the scope for barricades well with our project team. Documentation
-    was complete.
-- supplier_erp_vendor_id: DEMO-0033
+  comment: The supplier coordinated the scope for barricades well with our project team. Documentation was complete.
+- supplier_erp_vendor_id: ERP-0033
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2024-11-26 11:21:00'
   comment: Initial discussions about gates were promising, but we have not completed a purchase yet.
-- supplier_erp_vendor_id: DEMO-0034
+- supplier_erp_vendor_id: ERP-0034
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-08-22 16:32:00'
-  comment: Our order involving temporary toilets was completed within the agreed schedule. Communication
-    was straightforward.
-- supplier_erp_vendor_id: DEMO-0034
+  comment: Our order involving temporary toilets was completed within the agreed schedule. Communication was straightforward.
+- supplier_erp_vendor_id: ERP-0034
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-12-20 10:15:00'
-  comment: The proposed schedule for portable offices was revised after our initial agreement. Confirm
-    lead times before placing another order.
-- supplier_erp_vendor_id: DEMO-0051
+  comment: The proposed schedule for portable offices was revised after our initial agreement. Confirm lead times
+    before placing another order.
+- supplier_erp_vendor_id: ERP-0051
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-12-22 10:48:00'
-  comment: We requested information on scissor lifts; the technical response was helpful, but pricing
-    took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0051
+  comment: We requested information on scissor lifts; the technical response was helpful, but pricing took several
+    follow-ups.
+- supplier_erp_vendor_id: ERP-0051
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2023-12-29 15:29:00'
-  comment: Initial discussions about scissor lifts were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0114
+  comment: Initial discussions about scissor lifts were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0114
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2026-08-09 13:55:00'
-  comment: Initial discussions about vibration monitoring were promising, but we have not completed
-    a purchase yet.
-- supplier_erp_vendor_id: DEMO-0114
+  comment: Initial discussions about vibration monitoring were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0114
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-11-06 15:04:00'
-  comment: We received a competitive proposal for noise monitoring, although the exclusions needed
-    clarification.
-- supplier_erp_vendor_id: DEMO-0032
+  comment: We received a competitive proposal for noise monitoring, although the exclusions needed clarification.
+- supplier_erp_vendor_id: ERP-0032
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2024-07-16 08:22:00'
-  comment: Initial discussions about rental were promising, but we have not completed a purchase
-    yet.
-- supplier_erp_vendor_id: DEMO-0032
+  comment: Initial discussions about rental were promising, but we have not completed a purchase yet.
+- supplier_erp_vendor_id: ERP-0032
   user_email: buyer02@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2024-09-27 15:28:00'
   comment: We received a competitive proposal for scaffolding, although the exclusions needed clarification.
-- supplier_erp_vendor_id: DEMO-0044
+- supplier_erp_vendor_id: ERP-0044
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2023-06-07 09:39:00'
-  comment: The quotation for sediment control was clear and the commercial team responded within
-    two working days.
-- supplier_erp_vendor_id: DEMO-0044
+  comment: The quotation for sediment control was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0044
   user_email: manager@sagasu.ai
   visibility: organization
   status: unverified
   created_at: '2025-02-26 15:37:00'
-  comment: We requested information on silt fences; the technical response was helpful, but pricing
-    took several follow-ups.
-- supplier_erp_vendor_id: DEMO-0097
+  comment: We requested information on silt fences; the technical response was helpful, but pricing took several
+    follow-ups.
+- supplier_erp_vendor_id: ERP-0097
   user_email: manager@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2026-08-27 11:20:00'
-  comment: The quotation for raised floors was clear and the commercial team responded within two
-    working days.
-- supplier_erp_vendor_id: DEMO-0097
+  comment: The quotation for raised floors was clear and the commercial team responded within two working days.
+- supplier_erp_vendor_id: ERP-0097
   user_email: boss@sagasu.ai
   visibility: organization
   status: verified
   created_at: '2025-10-23 10:03:00'
-  comment: The supplier coordinated the scope for carpet tiles well with our project team. Documentation
-    was complete.
+  comment: The supplier coordinated the scope for carpet tiles well with our project team. Documentation was complete.
+- supplier_erp_vendor_id: ERP-0151
+  user_email: buyer02@sagasu.ai
+  visibility: organization
+  status: verified
+  created_at: '2026-05-20 10:00:00'
+  comment: Power cable drums arrived on schedule with complete material certificates and drum identification.
+- supplier_erp_vendor_id: ERP-0151
+  user_email: boss@sagasu.ai
+  visibility: organization
+  status: verified
+  created_at: '2026-06-20 10:00:00'
+  comment: Phased deliveries were coordinated with Engineering without delaying electrical installation.
+- supplier_erp_vendor_id: ERP-0151
+  user_email: manager@sagasu.ai
+  visibility: organization
+  status: verified
+  created_at: '2026-07-20 10:00:00'
+  comment: Technical team clarified cable cross sections before ordering.
+- supplier_erp_vendor_id: ERP-0151
+  user_email: buyer02@sagasu.ai
+  visibility: organization
+  status: verified
+  created_at: '2026-08-20 10:00:00'
+  comment: Their quotation was not the lowest, but delivery reliability was valuable.
+- supplier_erp_vendor_id: ERP-0151
+  user_email: boss@sagasu.ai
+  visibility: organization
+  status: verified
+  created_at: '2026-09-20 10:00:00'
+  comment: Receiving inspection found no documentation discrepancies.
+- supplier_erp_vendor_id: ERP-0152
+  user_email: buyer02@sagasu.ai
+  visibility: organization
+  status: verified
+  created_at: '2026-05-20 10:00:00'
+  comment: Two scheduled cable deliveries arrived a week late and delayed electrical installation.
+- supplier_erp_vendor_id: ERP-0152
+  user_email: boss@sagasu.ai
+  visibility: organization
+  status: verified
+  created_at: '2026-06-20 10:00:00'
+  comment: Commercial pricing was competitive for the 95 mm² cable.
+- supplier_erp_vendor_id: ERP-0152
+  user_email: manager@sagasu.ai
+  visibility: organization
+  status: verified
+  created_at: '2026-07-20 10:00:00'
+  comment: Confirm production capacity and a firm delivery commitment before award.
+- supplier_erp_vendor_id: ERP-0152
+  user_email: buyer02@sagasu.ai
+  visibility: organization
+  status: verified
+  created_at: '2026-08-20 10:00:00'
+  comment: Cable documentation was complete at receiving inspection.
+- supplier_erp_vendor_id: ERP-0152
+  user_email: boss@sagasu.ai
+  visibility: organization
+  status: verified
+  created_at: '2026-09-20 10:00:00'
+  comment: Revised dispatch dates required repeated follow-up.
+- supplier_erp_vendor_id: ERP-0154
+  user_email: buyer02@sagasu.ai
+  visibility: organization
+  status: verified
+  created_at: '2026-05-20 10:00:00'
+  comment: Cable shipment from Busan arrived within the agreed schedule.
+- supplier_erp_vendor_id: ERP-0154
+  user_email: boss@sagasu.ai
+  visibility: organization
+  status: verified
+  created_at: '2026-06-20 10:00:00'
+  comment: Product documentation was complete at receiving inspection.
+- supplier_erp_vendor_id: ERP-0154
+  user_email: manager@sagasu.ai
+  visibility: organization
+  status: verified
+  created_at: '2026-07-20 10:00:00'
+  comment: The supplier coordinated shipment quantities and cable drum identification.
+- supplier_erp_vendor_id: ERP-0154
+  user_email: buyer02@sagasu.ai
+  visibility: organization
+  status: unverified
+  created_at: '2026-08-20 10:00:00'
+  comment: Confirm freight conditions and delivery terms during the next RFQ.
+- supplier_erp_vendor_id: ERP-0155
+  user_email: buyer02@sagasu.ai
+  visibility: organization
+  status: unverified
+  created_at: '2026-05-20 10:00:00'
+  comment: Technical response covered power and control cable specifications. Confirm delivery terms and supplier
+    assessment before award.
+- supplier_erp_vendor_id: ERP-0156
+  user_email: buyer02@sagasu.ai
+  visibility: organization
+  status: verified
+  created_at: '2026-05-20 10:00:00'
+  comment: Distribution panel documentation was complete.
+- supplier_erp_vendor_id: ERP-0156
+  user_email: boss@sagasu.ai
+  visibility: organization
+  status: verified
+  created_at: '2026-06-20 10:00:00'
+  comment: Technical team clarified circuit breaker ratings before order placement.
+- supplier_erp_vendor_id: ERP-0156
+  user_email: manager@sagasu.ai
+  visibility: organization
+  status: verified
+  created_at: '2026-07-20 10:00:00'
+  comment: Confirm custom MCC drawings before quotation.
+- supplier_erp_vendor_id: ERP-0157
+  user_email: buyer02@sagasu.ai
+  visibility: organization
+  status: verified
+  created_at: '2026-05-20 10:00:00'
+  comment: Commercial proposal for weatherproof enclosures was clear.
+- supplier_erp_vendor_id: ERP-0157
+  user_email: boss@sagasu.ai
+  visibility: organization
+  status: verified
+  created_at: '2026-06-20 10:00:00'
+  comment: Confirm custom panel manufacturing scope against Engineering drawings.

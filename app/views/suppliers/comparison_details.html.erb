@@ -7,7 +7,10 @@
         <%= @comparison_section == "reviews" ? "Reviews and observations" : @comparison_section.humanize %>
       </h3>
       <% if @comparison_section == "purchase_history" %>
-        <p>These records match ERP materials in “<%= @comparison_item_group.title %>” and support this comparison.</p>
+        <p>
+          These records match ERP materials in “<%= @comparison_item_group.title %>” or were explicitly cited by
+          its saved AI recommendation and support this comparison.
+        </p>
       <% end %>
     </header>
 

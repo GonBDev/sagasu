@@ -51,7 +51,7 @@
           <ul>
             <% homologations.each do |certificate| %>
               <li>
-                <strong><%= certificate.certification_office %> · <%= certificate.homologation_type.humanize %></strong>
+                <strong><%= certificate.certification_office %> · <%= certificate.type_label %></strong>
                 <span>
                   <%= certificate.validity_state.to_s.humanize %> ·
                   expires <%= l(certificate.expiration_date, format: :long) %>

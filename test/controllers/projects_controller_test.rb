@@ -446,7 +446,7 @@ end # Finish the cross-owner write test.
     certificate = Homologation.create!(supplier_erp_vendor_id: supplier.erp_vendor_id,
                                        certificate_number: "AI-CERT", certificate_date: 1.month.ago.to_date,
                                        expiration_date: 1.year.from_now.to_date, certification_office: "BV",
-                                       homologation_type: :goods, source_system: "PORTAL")
+                                       homologation_type: :full_goods, source_system: "PORTAL")
     existing = @group.group_suppliers.create!(supplier: supplier, source: :search, selected: true)
     content = { "suggestions" => [{ "supplier_id" => supplier.id, "reason" => "Relevant cable capability.",
                                      "purchase_history_ids" => [purchase.id], "homologation_ids" => [certificate.id],

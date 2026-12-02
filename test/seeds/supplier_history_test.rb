@@ -9,14 +9,14 @@ class SupplierHistorySeedTest < ActiveSupport::TestCase
     supplier_ids = YAML.safe_load_file(Rails.root.join("seed-supplier.yml")).fetch("suppliers")
                        .pluck("erp_vendor_id").to_set
 
-    assert_equal 820, purchase_rows.size
-    assert_equal 274, purchase_rows.pluck("po_order").uniq.size
-    assert_equal 140, homologation_rows.size
-    assert purchase_rows.any? { |row| supplier_ids.include?(row.fetch("supplier_erp_vendor_id")) }
-    assert purchase_rows.any? { |row| !supplier_ids.include?(row.fetch("supplier_erp_vendor_id")) }
-    assert homologation_rows.any? { |row| supplier_ids.include?(row.fetch("supplier_erp_vendor_id")) }
-    assert homologation_rows.any? { |row| !supplier_ids.include?(row.fetch("supplier_erp_vendor_id")) }
-    assert purchase_rows.all? { |row| row.fetch("po_position").match?(/\A\d{5}\z/) }
+    assert_equal 872, purchase_rows.size
+    assert_equal 326, purchase_rows.pluck("po_order").uniq.size
+    assert_equal 152, homologation_rows.size
+    assert(purchase_rows.any? { |row| supplier_ids.include?(row.fetch("supplier_erp_vendor_id")) })
+    assert(purchase_rows.any? { |row| !supplier_ids.include?(row.fetch("supplier_erp_vendor_id")) })
+    assert(homologation_rows.any? { |row| supplier_ids.include?(row.fetch("supplier_erp_vendor_id")) })
+    assert(homologation_rows.any? { |row| !supplier_ids.include?(row.fetch("supplier_erp_vendor_id")) })
+    assert(purchase_rows.all? { |row| row.fetch("po_position").match?(/\A\d{5}\z/) })
   end
 
   test "loader is idempotent and preserves identical external records" do
@@ -88,7 +88,7 @@ class SupplierHistorySeedTest < ActiveSupport::TestCase
     {
       "supplier_erp_vendor_id" => "000099001", "certificate_number" => "BV-JP-TEST-001",
       "certificate_date" => "2026-01-01", "expiration_date" => expiration_date,
-      "certification_office" => "BV", "homologation_type" => "goods",
+      "certification_office" => "BV", "homologation_type" => "full_goods",
       "notes" => "Fictional test certificate.", "source_system" => "BUREAU_VERITAS",
       "last_synced_at" => "2026-12-01T06:30:00Z"
     }

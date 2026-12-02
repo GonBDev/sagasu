@@ -1,44 +1,228 @@
+# Synthetic fictional data for Sagasu; not actual supplier or commercial records.
 reference_lists:
-  - code: CURRENCIES
-    name: Currencies
-    description: Currencies available for project budgets.
-    values:
-      - { code: JPY, label: Japanese Yen, active: true, position: 1 }
-      - { code: USD, label: US Dollar, active: true, position: 2 }
-      - { code: EUR, label: Euro, active: true, position: 0 }
-      - { code: MXN, label: Mexican Peso, active: true, position: 0 }
-      - { code: PEN, label: Peruvian Sol, active: true, position: 0 }
-      - { code: CFP, label: CFP Franc (Legacy), active: true, position: 0 }
-      - { code: XPF, label: CFP Franc, active: false, position: 0 }
-  - code: UNITS_OF_MEASURE
-    name: Units of Measure
-    description: Canonical units accepted for materials.
-    values:
-      - { code: EA, label: Each, position: 1, metadata: { aliases: [each, pc, pcs, piece, pieces] } }
-      - { code: KG, label: Kilogram, position: 2, metadata: { aliases: [kg, kilogram, kilograms] } }
-      - { code: M, label: Meter, position: 3, metadata: { aliases: [m, meter, meters, metre, metres] } }
-      - { code: M2, label: Square meter, position: 4, metadata: { aliases: [m2, m², sqm, square meters] } }
-      - { code: M3, label: Cubic meter, position: 5, metadata: { aliases: [m3, m³, cbm, cubic meters] } }
-      - { code: SET, label: Set, position: 6, metadata: { aliases: [set, sets] } }
-      - { code: LOT, label: Lot, position: 7, metadata: { aliases: [lot, lots] } }
-      - { code: L, label: Liter, position: 0, metadata: { aliases: [liter, liters, litre, litres] } }
-      - { code: ML, label: Milliliter, position: 0 }
-      - { code: G, label: Gram, position: 0 }
-      - { code: T, label: Metric tonne, position: 0, metadata: { aliases: [tonne, tonnes, metric ton] } }
-      - { code: CM, label: Centimeter, position: 0 }
-      - { code: MM, label: Millimeter, position: 0 }
-      - { code: BAG, label: Bag, position: 0, metadata: { aliases: [bag, bags] } }
-      - { code: PK, label: Pack, position: 0, metadata: { aliases: [pack, packs] } }
-      - { code: HR, label: Hour, position: 0, metadata: { aliases: [hour, hours] } }
-      - { code: DAY, label: Day, position: 0, metadata: { aliases: [day, days] } }
-      - { code: WK, label: Week, position: 0, metadata: { aliases: [week, weeks] } }
-      - { code: MON, label: Month, position: 0, metadata: { aliases: [month, months] } }
-      - { code: LS, label: Lump sum, position: 0 }
-      - { code: APT, label: Apartment, position: 0, metadata: { aliases: [apartment, apartments] } }
-      - { code: CART, label: Cartridge, position: 0, metadata: { aliases: [cartridge, cartridges] } }
-      - { code: DLV, label: Delivery, position: 0, metadata: { aliases: [delivery, deliveries] } }
-      - { code: PNL, label: Panel, position: 0, metadata: { aliases: [panel, panels] } }
-      - { code: ROLL, label: Roll, position: 0, metadata: { aliases: [roll, rolls] } }
-      - { code: ROOM, label: Room, position: 0, metadata: { aliases: [room, rooms] } }
-      - { code: SYS, label: System, position: 0, metadata: { aliases: [system, systems] } }
-      - { code: TEST, label: Test, position: 0, metadata: { aliases: [test, tests] } }
+- code: CURRENCIES
+  name: Currencies
+  description: Currencies available for project budgets.
+  values:
+  - code: JPY
+    label: Japanese Yen
+    active: true
+    position: 1
+  - code: USD
+    label: US Dollar
+    active: true
+    position: 2
+  - code: EUR
+    label: Euro
+    active: true
+    position: 0
+  - code: MXN
+    label: Mexican Peso
+    active: true
+    position: 0
+  - code: PEN
+    label: Peruvian Sol
+    active: true
+    position: 0
+  - code: CFP
+    label: CFP Franc (Legacy)
+    active: true
+    position: 0
+  - code: XPF
+    label: CFP Franc
+    active: false
+    position: 0
+- code: UNITS_OF_MEASURE
+  name: Units of Measure
+  description: Canonical units accepted for materials.
+  values:
+  - code: EA
+    label: Each
+    position: 1
+    metadata:
+      aliases:
+      - each
+      - pc
+      - pcs
+      - piece
+      - pieces
+  - code: KG
+    label: Kilogram
+    position: 2
+    metadata:
+      aliases:
+      - kg
+      - kilogram
+      - kilograms
+  - code: M
+    label: Meter
+    position: 3
+    metadata:
+      aliases:
+      - m
+      - meter
+      - meters
+      - metre
+      - metres
+  - code: M2
+    label: Square meter
+    position: 4
+    metadata:
+      aliases:
+      - m2
+      - m²
+      - sqm
+      - square meters
+  - code: M3
+    label: Cubic meter
+    position: 5
+    metadata:
+      aliases:
+      - m3
+      - m³
+      - cbm
+      - cubic meters
+  - code: SET
+    label: Set
+    position: 6
+    metadata:
+      aliases:
+      - set
+      - sets
+  - code: LOT
+    label: Lot
+    position: 7
+    metadata:
+      aliases:
+      - lot
+      - lots
+  - code: L
+    label: Liter
+    position: 0
+    metadata:
+      aliases:
+      - liter
+      - liters
+      - litre
+      - litres
+  - code: ML
+    label: Milliliter
+    position: 0
+  - code: G
+    label: Gram
+    position: 0
+  - code: T
+    label: Metric tonne
+    position: 0
+    metadata:
+      aliases:
+      - tonne
+      - tonnes
+      - metric ton
+  - code: CM
+    label: Centimeter
+    position: 0
+  - code: MM
+    label: Millimeter
+    position: 0
+  - code: BAG
+    label: Bag
+    position: 0
+    metadata:
+      aliases:
+      - bag
+      - bags
+  - code: PK
+    label: Pack
+    position: 0
+    metadata:
+      aliases:
+      - pack
+      - packs
+  - code: HR
+    label: Hour
+    position: 0
+    metadata:
+      aliases:
+      - hour
+      - hours
+  - code: DAY
+    label: Day
+    position: 0
+    metadata:
+      aliases:
+      - day
+      - days
+  - code: WK
+    label: Week
+    position: 0
+    metadata:
+      aliases:
+      - week
+      - weeks
+  - code: MON
+    label: Month
+    position: 0
+    metadata:
+      aliases:
+      - month
+      - months
+  - code: LS
+    label: Lump sum
+    position: 0
+  - code: APT
+    label: Apartment
+    position: 0
+    metadata:
+      aliases:
+      - apartment
+      - apartments
+  - code: CART
+    label: Cartridge
+    position: 0
+    metadata:
+      aliases:
+      - cartridge
+      - cartridges
+  - code: DLV
+    label: Delivery
+    position: 0
+    metadata:
+      aliases:
+      - delivery
+      - deliveries
+  - code: PNL
+    label: Panel
+    position: 0
+    metadata:
+      aliases:
+      - panel
+      - panels
+  - code: ROLL
+    label: Roll
+    position: 0
+    metadata:
+      aliases:
+      - roll
+      - rolls
+  - code: ROOM
+    label: Room
+    position: 0
+    metadata:
+      aliases:
+      - room
+      - rooms
+  - code: SYS
+    label: System
+    position: 0
+    metadata:
+      aliases:
+      - system
+      - systems
+  - code: TEST
+    label: Test
+    position: 0
+    metadata:
+      aliases:
+      - test
+      - tests

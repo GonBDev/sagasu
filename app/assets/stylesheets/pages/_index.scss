@@ -994,20 +994,28 @@
 
 .supplier-comparison {
   &__shell { max-width: 96rem; margin: 0 auto; }
-  &__back { display: inline-flex; align-items: center; gap: .4rem; margin-bottom: 1rem; color: $blue-slate; font-size: .85rem; font-weight: 700; }
-  &__header { margin-bottom: 1.5rem; }
+  &__topbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 30rem); align-items: end; gap: 1.5rem; margin-bottom: 1rem; }
+  &__intro { min-width: 0; }
+  &__back { display: inline-flex; align-items: center; gap: .4rem; margin-bottom: .75rem; color: $blue-slate; font-size: .85rem; font-weight: 700; }
+  &__header { min-width: 0; }
   &__header > p:first-child { margin: 0 0 .25rem; color: $pacific-blue; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
   &__header h1 { margin: 0; color: $blue-slate; font-size: clamp(1.7rem, 3vw, 2.35rem); }
   &__header > p:last-child { max-width: 55rem; margin: .4rem 0 0; color: $muted; }
   &__search-card, &__table-card, &__empty { background: $white; border: 1px solid $border-subtle; border-radius: .875rem; box-shadow: 0 .25rem .75rem rgba($ink, .06); }
-  &__search-card { margin-bottom: 1rem; padding: 1rem; }
+  &__search-card { min-width: 0; padding: .625rem; }
   &__search-card h2 { margin: 0 0 .75rem; color: $blue-slate; font-size: 1rem; }
   &__search-card h2 i { margin-right: .35rem; color: $pacific-blue; }
   &__search { display: flex; align-items: stretch; gap: .5rem; }
   &__search > div { position: relative; flex: 1 1 auto; }
   &__search > div > i { position: absolute; top: 50%; left: .85rem; color: $muted; transform: translateY(-50%); }
-  &__search .form-control { min-height: 2.75rem; padding-left: 2.5rem; }
+  &__search .form-control { min-height: 2.5rem; padding-left: 2.5rem; }
+  &__search .btn { padding-right: .8rem; padding-left: .8rem; }
   &__search-results { margin-top: .75rem; padding-top: .25rem; border-top: 1px solid $border-subtle; }
+  &__search-results > header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .5rem 0 .25rem; }
+  &__search-results > header > div { display: flex; align-items: baseline; gap: .5rem; }
+  &__search-results > header strong { color: $blue-slate; font-size: .82rem; }
+  &__search-results > header span { color: $muted; font-size: .72rem; }
+  &__search-results > header .btn-link { color: $blue-slate; font-size: .75rem; font-weight: 700; text-decoration: none; }
   &__search-results > p { margin: .75rem 0 0; color: $muted; }
   &__search-results ul { margin: 0; padding: 0; list-style: none; }
   &__search-results li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid $platinum; }
@@ -1027,17 +1035,18 @@
   &__empty h2 { margin: .75rem 0 .25rem; color: $blue-slate; font-size: 1.15rem; }
   &__empty p { margin: 0; color: $muted; }
   &__table-card { overflow: hidden; }
-  &__table-scroll { overflow-x: auto; }
+  &__table-scroll { max-height: calc(100dvh - 8rem); overflow: auto; }
   &__table-scroll:focus-visible { outline: 2px solid $blue-slate; outline-offset: -2px; }
   &__table { width: max-content; min-width: 100%; border-collapse: separate; border-spacing: 0; }
   &__table th, &__table td { width: 16rem; min-width: 16rem; padding: .85rem 1rem; vertical-align: top; border-right: 1px solid $border-subtle; border-bottom: 1px solid $border-subtle; font-size: .82rem; }
   &__table th:last-child, &__table td:last-child { border-right: 0; }
   &__table tbody tr:last-child th, &__table tbody tr:last-child td { border-bottom: 0; }
-  &__table thead th { padding-top: 1rem; padding-bottom: 1rem; background: $white; }
+  &__table thead th { position: sticky; top: 0; z-index: 3; padding-top: 1rem; padding-bottom: 1rem; background: $white; box-shadow: 0 1px 0 $border-subtle; }
   &__table thead th > a { color: $blue-slate; font-size: .9rem; font-weight: 800; }
   &__table tr > :first-child { position: sticky; left: 0; z-index: 1; width: 11rem; min-width: 11rem; color: $ink; background: $canvas; font-weight: 800; }
-  &__table thead tr > :first-child { z-index: 2; background: $white; }
+  &__table thead tr > :first-child { z-index: 4; background: $white; }
   &__table td small { display: block; margin-top: .25rem; color: $muted; }
+  &__benchmark { display: block; margin-top: .35rem; color: $muted; font-size: .68rem; font-weight: 500; line-height: 1.35; }
   &__column-actions { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .65rem; }
   &__column-actions form { margin: 0; }
   &__column-actions .btn-link { color: $blue-slate; text-decoration: none; }
@@ -1057,6 +1066,8 @@
 .comparison-homologation--expiring-soon { color: $yellow; background: $yellow-soft; }
 .comparison-homologation--expired, .comparison-homologation--missing { color: $red; background: $red-soft; }
 .comparison-homologation--not-yet-valid { color: $muted; background: $platinum; }
+.comparison-homologation--restricted { color: $muted; background: $platinum; border-color: $muted; }
+.comparison-homologations { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .35rem; }
 
 body.comparison-dialog-open { overflow: hidden; }
 
@@ -1121,6 +1132,7 @@ body.comparison-dialog-open { overflow: hidden; }
   .supplier-group__header { grid-template-columns: auto auto minmax(0, 1fr) auto; }
   .supplier-group__counts { grid-column: 2 / -1; justify-content: flex-start; }
   .supplier-group__chevron { grid-column: 4; grid-row: 1; }
+  .supplier-comparison__topbar { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 }
 
 @include media-breakpoint-down(sm) {
@@ -1144,6 +1156,8 @@ body.comparison-dialog-open { overflow: hidden; }
   .supplier-comparison__search .btn { width: 100%; }
   .supplier-comparison__search-results li { align-items: stretch; flex-direction: column; }
   .supplier-comparison__search-results li form, .supplier-comparison__search-results li .btn { width: 100%; }
+  .supplier-comparison__search-results > header .btn { width: auto; }
+  .supplier-comparison__table-scroll { max-height: 72dvh; }
   .supplier-comparison__table th, .supplier-comparison__table td { width: 13rem; min-width: 13rem; padding: .75rem; }
   .supplier-comparison__table tr > :first-child { width: 8.5rem; min-width: 8.5rem; }
 }

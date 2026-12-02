@@ -5,50 +5,79 @@
     </div>
   <% end %>
 
-  <% if can_edit %>
-    <section class="supplier-comparison__search-card" aria-labelledby="comparison-search-title">
-      <h2 id="comparison-search-title"><i class="fas fa-plus" aria-hidden="true"></i> Add a supplier to compare</h2>
-      <%= form_with url: comparison_project_item_group_path(project, item_group), method: :get,
-                    class: "supplier-comparison__search", role: "search",
-                    data: { turbo_frame: "supplier-comparison-workspace" } do |form| %>
-        <div>
-          <%= form.label :q, "Search suppliers", class: "visually-hidden" %>
-          <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-          <%= form.search_field :q, value: query, class: "form-control",
-                                placeholder: "Search by name, category, tag, or ERP reference" %>
-        </div>
-        <%= form.submit "Search", class: "btn btn-outline-primary" %>
+  <div class="supplier-comparison__topbar">
+    <div class="supplier-comparison__intro">
+      <%= link_to bidder_list_suppliers_project_path(project, anchor: dom_id(item_group, :supplier_search)),
+                  class: "supplier-comparison__back" do %>
+        <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to <%= project.title %>
       <% end %>
 
-      <% if query.present? %>
-        <div class="supplier-comparison__search-results" aria-live="polite">
-          <% if search_results.empty? %>
-            <p>No active suppliers match “<%= query %>”.</p>
-          <% else %>
-            <ul>
-              <% search_results.each do |supplier| %>
-                <li>
-                  <div>
-                    <%= link_to supplier.name, supplier_path(supplier), data: { turbo_frame: "_top" } %>
-                    <span><%= [supplier.category, supplier.city, supplier.country_code].filter_map(&:presence).join(" · ").presence || "Directory supplier" %></span>
-                  </div>
-                  <% if recorded_supplier_ids.include?(supplier.id) %>
-                    <span class="supplier-comparison__recorded"><i class="fas fa-check" aria-hidden="true"></i> Already recorded</span>
-                  <% else %>
-                    <%= button_to add_comparison_supplier_project_item_group_path(project, item_group), method: :post,
-                                  params: { supplier_id: supplier.id, q: query },
-                                  class: "btn btn-sm btn-outline-primary" do %>
-                      <i class="fas fa-plus" aria-hidden="true"></i> Add to comparison
+      <header class="supplier-comparison__header">
+        <p>Supplier comparison for</p>
+        <h1>“<%= item_group.title %>”</h1>
+      </header>
+    </div>
+
+    <% if can_edit %>
+      <section class="supplier-comparison__search-card" aria-labelledby="comparison-search-title"
+               data-controller="comparison-search">
+        <h2 id="comparison-search-title" class="visually-hidden">Add a supplier to compare</h2>
+        <%= form_with url: comparison_project_item_group_path(project, item_group), method: :get,
+                      class: "supplier-comparison__search", role: "search",
+                      data: { turbo_frame: "supplier-comparison-workspace" } do |form| %>
+          <div>
+            <%= form.label :q, "Search suppliers to add to this comparison", class: "visually-hidden" %>
+            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+            <%= form.search_field :q, value: query, class: "form-control",
+                                  placeholder: "Add a supplier to compare…",
+                                  data: { comparison_search_target: "input" } %>
+          </div>
+          <%= form.submit "Search", class: "btn btn-outline-primary" %>
+        <% end %>
+
+        <% if query.present? %>
+          <div class="supplier-comparison__search-results" aria-live="polite"
+               data-comparison-search-target="results">
+            <header>
+              <div><strong>Search results</strong><span><%= pluralize(search_results.size, "supplier") %></span></div>
+              <button type="button" class="btn btn-sm btn-link" data-action="comparison-search#close">
+                <i class="fas fa-xmark" aria-hidden="true"></i> Close results
+              </button>
+            </header>
+            <% if search_results.empty? %>
+              <p>No active suppliers match “<%= query %>”.</p>
+            <% else %>
+              <ul>
+                <% search_results.each do |supplier| %>
+                  <li>
+                    <div>
+                      <%= link_to supplier_path(supplier), target: "_blank", rel: "noopener noreferrer",
+                                  data: { turbo: false } do %>
+                        <%= supplier.name %> <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        <span class="visually-hidden">(opens in a new tab)</span>
+                      <% end %>
+                      <span><%= [supplier.category, supplier.city, supplier.country_code].filter_map(&:presence).join(" · ").presence || "Directory supplier" %></span>
+                    </div>
+                    <% if recorded_supplier_ids.include?(supplier.id) %>
+                      <span class="supplier-comparison__recorded"><i class="fas fa-check" aria-hidden="true"></i> Already recorded</span>
+                    <% else %>
+                      <%= button_to add_comparison_supplier_project_item_group_path(project, item_group), method: :post,
+                                    params: { supplier_id: supplier.id, q: query },
+                                    class: "btn btn-sm btn-outline-primary" do %>
+                        <i class="fas fa-plus" aria-hidden="true"></i> Add to comparison
+                      <% end %>
                     <% end %>
-                  <% end %>
-                </li>
-              <% end %>
-            </ul>
-          <% end %>
-        </div>
-      <% end %>
-    </section>
-  <% else %>
+                  </li>
+                <% end %>
+              </ul>
+            <% end %>
+          </div>
+        <% end %>
+      </section>
+    <% end %>
+  </div>
+
+  <% unless can_edit %>
     <div class="supplier-comparison__readonly" role="note">
       <i class="fas fa-lock" aria-hidden="true"></i>
       This comparison is read-only for your role or the project’s current status.
@@ -83,7 +112,11 @@
               <th scope="col"><span class="visually-hidden">Comparison criterion</span></th>
               <% comparison.columns.each do |column| %>
                 <th scope="col">
-                  <%= link_to column.supplier.name, supplier_path(column.supplier), data: { turbo_frame: "_top" } %>
+                  <%= link_to supplier_path(column.supplier), target: "_blank", rel: "noopener noreferrer",
+                              data: { turbo: false } do %>
+                    <%= column.supplier.name %> <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    <span class="visually-hidden">(opens in a new tab)</span>
+                  <% end %>
                   <% if can_edit %>
                     <div class="supplier-comparison__column-actions">
                       <% unless column.entry.selected? %>
@@ -165,24 +198,31 @@
               <th scope="row">Homologation status</th>
               <% comparison.columns.each do |column| %>
                 <td>
-                  <% homologation_label = column.homologation_summary || "No homologation record" %>
-                  <% homologation_pill = capture do %>
-                    <span class="comparison-homologation comparison-homologation--<%= column.homologation_state.to_s.dasherize %>">
-                      <%= homologation_label %>
+                  <% if !column.homologations_linkable? %>
+                    <span class="comparison-homologation comparison-homologation--restricted">
+                      <i class="fas fa-lock" aria-hidden="true"></i> Restricted
                     </span>
-                  <% end %>
-                  <% if column.homologations_linkable? && column.homologation_summary.present? %>
+                  <% elsif column.homologation_summaries.any? %>
                     <%= link_to supplier_path(column.supplier, section: "homologation", comparison_section: "homologations",
                                               comparison_project_id: project.id, comparison_item_group_id: item_group.id,
                                               anchor: "homologations-heading"),
                                 class: "comparison-inspect-link",
                                 data: { turbo: false, action: "click->comparison-dialog#open",
                                         comparison_dialog_title_param: "Homologations for #{column.supplier.name}" } do %>
-                      <%= homologation_pill %><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                      <span class="comparison-homologations">
+                        <% column.homologation_summaries.each do |summary| %>
+                          <span class="comparison-homologation comparison-homologation--<%= summary.state.to_s.dasherize %>">
+                            <%= summary.label %> · <%= summary.state.to_s.humanize %>
+                          </span>
+                        <% end %>
+                      </span>
+                      <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
                       <span class="visually-hidden">View homologation records for <%= column.supplier.name %></span>
                     <% end %>
                   <% else %>
-                    <%= homologation_pill %>
+                    <span class="comparison-homologation comparison-homologation--missing">
+                      No homologation record
+                    </span>
                   <% end %>
                 </td>
               <% end %>
@@ -230,12 +270,25 @@
               <% end %>
             </tr>
             <tr>
-              <th scope="row">Historical unit price</th>
+              <th scope="row">
+                Historical unit price
+                <% if !comparison.prices_visible? %>
+                  <small class="supplier-comparison__benchmark">Restricted</small>
+                <% elsif comparison.price_benchmark %>
+                  <small class="supplier-comparison__benchmark">
+                    ERP <%= comparison.price_benchmark.erp_material %> · <%= comparison.price_benchmark.description %>
+                  </small>
+                <% else %>
+                  <small class="supplier-comparison__benchmark">No shared exact ERP benchmark</small>
+                <% end %>
+              </th>
               <% comparison.columns.each do |column| %>
                 <% price = column.historical_price %>
                 <td class="<%= 'comparison-value--missing' unless price %>">
                   <% price_content = capture do %>
-                    <% if price %>
+                    <% if !column.prices_visible? %>
+                      <span>Restricted</span>
+                    <% elsif price %>
                       <span><%= price.currency %> <%= number_with_precision(price.amount, precision: 2, strip_insignificant_zeros: true) %> / <%= price.unit %></span>
                       <% if price.purchase_date %><small>Purchased <%= price.purchase_date.to_fs(:medium) %></small><% end %>
                     <% else %>
