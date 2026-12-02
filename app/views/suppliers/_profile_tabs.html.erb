@@ -1,0 +1,11 @@
+<nav class="supplier-profile-tabs" aria-label="Supplier profile sections">
+  <% tabs = [["Overview", "overview", supplier_path(supplier)]] %>
+  <% tabs << ["Purchase History", "purchase_history", supplier_path(supplier, section: "purchase_history")] if @can_view_purchase_history %>
+  <% tabs << ["Homologation", "homologation", supplier_path(supplier, section: "homologation")] if @can_view_homologations %>
+  <% tabs << ["Observations", "observations", supplier_path(supplier, section: "observations")] if @can_read_reviews %>
+  <% tabs.each do |label, section, path| %>
+    <%= link_to label, path,
+                class: class_names("supplier-profile-tabs__link", active: @section == section),
+                aria: { current: ("page" if @section == section) } %>
+  <% end %>
+</nav>

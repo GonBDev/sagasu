@@ -1,4 +1,5 @@
 class SupplierPolicy < ApplicationPolicy
+  HISTORICAL_DATA_ROLES = %i[buyer approver viewer keyuser auditor admin].freeze
   # NOTE: Up to Pundit v2.3.1, the inheritance was declared as
   # `Scope < Scope` rather than `Scope < ApplicationPolicy::Scope`.
   # In most cases the behavior will be identical, but if updating existing
@@ -18,5 +19,15 @@ class SupplierPolicy < ApplicationPolicy
 
   def show?
     index?
+  end
+
+  def view_purchase_history? = historical_data_reader?
+  def view_purchase_prices? = historical_data_reader?
+  def view_homologations? = historical_data_reader?
+
+  private
+
+  def historical_data_reader?
+    user.present? && HISTORICAL_DATA_ROLES.any? { |role| user.has_role?(role) }
   end
 end

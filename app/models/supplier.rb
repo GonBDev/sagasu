@@ -15,6 +15,28 @@ class Supplier < ApplicationRecord
   end
 
   has_many :reviews
+  has_many :purchase_histories,
+           primary_key: :erp_vendor_id,
+           foreign_key: :supplier_erp_vendor_id
+  has_many :homologations,
+           primary_key: :erp_vendor_id,
+           foreign_key: :supplier_erp_vendor_id
+
+  def most_recent_purchase
+    purchase_histories.recent_first.first
+  end
+
+  def current_homologations(on: Date.current)
+    homologations.date_valid_on(on)
+  end
+
+  def expired_homologations(on: Date.current)
+    homologations.expired_on(on)
+  end
+
+  def homologations_expiring_within(days = Homologation::EXPIRATION_WARNING_DAYS, from: Date.current)
+    homologations.expiring_within(days, from: from)
+  end
 
   def self.search_catalog(query)
     directory_search(query).where(active: true)

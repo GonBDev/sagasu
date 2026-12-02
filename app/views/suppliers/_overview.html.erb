@@ -1,0 +1,20 @@
+<div class="supplier-detail__layout">
+  <div class="supplier-detail__main">
+    <%= render "suppliers/supplier_record", supplier: supplier %>
+    <%= render "suppliers/contact_information", supplier: supplier %>
+    <%= render "suppliers/supply_capabilities", supplier: supplier %>
+  </div>
+
+  <aside class="supplier-detail__sidebar">
+    <%= render "suppliers/purchase_summary", supplier: supplier if @can_view_purchase_history %>
+    <%= render "suppliers/homologation_summary", supplier: supplier if @can_view_homologations %>
+    <section class="supplier-detail__panel supplier-detail__context" aria-labelledby="supplier-context-heading">
+      <h2 id="supplier-context-heading">Profile context</h2>
+      <p>This profile combines supplier master data and authorized internal purchasing information.</p>
+      <dl>
+        <div><dt>Last updated</dt><dd><%= l(supplier.updated_at.to_date, format: :long) %></dd></div>
+        <div><dt>Source system</dt><dd><%= supplier.source_system.presence || "Not provided" %></dd></div>
+      </dl>
+    </section>
+  </aside>
+</div>

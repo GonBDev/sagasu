@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_125437) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_030504) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -110,6 +110,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_125437) do
     t.index ["supplier_id"], name: "index_group_suppliers_on_supplier_id"
   end
 
+  create_table "homologations", force: :cascade do |t|
+    t.string "supplier_erp_vendor_id", null: false
+    t.string "certificate_number"
+    t.date "certificate_date", null: false
+    t.date "expiration_date", null: false
+    t.string "certification_office", default: "BV", null: false
+    t.string "homologation_type", null: false
+    t.text "notes"
+    t.string "source_system", null: false
+    t.datetime "last_synced_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["expiration_date"], name: "index_homologations_on_expiration_date"
+    t.index ["source_system", "supplier_erp_vendor_id", "certification_office", "certificate_number"], name: "idx_homologations_external_certificate", unique: true, where: "((certificate_number IS NOT NULL) AND ((certificate_number)::text <> ''::text))"
+    t.index ["supplier_erp_vendor_id", "certificate_date"], name: "idx_homologations_supplier_date", order: { certificate_date: :desc }
+    t.index ["supplier_erp_vendor_id"], name: "index_homologations_on_supplier_erp_vendor_id"
+    t.check_constraint "expiration_date >= certificate_date", name: "homologations_valid_date_range"
+  end
+
   create_table "item_groups", force: :cascade do |t|
     t.bigint "project_id", null: false
     t.text "title", null: false
@@ -161,6 +180,32 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_125437) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_projects_on_user_id"
+  end
+
+  create_table "purchase_histories", force: :cascade do |t|
+    t.string "po_order", null: false
+    t.string "po_position", null: false
+    t.string "supplier_erp_vendor_id", null: false
+    t.string "buyer"
+    t.date "purchase_date"
+    t.string "erp_material"
+    t.text "description", null: false
+    t.string "unit_of_measure"
+    t.decimal "quantity", precision: 18, scale: 6
+    t.string "currency"
+    t.decimal "unit_price", precision: 20, scale: 6
+    t.decimal "price_unit", precision: 18, scale: 6, default: "1.0", null: false
+    t.decimal "subtotal", precision: 20, scale: 4
+    t.string "status", null: false
+    t.string "source_system", default: "SAP", null: false
+    t.datetime "last_synced_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["erp_material"], name: "index_purchase_histories_on_erp_material"
+    t.index ["source_system", "po_order", "po_position"], name: "idx_purchase_histories_external_position", unique: true
+    t.index ["supplier_erp_vendor_id", "purchase_date"], name: "idx_purchase_histories_supplier_date", order: { purchase_date: :desc }
+    t.index ["supplier_erp_vendor_id"], name: "index_purchase_histories_on_supplier_erp_vendor_id"
+    t.check_constraint "price_unit > 0::numeric", name: "purchase_histories_positive_price_unit"
   end
 
   create_table "reference_lists", force: :cascade do |t|

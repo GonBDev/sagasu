@@ -18,25 +18,25 @@ class ReviewsControllerTest < ActionDispatch::IntegrationTest # rubocop:disable 
       sign_in user
 
       post supplier_reviews_path(@supplier), params: { review: { comment: "Receiving confirmed delivery." } }
-      assert_redirected_to supplier_path(@supplier, anchor: "supplier-reviews")
+      assert_redirected_to supplier_path(@supplier, section: "observations", anchor: "supplier-reviews")
       review = @supplier.reviews.find_by!(user: user)
 
       patch supplier_review_path(@supplier, review), params: { review: { comment: "Updated delivery note." } }
-      assert_redirected_to supplier_path(@supplier, anchor: "supplier-reviews")
+      assert_redirected_to supplier_path(@supplier, section: "observations", anchor: "supplier-reviews")
       assert_equal "Updated delivery note.", review.reload.comment
       assert_review_changes_denied(@public_review)
 
       assert_difference "Review.count", -1 do
         delete supplier_review_path(@supplier, review)
       end
-      assert_redirected_to supplier_path(@supplier, anchor: "supplier-reviews")
+      assert_redirected_to supplier_path(@supplier, section: "observations", anchor: "supplier-reviews")
       assert_not Review.exists?(review.id)
     end
   end
 
   test "supplier page shows only visible reviews and the controls the buyer can use" do
     sign_in account("buyer", :buyer)
-    get supplier_path(@supplier)
+    get supplier_path(@supplier, section: "observations")
     assert_response :success
     assert_select "#review_#{@public_review.id}"
     assert_select "#review_#{@public_review.id} .supplier-observation__status--unverified", text: /Unverified/
@@ -72,24 +72,24 @@ class ReviewsControllerTest < ActionDispatch::IntegrationTest # rubocop:disable 
     assert_response :success
     assert_select "textarea#review_comment", text: review.comment
     patch supplier_review_path(@supplier, review), params: { review: { comment: "Updated", user_id: @author.id } }
-    assert_redirected_to supplier_path(@supplier, anchor: "supplier-reviews")
+    assert_redirected_to supplier_path(@supplier, section: "observations", anchor: "supplier-reviews")
     assert_equal buyer, review.reload.user
   end
 
   test "author can read and edit their existing project-restricted review" do
     sign_in @author
-    get supplier_path(@supplier)
+    get supplier_path(@supplier, section: "observations")
     assert_select "#review_#{@restricted_review.id} a[href=?]", edit_supplier_review_path(@supplier, @restricted_review)
 
     patch supplier_review_path(@supplier, @restricted_review),
           params: { review: { comment: "Updated restricted note." } }
-    assert_redirected_to supplier_path(@supplier, anchor: "supplier-reviews")
+    assert_redirected_to supplier_path(@supplier, section: "observations", anchor: "supplier-reviews")
     assert @restricted_review.reload.visibility_project?
   end
 
   test "key user can read and permanently delete another author's restricted review" do
     sign_in account("moderator", :keyuser)
-    get supplier_path(@supplier)
+    get supplier_path(@supplier, section: "observations")
     assert_select "article#review_#{@restricted_review.id}"
     assert_select "form[action=?]", supplier_reviews_path(@supplier), count: 0
     assert_select "a[href=?]", edit_supplier_review_path(@supplier, @restricted_review), count: 0
@@ -102,7 +102,7 @@ class ReviewsControllerTest < ActionDispatch::IntegrationTest # rubocop:disable 
     assert_difference "Review.count", -1 do
       delete supplier_review_path(@supplier, @restricted_review)
     end
-    assert_redirected_to supplier_path(@supplier, anchor: "supplier-reviews")
+    assert_redirected_to supplier_path(@supplier, section: "observations", anchor: "supplier-reviews")
   end
 
   test "auditor can view all reviews and review writes stay denied with overlapping grants" do
@@ -110,7 +110,7 @@ class ReviewsControllerTest < ActionDispatch::IntegrationTest # rubocop:disable 
     own_review = @supplier.reviews.create!(user: user, comment: "Earlier buyer note.")
     sign_in user
 
-    get supplier_path(@supplier)
+    get supplier_path(@supplier, section: "observations")
     assert_select "#supplier-reviews article", count: 3
     assert_select "#review_#{@restricted_review.id}"
     assert_select "#supplier-reviews form", count: 0
@@ -126,6 +126,8 @@ class ReviewsControllerTest < ActionDispatch::IntegrationTest # rubocop:disable 
       get supplier_path(@supplier)
       assert_response :success
       assert_select "#supplier-reviews", count: 0
+      get supplier_path(@supplier, section: "observations")
+      assert_response :forbidden
       assert_review_creation_denied
       assert_review_changes_denied(@public_review)
     end
@@ -135,9 +137,9 @@ class ReviewsControllerTest < ActionDispatch::IntegrationTest # rubocop:disable 
     sign_in account("buyer-moderator", :buyer, :keyuser)
 
     post supplier_reviews_path(@supplier), params: { review: { comment: "Buyer note." } }
-    assert_redirected_to supplier_path(@supplier, anchor: "supplier-reviews")
+    assert_redirected_to supplier_path(@supplier, section: "observations", anchor: "supplier-reviews")
     delete supplier_review_path(@supplier, @restricted_review)
-    assert_redirected_to supplier_path(@supplier, anchor: "supplier-reviews")
+    assert_redirected_to supplier_path(@supplier, section: "observations", anchor: "supplier-reviews")
     assert_not Review.exists?(@restricted_review.id)
   end
 

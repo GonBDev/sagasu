@@ -1,0 +1,20 @@
+<section class="supplier-detail__panel supplier-summary" aria-labelledby="purchase-summary-heading">
+  <div class="supplier-detail__section-heading">
+    <div><p class="supplier-detail__eyebrow">Enterprise history</p><h2 id="purchase-summary-heading">Purchase history</h2></div>
+    <i class="fas fa-cart-shopping" aria-hidden="true"></i>
+  </div>
+  <% if @purchase_summary[:positions].zero? %>
+    <p class="supplier-summary__empty">No purchase history records available.</p>
+  <% else %>
+    <dl class="supplier-summary__metrics">
+      <div><dt>Purchase orders</dt><dd><%= @purchase_summary[:orders] %></dd></div>
+      <div><dt>Positions</dt><dd><%= @purchase_summary[:positions] %></dd></div>
+      <div><dt>Committed</dt><dd><%= @purchase_summary[:committed_positions] %></dd></div>
+      <div><dt>Draft / approval</dt><dd><%= @purchase_summary[:pending_positions] %></dd></div>
+    </dl>
+    <p class="supplier-summary__date"><strong>Latest committed purchase</strong><br><%= @purchase_summary[:most_recent_committed_date] ? l(@purchase_summary[:most_recent_committed_date], format: :long) : "None recorded" %></p>
+  <% end %>
+  <%= link_to supplier_path(supplier, section: "purchase_history"), class: "supplier-summary__action" do %>
+    View purchase history <i class="fas fa-arrow-right" aria-hidden="true"></i>
+  <% end %>
+</section>
