@@ -45,6 +45,10 @@ The project/item seed treats a nonblank ERP material code as the stable catalog 
 non-catalog requirements, the composite of description, quantity, and unit is sufficient for this demonstration
 dataset; it is not a permanent external requisition-line identity.
 
+Seeded reviews use supplier, author, and comment as their stable identity. A new row may omit `rating`, set it to
+`null`, or provide an integer from 1 to 5. Reruns preserve an existing observation—including its current rating—rather
+than silently overwriting manual changes. A future dataset synchronization process must opt into updates explicitly.
+
 Synthetic demo accounts and business datasets load automatically only in development. An intentional production demo
 seed requires `SAGASU_SEED_DEMO=1` and a separate, environment-provided password for every demo account. The
 supplier-history dataset remains a separate command:

@@ -51,7 +51,8 @@ class SupplierComparisonsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "a[href*='comparison_section=reviews'][data-action='click->comparison-dialog#open']"
     assert_select "a[href*='comparison_section=homologations'][data-action='click->comparison-dialog#open']"
-    assert_select "a[href*='comparison_section=purchase_history'][data-action='click->comparison-dialog#open']", minimum: 1
+    assert_select "a[href*='comparison_section=purchase_history']" \
+                  "[data-action='click->comparison-dialog#open']", minimum: 1
     assert_select "a[href$='#supplier-reviews']"
     assert_select "a[href$='#homologations-heading']"
     assert_select "a[href$='#purchase-history-heading']", minimum: 1
@@ -61,6 +62,7 @@ class SupplierComparisonsControllerTest < ActionDispatch::IntegrationTest
     assert_select "turbo-frame#comparison-details-frame"
     assert_select "##{ActionView::RecordIdentifier.dom_id(review)}.supplier-observation"
     assert_select ".supplier-observation__status--verified", text: /Verified/
+    assert_select ".supplier-observation .review-rating", text: /5\/5/
     assert_select "a[data-action='click->comparison-dialog#navigate'][href*='comparison_record_id=#{review.id}']"
 
     get comparison_details_path("homologations", section: "homologation"), headers: frame_headers

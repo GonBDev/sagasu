@@ -4,6 +4,7 @@
       <div><p class="supplier-detail__eyebrow">Internal knowledge</p><h2 id="supplier-observations-heading">Observations</h2></div>
       <span class="supplier-detail__count"><%= @reviews.size %></span>
     </div>
+    <%= render "shared/review_rating", summary: @review_rating_summary if @review_rating_summary&.label %>
     <% if @reviews.empty? %>
       <div class="supplier-detail__empty">
         <i class="far fa-comment-dots" aria-hidden="true"></i>

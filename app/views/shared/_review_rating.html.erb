@@ -1,0 +1,21 @@
+<% if local_assigns[:summary] %>
+  <% if summary.label %>
+    <span class="review-rating review-rating--aggregate"
+          aria-label="Supplier review summary: <%= summary.label %>">
+      <i class="fa-solid <%= summary.average ? 'fa-star' : 'fa-comment-dots' %>" aria-hidden="true"></i>
+      <span><%= summary.label %></span>
+    </span>
+  <% end %>
+<% elsif local_assigns[:rating].present? %>
+  <% label = Review::RATING_LABELS.fetch(rating) %>
+  <span class="review-rating<%= ' review-rating--compact' if local_assigns[:compact] %>"
+        aria-label="Overall experience: <%= rating %> out of 5, <%= label %>">
+    <span class="review-rating__stars" aria-hidden="true">
+      <% 1.upto(5) do |position| %>
+        <i class="<%= position <= rating ? 'fa-solid' : 'fa-regular' %> fa-star"></i>
+      <% end %>
+    </span>
+    <strong><%= rating %>/5</strong>
+    <% unless local_assigns[:compact] %><span>· <%= label %></span><% end %>
+  </span>
+<% end %>

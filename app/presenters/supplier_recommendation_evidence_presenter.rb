@@ -60,13 +60,9 @@ class SupplierRecommendationEvidencePresenter
     reviews = evidence.fetch(:reviews, [])
     return if reviews.empty?
 
-    verified = reviews.count(&:verified?)
-    label = if verified.positive?
-              "#{verified} verified #{'observation'.pluralize(verified)}"
-            else
-              "#{reviews.size} unverified #{'observation'.pluralize(reviews.size)}"
-            end
-    tag("fa-comment-dots", label, verified.positive? ? "positive" : "neutral")
+    summary = ReviewRatingSummaryPresenter.new(reviews)
+    label = summary.label
+    tag("fa-comment-dots", label, summary.verified_count.positive? ? "positive" : "neutral")
   end
 
   def missing_evidence_tag

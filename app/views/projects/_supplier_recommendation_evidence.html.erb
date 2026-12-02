@@ -67,7 +67,11 @@
           <h4><i class="fas fa-comment-dots" aria-hidden="true"></i> Internal observations</h4>
           <ul>
             <% reviews.each do |review| %>
-              <li><%= review.comment %><span><%= review.status.humanize %> observation</span></li>
+              <li>
+                <%= review.comment %>
+                <span><%= review.status.humanize %> observation</span>
+                <%= render "shared/review_rating", rating: review.rating, compact: true if review.rating.present? %>
+              </li>
             <% end %>
           </ul>
         </section>

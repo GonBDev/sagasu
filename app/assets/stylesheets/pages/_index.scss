@@ -750,6 +750,80 @@
   &__actions { display: flex; gap: .5rem; margin: .75rem 0 0 3.5rem; }
 }
 
+.review-rating {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem;
+  margin-top: .65rem;
+  color: $ink;
+  font-size: .8rem;
+
+  > .fa-star,
+  &__stars { color: $yellow; }
+  &__stars { display: inline-flex; gap: .1rem; }
+  &--aggregate {
+    margin: 0 0 1rem;
+    padding: .5rem .75rem;
+    color: $yellow;
+    background: $yellow-soft;
+    border-radius: .5rem;
+  }
+  &--aggregate span { color: $ink; }
+  &--compact { margin: .25rem 0 0; font-size: .75rem; }
+}
+
+.supplier-observation > .review-rating { margin-left: 3.5rem; }
+
+.review-rating-input {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+
+  legend {
+    width: auto;
+    margin-bottom: .45rem;
+    color: $ink;
+    font-size: .875rem;
+    font-weight: 700;
+  }
+  legend span { color: $muted; font-size: .75rem; font-weight: 400; }
+  &__options { display: inline-flex; gap: .15rem; }
+  &__option {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    color: $muted;
+    border-radius: .4rem;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  &__option input,
+  &__clear input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  &__option:focus-within,
+  &__clear:focus-within { outline: 2px solid $blue-slate; outline-offset: 2px; }
+  &__option:hover { background: $yellow-soft; }
+  &__filled { display: none; color: $yellow; }
+  &__option.is-selected,
+  &__option:has(input:checked),
+  &__option:has(~ &__option input:checked) { color: $yellow; background: $yellow-soft; }
+  &__option.is-selected &__outline,
+  &__option:has(input:checked) &__outline,
+  &__option:has(~ &__option input:checked) &__outline { display: none; }
+  &__option.is-selected &__filled,
+  &__option:has(input:checked) &__filled,
+  &__option:has(~ &__option input:checked) &__filled { display: inline-block; }
+  &__meta { display: flex; align-items: center; gap: .75rem; min-height: 1.75rem; color: $muted; font-size: .75rem; }
+  &__clear { position: relative; color: $blue-slate; font-weight: 700; text-decoration: underline; cursor: pointer; }
+}
+
 .supplier-profile-tabs {
   display: flex;
   gap: .25rem;
@@ -1171,6 +1245,7 @@ body.comparison-dialog-open { overflow: hidden; }
 
 @include media-breakpoint-down(sm) {
   .supplier-detail__masthead { display: grid; }
+  .supplier-observation > .review-rating,
   .supplier-observation__comment,
   .supplier-observation__project,
   .supplier-observation__actions { margin-left: 0; }

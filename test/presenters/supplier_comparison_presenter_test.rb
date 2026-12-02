@@ -44,8 +44,7 @@ class SupplierComparisonPresenterTest < ActiveSupport::TestCase
     summary = column.homologation_summaries.sole
     assert_equal "Full-Goods", summary.label
     assert_equal :valid, summary.state
-    assert_match(/1 verified review/, column.review_summary)
-    assert_match(%r{4.0/5 average from 1 rated verified review}, column.review_summary)
+    assert_equal "4.0/5 from 1 rated verified review", column.review_summary
     assert_match(/1 relevant PO position/, column.purchase_summary)
     assert_equal "MAT-CABLE", presenter.price_benchmark.erp_material
     assert_equal "Power cable", presenter.price_benchmark.description
@@ -110,8 +109,8 @@ class SupplierComparisonPresenterTest < ActiveSupport::TestCase
 
     summary = SupplierComparisonPresenter.new(@group, user: @buyer).columns.sole.review_summary
 
-    assert_match(/3 verified reviews/, summary)
-    assert_match(%r{5.0/5 average from 1 rated verified review}, summary)
+    assert_match(%r{5.0/5 from 1 rated verified review}, summary)
+    assert_match(/3 verified reviews total/, summary)
     assert_match(/1 unverified review/, summary)
     assert_match(/1 disputed review/, summary)
   end

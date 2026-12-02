@@ -146,6 +146,7 @@ class SuppliersController < ApplicationController
 
   def load_observations
     @reviews = visible_reviews
+    @review_rating_summary = ReviewRatingSummaryPresenter.new(@reviews)
     @review = @supplier.reviews.build
   end
 

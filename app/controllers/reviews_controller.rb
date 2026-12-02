@@ -19,6 +19,7 @@ class ReviewsController < ApplicationController
     @reviews = policy_scope(@supplier.reviews)
                .includes(:project, user: { avatar_attachment: :blob })
                .order(created_at: :desc, id: :desc)
+    @review_rating_summary = ReviewRatingSummaryPresenter.new(@reviews)
     @section = "observations"
     @can_read_reviews = true
     @can_view_purchase_history = policy(@supplier).view_purchase_history?
@@ -58,7 +59,7 @@ class ReviewsController < ApplicationController
   end
 
   def review_params
-    params.expect(review: [:comment])
+    params.expect(review: %i[comment rating])
   end
 
   def redirect_to_reviews(notice)
