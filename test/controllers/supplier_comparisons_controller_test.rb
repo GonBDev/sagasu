@@ -26,6 +26,8 @@ class SupplierComparisonsControllerTest < ActionDispatch::IntegrationTest
       assert_select "h1", text: /“Masonry”/
       assert_select ".supplier-comparison__search-card #comparison-search-title"
     end
+    assert_select ".supplier-comparison__back[data-turbo-frame='_top'][href=?]",
+                  bidder_list_suppliers_project_path(@project, anchor: dom_id(@group, :supplier_search))
     assert_select ".supplier-comparison__table thead th", minimum: 3
     assert_select ".supplier-comparison__table th", text: /Historical unit price/
     assert_select ".supplier-comparison__table thead a[href=?][target='_blank'][rel='noopener noreferrer'][data-turbo='false']",
