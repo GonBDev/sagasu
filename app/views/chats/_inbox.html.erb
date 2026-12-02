@@ -1,10 +1,37 @@
-<aside class="messages-sidebar <%= 'd-none d-lg-flex' if local_assigns[:detail] %>" aria-label="Conversations">
-  <%= link_to messages_path(view: "new"), class: "btn btn-primary messages-sidebar__new" do %><i class="fas fa-pen-to-square" aria-hidden="true"></i> New conversation<% end %>
+<aside class="messages-sidebar <%= 'd-none d-lg-flex' if local_assigns[:detail] %>" aria-labelledby="conversations-title">
+  <h2 id="conversations-title" class="visually-hidden">Conversations</h2>
+  <%= link_to messages_path(view: "new"), class: "btn btn-primary messages-sidebar__new" do %>
+    <i class="fas fa-pen-to-square" aria-hidden="true"></i> New conversation
+  <% end %>
+
   <nav class="messages-sidebar__pinned" aria-label="Pinned conversations">
-    <%= link_to messages_path, class: "message-thread message-thread--bot #{'is-active' if !local_assigns[:detail] && !@directory_open}" do %><span class="message-avatar message-avatar--bot"><i class="fas fa-robot" aria-hidden="true"></i></span><span class="message-thread__body"><span><strong>Sagasu Bot</strong> <span class="message-ai-label">AI</span></span><span class="message-thread__preview">Purchasing tasks and assistance</span></span><% end %>
-    <%= button_to notes_chats_path, method: :post, class: "message-thread message-thread--button" do %><%= render "shared/user_avatar", user: current_user, size: 44 %><span class="message-thread__body"><strong>Personal notes</strong><span class="message-thread__preview">Private notes visible only to you</span></span><% end %>
+    <%= link_to messages_path,
+                class: class_names("message-thread", "message-thread--bot",
+                                   "is-active" => !local_assigns[:detail] && !@directory_open),
+                aria: { current: ("page" if !local_assigns[:detail] && !@directory_open) } do %>
+      <span class="message-avatar message-avatar--bot"><i class="fas fa-robot" aria-hidden="true"></i></span>
+      <span class="message-thread__body">
+        <span><strong>Sagasu Bot</strong> <span class="message-ai-label">AI</span></span>
+        <span class="message-thread__preview">Purchasing tasks and assistance</span>
+      </span>
+    <% end %>
+    <%= button_to notes_chats_path, method: :post, class: "message-thread message-thread--button" do %>
+      <%= render "shared/user_avatar", user: current_user, size: 44 %>
+      <span class="message-thread__body">
+        <strong>Personal notes</strong>
+        <span class="message-thread__preview">Private notes visible only to you</span>
+      </span>
+    <% end %>
   </nav>
-  <div class="messages-sidebar__section"><p class="messages-sidebar__label">Conversations</p>
-    <% if @chats.empty? %><p class="text-body-secondary small px-3">No conversations yet.</p><% else %><% @chats.each do |chat| %><%= render "chats/conversation_row", chat: chat %><% end %><% end %>
+
+  <div class="messages-sidebar__section">
+    <p class="messages-sidebar__label">Conversations</p>
+    <% if @chats.empty? %>
+      <p class="text-body-secondary small px-3">No conversations yet.</p>
+    <% else %>
+      <nav aria-label="Conversation list">
+        <% @chats.each do |chat| %><%= render "chats/conversation_row", chat: chat %><% end %>
+      </nav>
+    <% end %>
   </div>
 </aside>

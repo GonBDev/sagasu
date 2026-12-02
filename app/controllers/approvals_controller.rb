@@ -7,13 +7,17 @@ class ApprovalsController < ApplicationController
 
   def index
     authorize Approval
-    @approvals = Approval.pending.joins(:project)
-                         .where(projects: { status: :pending_approval })
-                         .where.not(bidder_list_version_id: nil)
-                         .includes(:approver, :bidder_list_version, project: :user)
-                         .order(:created_at, :id)
     @show_approvers = current_user.has_role?(:admin)
-    @approvals = @approvals.where(approver: current_user) unless @show_approvers
+    approvals = Approval.where.not(bidder_list_version_id: nil)
+    approvals = approvals.where(approver: current_user) unless @show_approvers
+    @approval_counts = approvals.group(:status).count
+    @approvals = approvals.pending.joins(:project)
+                          .where(projects: { status: :pending_approval })
+                          .includes(:approver, :bidder_list_version, project: :user)
+                          .order(:created_at, :id)
+    @recent_approvals = approvals.where(status: %i[approved returned])
+                                 .includes(:approver, :bidder_list_version, project: :user)
+                                 .order(decided_at: :desc, id: :desc).limit(5)
   end
 
   def decide

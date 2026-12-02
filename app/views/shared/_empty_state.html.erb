@@ -1,0 +1,6 @@
+<div class="ui-empty-state <%= local_assigns[:class] %>">
+  <% if local_assigns[:icon].present? %><i class="fas fa-<%= icon %>" aria-hidden="true"></i><% end %>
+  <h2 class="<%= local_assigns.fetch(:heading_class, 'h5') %>"><%= title %></h2>
+  <% if local_assigns[:description].present? %><p><%= description %></p><% end %>
+  <%= yield if block_given? %>
+</div>

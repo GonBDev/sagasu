@@ -1,0 +1,17 @@
+<% address = [supplier.city, supplier.state_name, supplier.country_code].filter_map(&:presence).uniq.join(", ") %>
+<section class="supplier-detail__panel" aria-labelledby="supplier-contact-heading">
+  <div class="supplier-detail__section-heading">
+    <div><p class="supplier-detail__eyebrow">How to reach them</p><h2 id="supplier-contact-heading">Contact information</h2></div>
+    <i class="fas fa-address-book" aria-hidden="true"></i>
+  </div>
+  <dl class="supplier-detail__contact-list">
+    <div>
+      <dt><i class="fas fa-location-dot" aria-hidden="true"></i><span>Address</span></dt>
+      <dd><%= address.presence || "Not provided" %></dd>
+    </div>
+    <div>
+      <dt><i class="fas fa-envelope" aria-hidden="true"></i><span>Primary email</span></dt>
+      <dd><%= supplier.primary_email.present? ? mail_to(supplier.primary_email) : "Not provided" %></dd>
+    </div>
+  </dl>
+</section>

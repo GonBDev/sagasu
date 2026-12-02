@@ -1,0 +1,29 @@
+<div class="supplier-table table-responsive" role="region" aria-labelledby="supplier-table-caption" tabindex="0">
+  <table class="table align-middle mb-0">
+    <caption id="supplier-table-caption" class="visually-hidden">Supplier directory results</caption>
+    <thead>
+      <tr>
+        <th>Supplier</th><th>ERP reference</th><th>Category</th><th>Location</th>
+        <th>Company size</th><th>Status</th><th><span class="visually-hidden">Action</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% suppliers.each do |supplier| %>
+        <tr>
+          <td><%= link_to supplier.name, supplier_path(supplier), data: { turbo_frame: "_top" } %></td>
+          <td><%= supplier.erp_vendor_id.presence || "—" %></td>
+          <td><%= supplier.category.presence || "—" %></td>
+          <td><%= [supplier.city, supplier.state_name, supplier.country_code].filter_map(&:presence).uniq.join(", ").presence || "—" %></td>
+          <td><%= supplier.size&.humanize || "—" %></td>
+          <td><%= render "suppliers/supplier_status", supplier: supplier %></td>
+          <td class="text-end">
+            <%= link_to supplier_path(supplier), class: "btn btn-sm btn-outline-primary",
+                        data: { turbo_frame: "_top" }, aria: { label: "View #{supplier.name}" } do %>
+              View <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

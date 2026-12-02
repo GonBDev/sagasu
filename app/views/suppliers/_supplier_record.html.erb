@@ -1,0 +1,29 @@
+<section class="supplier-detail__panel" aria-labelledby="supplier-record-heading">
+  <div class="supplier-detail__section-heading">
+    <div><p class="supplier-detail__eyebrow">Master data</p><h2 id="supplier-record-heading">Company information</h2></div>
+    <i class="fas fa-building-circle-check" aria-hidden="true"></i>
+  </div>
+  <dl class="supplier-detail__info-grid">
+    <div><dt>ERP vendor reference</dt><dd><%= supplier.erp_vendor_id.presence || "—" %></dd></div>
+    <div><dt>Company size</dt><dd><%= supplier.size&.humanize || "—" %></dd></div>
+    <div><dt>Tax ID</dt><dd><%= supplier.tax_id.presence || "—" %></dd></div>
+    <div><dt>Business activity</dt><dd><%= supplier.business_activity.presence || "—" %></dd></div>
+    <div class="supplier-detail__info-grid-wide">
+      <dt>Website</dt>
+      <dd>
+        <% if (website_url = safe_supplier_website_url(supplier.website)) %>
+          <%= link_to website_url, website_url, target: "_blank", rel: "noopener noreferrer" %>
+        <% else %>
+          <%= supplier.website.presence || "—" %>
+        <% end %>
+      </dd>
+    </div>
+  </dl>
+  <details class="supplier-detail__system">
+    <summary>System details</summary>
+    <dl class="supplier-detail__info-grid">
+      <div><dt>Supplier management ID</dt><dd><%= supplier.sm_vendor_id.presence || "—" %></dd></div>
+      <div><dt>Tax ID type</dt><dd><%= supplier.tax_id_type_code.presence || "—" %></dd></div>
+    </dl>
+  </details>
+</section>

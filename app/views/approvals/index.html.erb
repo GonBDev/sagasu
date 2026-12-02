@@ -1,34 +1,78 @@
-<% content_for :title, "Approvals" %>
+<% content_for :title, "Approvals | Sagasu" %>
 
-<main class="container py-4 py-lg-5">
-  <h1 class="h2">Approvals</h1>
-  <p class="text-body-secondary"><%= @show_approvers ? "Pending bidder lists across Sagasu." : "Bidder lists assigned to you for review." %></p>
+<main id="main-content" class="container approvals-page py-4 py-lg-5">
+  <header class="mb-4">
+    <h1 class="mb-2">Approvals</h1>
+    <p class="text-body-secondary mb-0"><%= @show_approvers ? "Monitor bidder-list reviews across Sagasu." : "Review bidder lists assigned to you." %></p>
+  </header>
 
-  <div class="card bg-white rounded-4">
+  <section class="approvals-summary" aria-label="Approval summary">
+    <% [
+      ["clock", @approval_counts.fetch("pending", 0), "Pending"],
+      ["circle-check", @approval_counts.fetch("approved", 0), "Approved"],
+      ["rotate-left", @approval_counts.fetch("returned", 0), "Returned"]
+    ].each do |icon, count, label| %>
+      <article>
+        <i class="fas fa-<%= icon %>" aria-hidden="true"></i>
+        <div><strong><%= count %></strong><span><%= label %></span></div>
+      </article>
+    <% end %>
+  </section>
+
+  <section class="approvals-section" aria-labelledby="pending-approvals-title">
+    <%= render "shared/section_heading", id: "pending-approvals-title", title: "Waiting for review",
+               icon: "clipboard-check", heading_class: "h3" %>
+
     <% if @approvals.empty? %>
-      <p class="card-body text-body-secondary mb-0">No bidder lists are waiting for review.</p>
+      <%= render "shared/empty_state", icon: "circle-check", title: "No bidder lists are waiting for review",
+                 description: "New approval assignments will appear here." %>
     <% else %>
-      <ul class="list-group list-group-flush rounded-4">
+      <div class="approvals-list">
         <% @approvals.each do |approval| %>
           <% version = approval.bidder_list_version %>
           <% buyer = approval.project.user %>
-          <li class="list-group-item p-3 p-md-4">
-            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
-              <div class="text-break">
-                <h2 class="h5 mb-1"><%= version.snapshot.fetch("project").fetch("title") %></h2>
-                <p class="small text-body-secondary mb-0">
-                  Buyer: <%= buyer.name.presence || buyer.email %> · Version <%= version.version_number %> ·
-                  Submitted <%= l(approval.created_at, format: :short) %>
-                </p>
-                <% if @show_approvers %>
-                  <p class="small text-body-secondary mb-0">Approver: <%= approval.approver.name.presence || approval.approver.email %></p>
-                <% end %>
-              </div>
-              <%= link_to "Open approval", bidder_list_approval_project_path(approval.project_id), class: "btn btn-outline-primary" %>
+          <article class="approval-card">
+            <div class="approval-card__identity">
+              <%= render "shared/status_badge", label: "Pending approval", variant: :warning, icon: "clock" %>
+              <p><%= approval.project.erp_rfq.presence || "No ERP reference" %></p>
+              <h2><%= version.snapshot.fetch("project").fetch("title") %></h2>
             </div>
-          </li>
+            <dl class="approval-card__metadata">
+              <div><dt>Buyer</dt><dd><%= buyer.name.presence || buyer.email %></dd></div>
+              <% if @show_approvers %>
+                <div><dt>Approver</dt><dd><%= approval.approver.name.presence || approval.approver.email %></dd></div>
+              <% end %>
+              <div><dt>Version</dt><dd><%= version.version_number %></dd></div>
+              <div><dt>Submitted</dt><dd><%= l(approval.created_at, format: :short) %> · <%= time_ago_in_words(approval.created_at) %> ago</dd></div>
+            </dl>
+            <%= link_to bidder_list_approval_project_path(approval.project_id), class: "btn btn-primary approval-card__action" do %>
+              Open approval <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            <% end %>
+          </article>
         <% end %>
-      </ul>
+      </div>
     <% end %>
-  </div>
+  </section>
+
+  <% if @recent_approvals.any? %>
+    <section class="approvals-section" aria-labelledby="recent-decisions-title">
+      <%= render "shared/section_heading", id: "recent-decisions-title", title: "Recent decisions",
+                 icon: "clock-rotate-left", heading_class: "h3" %>
+      <div class="approvals-recent">
+        <% @recent_approvals.each do |approval| %>
+          <article>
+            <div>
+              <h2><%= approval.bidder_list_version.snapshot.fetch("project").fetch("title") %></h2>
+              <p>Version <%= approval.bidder_list_version.version_number %> · <%= l(approval.decided_at || approval.updated_at, format: :short) %></p>
+            </div>
+            <%= render "shared/status_badge",
+                       label: approval.status.humanize,
+                       variant: (approval.approved? ? :success : :danger),
+                       icon: (approval.approved? ? "circle-check" : "rotate-left") %>
+            <%= link_to "View", bidder_list_approval_project_path(approval.project_id), class: "btn btn-sm btn-outline-primary" %>
+          </article>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
 </main>

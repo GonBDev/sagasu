@@ -26,4 +26,18 @@ class MessagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "script", text: "alert('hello')", count: 0
     assert_includes response.body, "&lt;script&gt;"
   end
+
+  test "message validation errors appear beside the composer" do
+    first = User.create!(email: "message-error-first@example.test", password: "test-password")
+    second = User.create!(email: "message-error-second@example.test", password: "test-password")
+    chat = Chat.between(first, second)
+    sign_in first
+
+    assert_no_difference("Message.count") do
+      post chat_messages_path(chat), params: { message: { content: " " } }
+    end
+    assert_redirected_to chat_path(chat, anchor: "message-composer")
+    follow_redirect!
+    assert_select ".message-composer__error[role='alert']", text: "Content can't be blank"
+  end
 end

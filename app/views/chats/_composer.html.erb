@@ -1,5 +1,18 @@
-<%= form_with url: chat_messages_path(chat), scope: :message, method: :post, id: "message-composer", class: "message-composer", data: { controller: "message-composer", action: "submit->message-composer#submit" } do |form| %>
-  <%= form.label :content, (chat.notes? ? "New note" : "New message"), class: "visually-hidden" %>
-  <%= form.text_area :content, rows: 1, required: true, maxlength: Message::MAX_LENGTH, class: "form-control", placeholder: (chat.notes? ? "Write a private note…" : "Type a message…"), data: { message_composer_target: "input", action: "keydown->message-composer#keydown" } %>
-  <%= form.button type: :submit, class: "btn btn-primary", aria: { label: (chat.notes? ? "Save note" : "Send message") }, data: { message_composer_target: "submit" } do %><i class="fas fa-paper-plane" aria-hidden="true"></i><% end %>
-<% end %>
+<div>
+  <% if local_assigns[:message_error].present? %>
+    <p class="message-composer__error" role="alert"><%= message_error %></p>
+  <% end %>
+  <%= form_with url: chat_messages_path(chat), scope: :message, method: :post,
+                id: "message-composer", class: "message-composer",
+                data: { controller: "message-composer", action: "submit->message-composer#submit" } do |form| %>
+    <%= form.label :content, (chat.notes? ? "New note" : "New message"), class: "visually-hidden" %>
+    <%= form.text_area :content, rows: 1, required: true, maxlength: Message::MAX_LENGTH,
+                       class: "form-control", placeholder: (chat.notes? ? "Write a private note…" : "Type a message…"),
+                       data: { message_composer_target: "input", action: "keydown->message-composer#keydown" } %>
+    <%= form.button type: :submit, class: "btn btn-primary",
+                    aria: { label: (chat.notes? ? "Save note" : "Send message") },
+                    data: { message_composer_target: "submit" } do %>
+      <i class="fas fa-paper-plane" aria-hidden="true"></i>
+    <% end %>
+  <% end %>
+</div>

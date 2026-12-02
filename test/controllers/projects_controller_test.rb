@@ -50,15 +50,27 @@ end # Finish the cross-owner write test.
     get projects_path, params: { q: "warehouse", status: "draft" }
     assert_response :success
     assert_select "article h2 a", text: @project.title
-    assert_select "article progress[value='1'][max='1']"
+    assert_select ".dashboard-workflow .is-complete", minimum: 2
     assert_select "article h2 a", text: approved.title, count: 0
-    assert_select "nav[aria-label='Filter projects by status'] a[href=?] .badge",
+    assert_select "nav[aria-label='Filter projects by status'] a[href=?] span",
                   projects_path(status: "approved", q: "warehouse"), text: "1"
 
     get projects_path, params: { q: "warehouse", status: "approved" }
     assert_select "article h2 a", text: approved.title
     assert_select "article h2 a", count: 1
     assert_select "form[role='search'] input[name='status'][value='approved']"
+  end
+
+  test "project index paginates while preserving filters" do
+    owner = @project.user
+    13.times { |index| owner.projects.create!(title: format("Paged project %02d", index)) }
+    sign_in owner
+
+    get projects_path, params: { status: "draft", q: "project" }
+
+    assert_response :success
+    assert_select ".dashboard-project-card", count: ProjectsController::INDEX_PER_PAGE
+    assert_select "a[href*='page=2'][href*='status=draft'][href*='q=project']", text: "Next"
   end
 
   test "approval summary counts groups in the saved or submitted bidder list" do

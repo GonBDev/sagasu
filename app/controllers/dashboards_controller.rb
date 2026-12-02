@@ -13,6 +13,7 @@ class DashboardsController < ApplicationController
     projects = @status ? visible_projects.where(status: @status) : visible_projects
     @projects = projects.order(updated_at: :desc, id: :desc).limit(12).to_a
     load_project_counts
+    load_workflow_progress
     load_tasks
   end
 
@@ -31,17 +32,51 @@ class DashboardsController < ApplicationController
     @selection_counts = selected_suppliers(ids).group("item_groups.project_id").count
   end
 
+  def load_workflow_progress
+    project_ids = @projects.map(&:id)
+    latest_versions = BidderListVersion.where(project_id: project_ids)
+                                        .order(:project_id, :version_number).group_by(&:project_id)
+                                        .transform_values(&:last)
+    groups_by_project = ItemGroup.where(project_id: project_ids).order(:id).group_by(&:project_id)
+    items_by_project = Item.where(project_id: project_ids).order(:id).group_by(&:project_id)
+    group_ids = groups_by_project.values.flatten.map(&:id)
+    selections = GroupSupplier.where(item_group_id: group_ids, selected: true)
+                              .includes(:supplier).order(:id).group_by(&:item_group_id)
+
+    @workflow_progress = @projects.to_h do |project|
+      material_count = @material_counts.fetch(project.id, 0)
+      grouped_count = @grouped_counts.fetch(project.id, 0)
+      current_snapshot = BidderListSnapshot.build(
+        project,
+        groups: groups_by_project.fetch(project.id, []),
+        items: items_by_project.fetch(project.id, []),
+        selections: selections
+      )
+      saved = latest_versions[project.id]&.snapshot == current_snapshot
+      progress = {
+        materials: material_count.positive? && @group_counts.fetch(project.id, 0).positive?,
+        groups: grouped_count == material_count,
+        suppliers: saved,
+        approval: project.approved?
+      }
+      [project.id, progress]
+    end
+  end
+
   def load_tasks
-    @pending_approvals = if current_user.has_role?(:approver)
+    pending_scope = if current_user.has_role?(:approver)
       current_user.approvals.pending.joins(:project).where(projects: { status: :pending_approval })
-                  .where.not(bidder_list_version_id: nil).includes(:bidder_list_version).order(:created_at, :id).limit(5)
+                  .where.not(bidder_list_version_id: nil).includes(:project, :bidder_list_version).order(:created_at, :id)
     else
       Approval.none
     end
-    @returned_projects = if current_user.has_role?(:buyer)
-      current_user.projects.returned.order(updated_at: :desc, id: :desc).limit(5)
+    returned_scope = if current_user.has_role?(:buyer)
+      current_user.projects.returned.order(updated_at: :desc, id: :desc)
     else
       Project.none
     end
+    @task_count = pending_scope.count + returned_scope.count
+    @pending_approvals = pending_scope.limit(5)
+    @returned_projects = returned_scope.limit(5)
   end
 end

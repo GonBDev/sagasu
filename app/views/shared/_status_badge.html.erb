@@ -1,0 +1,6 @@
+<% variant = local_assigns.fetch(:variant, :neutral) %>
+<% icon = local_assigns[:icon] %>
+<span class="ui-status ui-status--<%= variant %> <%= local_assigns[:class] %>">
+  <% if icon.present? %><i class="fas fa-<%= icon %>" aria-hidden="true"></i><% end %>
+  <%= label %>
+</span>

@@ -16,7 +16,9 @@ class ReviewsController < ApplicationController
 
     return redirect_to_reviews("Review added.") if @review.save
 
-    @reviews = policy_scope(@supplier.reviews).includes(:user).order(created_at: :desc, id: :desc)
+    @reviews = policy_scope(@supplier.reviews)
+               .includes(:project, user: { avatar_attachment: :blob })
+               .order(created_at: :desc, id: :desc)
     render "suppliers/show", status: :unprocessable_content
   end
 

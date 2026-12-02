@@ -1,9 +1,37 @@
-<% content_for :title, "Messages" %><% partner = @chat.other_participant(current_user) %>
-<main class="messages-page" data-controller="message-scroll"><header class="messages-page__heading"><h1>Messages</h1></header><div class="messages-workspace">
-  <%= render "chats/inbox", detail: true %>
-  <section class="messages-panel" aria-labelledby="conversation-title">
-    <div class="messages-panel__header"><%= link_to messages_path, class: "messages-back d-lg-none", aria: { label: "Back to conversations" } do %><i class="fas fa-arrow-left" aria-hidden="true"></i><% end %><%= render "shared/user_avatar", user: partner, size: 48 %><div><h2 id="conversation-title" class="h4 mb-1"><%= @chat.notes? ? "Personal notes" : (partner.name.presence || partner.email) %></h2><p class="mb-0"><%= @chat.notes? ? "Private to you" : partner.email %></p></div></div>
-    <div class="messages-panel__scroll" data-message-scroll-target="history"><% if @messages.empty? %><div class="message-empty"><i class="far fa-comments" aria-hidden="true"></i><h3 class="h5"><%= @chat.notes? ? "Start your notes" : "Start the conversation" %></h3><p><%= @chat.notes? ? "Keep private reminders and purchasing notes here." : "Send the first message below." %></p></div><% else %><ol class="message-history" aria-label="Conversation history"><% previous_date = nil %><% @messages.each do |message| %><% date = message.created_at.to_date %><% if date != previous_date %><li class="message-date"><span><%= date == Date.current ? "Today" : l(date, format: :long) %></span></li><% previous_date = date %><% end %><%= render "chats/message", message: message %><% end %></ol><% end %></div>
-    <%= render "chats/composer", chat: @chat %>
-  </section>
-</div></main>
+<% content_for :title, "Messages | Sagasu" %>
+<% partner = @chat.other_participant(current_user) %>
+<% conversation_name = @chat.notes? ? "Personal notes" : (partner.name.presence || partner.email) %>
+<main id="main-content" class="messages-page" data-controller="message-scroll">
+  <header class="messages-page__heading"><h1>Messages</h1></header>
+  <div class="messages-workspace">
+    <%= render "chats/inbox", detail: true %>
+    <section class="messages-panel" aria-labelledby="conversation-title">
+      <p class="visually-hidden" role="status"><%= conversation_name %> selected.</p>
+      <div class="messages-panel__header">
+        <%= link_to messages_path, class: "messages-back d-lg-none", aria: { label: "Back to conversations" } do %>
+          <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        <% end %>
+        <%= render "shared/user_avatar", user: partner, size: 48 %>
+        <div><h2 id="conversation-title" class="h4 mb-1"><%= conversation_name %></h2><p class="mb-0"><%= @chat.notes? ? "Private to you" : partner.email %></p></div>
+      </div>
+      <div class="messages-panel__scroll" data-message-scroll-target="history">
+        <% if @messages.empty? %>
+          <div class="message-empty"><i class="far fa-comments" aria-hidden="true"></i><h3 class="h5"><%= @chat.notes? ? "Start your notes" : "Start the conversation" %></h3><p><%= @chat.notes? ? "Keep private reminders and purchasing notes here." : "Send the first message below." %></p></div>
+        <% else %>
+          <ol class="message-history" aria-label="Conversation history">
+            <% previous_date = nil %>
+            <% @messages.each do |message| %>
+              <% date = message.created_at.to_date %>
+              <% if date != previous_date %>
+                <li class="message-date"><span><%= date == Date.current ? "Today" : l(date, format: :long) %></span></li>
+                <% previous_date = date %>
+              <% end %>
+              <%= render "chats/message", message: message %>
+            <% end %>
+          </ol>
+        <% end %>
+      </div>
+      <%= render "chats/composer", chat: @chat, message_error: flash[:message_error] %>
+    </section>
+  </div>
+</main>

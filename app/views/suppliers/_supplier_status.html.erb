@@ -1,0 +1,10 @@
+<% if supplier.active.nil? %>
+  <%= render "shared/status_badge", label: "Status unavailable", variant: :neutral, icon: "circle-minus",
+             class: "supplier-status supplier-status--neutral" %>
+<% elsif supplier.active? %>
+  <%= render "shared/status_badge", label: "Active", variant: :success, icon: "circle-check",
+             class: "supplier-status supplier-status--active" %>
+<% else %>
+  <%= render "shared/status_badge", label: "Inactive", variant: :neutral, icon: "circle-minus",
+             class: "supplier-status supplier-status--neutral" %>
+<% end %>

@@ -1,0 +1,84 @@
+.skip-link {
+  position: fixed;
+  z-index: 1100;
+  top: .5rem;
+  left: .5rem;
+  padding: .65rem 1rem;
+  color: $white;
+  background: $slate-dark;
+  border-radius: .5rem;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  color: $white;
+  transform: translateY(0);
+}
+
+.ui-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  width: fit-content;
+  padding: .2rem .55rem;
+  border-radius: 50rem;
+  font-size: .75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ui-status--neutral { color: $muted; background: $platinum; }
+.ui-status--success { color: $green; background: $green-soft; }
+.ui-status--warning { color: $yellow; background: $yellow-soft; }
+.ui-status--danger { color: $red; background: $red-soft; }
+
+.ui-empty-state {
+  padding: 2rem 1.25rem;
+  color: $muted;
+  background: $white;
+  border: 1px solid $border-subtle;
+  border-radius: .875rem;
+  text-align: center;
+}
+
+.ui-empty-state > i {
+  margin-bottom: .75rem;
+  color: $pacific-blue;
+  font-size: 2rem;
+}
+
+.ui-empty-state h2 { color: $blue-slate; }
+.ui-empty-state p:last-child { margin-bottom: 0; }
+
+.ui-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+}
+
+.ui-section-heading h2 { margin: 0; color: $blue-slate; }
+.ui-section-heading h2 > i { margin-right: .35rem; color: $pacific-blue; }
+.ui-section-heading__eyebrow {
+  margin: 0 0 .15rem;
+  color: $muted;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.ui-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: $blue-slate;
+  font-weight: 600;
+  text-underline-offset: .2em;
+}
+
+:is(.skip-link, .ui-back-link):focus-visible {
+  outline: 2px solid $blue-slate;
+  outline-offset: 2px;
+}

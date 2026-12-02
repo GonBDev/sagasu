@@ -2,7 +2,7 @@
 <% rfq = snapshot.fetch("project") %>
 <% content_for :title, "Bidder list version #{@version.version_number} | #{rfq.fetch('title')}" %>
 
-<main class="container py-4">
+<main id="main-content" class="container py-4">
   <% if policy(@project).show? %>
     <%= link_to "← Back to Suppliers", bidder_list_suppliers_project_path(@project), class: "d-inline-block mb-3" %>
   <% else %>

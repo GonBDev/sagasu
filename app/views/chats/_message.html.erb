@@ -7,6 +7,6 @@
     <% else %>
       <div class="message-bubble"><%= safe_join(message.content.lines.map(&:chomp), tag.br) %></div>
     <% end %>
-    <time class="message-bubble__time"><%= l(message.created_at, format: :short) %></time>
+    <time class="message-bubble__time" datetime="<%= message.created_at.iso8601 %>"><%= l(message.created_at, format: :short) %></time>
   </div>
 </li>

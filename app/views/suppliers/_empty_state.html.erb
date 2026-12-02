@@ -1,0 +1,11 @@
+<section class="supplier-empty">
+  <i class="fas fa-building-circle-exclamation" aria-hidden="true"></i>
+  <% if Supplier.exists? %>
+    <h2 class="h4">No suppliers match these filters</h2>
+    <p>Try changing your search or removing one of the selected filters.</p>
+    <%= link_to "Clear filters", suppliers_path(display: @display), class: "btn btn-primary" %>
+  <% else %>
+    <h2 class="h4">No suppliers have been added yet</h2>
+    <p>The supplier directory will appear here when records are available.</p>
+  <% end %>
+</section>
