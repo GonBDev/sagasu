@@ -1,0 +1,79 @@
+<% purchases = evidence.fetch(:purchases, []) %>
+<% homologations = evidence.fetch(:homologations, []) %>
+<% reviews = evidence.fetch(:reviews, []) %>
+<% limitations = evidence.fetch(:limitations, []) %>
+<% has_capability = suggestion.supplier.category.present? || suggestion.supplier.tags.present? %>
+<% has_evidence = has_capability || purchases.any? || homologations.any? || reviews.any? || limitations.any? %>
+<% if has_evidence %>
+  <details class="supplier-recommendation__evidence mt-2">
+    <summary><i class="fas fa-database" aria-hidden="true"></i> Supporting evidence</summary>
+    <div class="supplier-recommendation__evidence-body">
+      <% if has_capability %>
+        <section aria-label="Capability match">
+          <h4><i class="fas fa-puzzle-piece" aria-hidden="true"></i> Capability match</h4>
+          <% if suggestion.supplier.category.present? %>
+            <p><strong>Category:</strong> <%= suggestion.supplier.category %></p>
+          <% end %>
+          <% if suggestion.supplier.tags.present? %>
+            <p><strong>Tags:</strong> <%= suggestion.supplier.tags.join(", ") %></p>
+          <% end %>
+        </section>
+      <% end %>
+      <% if purchases.any? %>
+        <section aria-label="Previous purchasing evidence">
+          <h4><i class="fas fa-cart-shopping" aria-hidden="true"></i> Previous purchasing evidence</h4>
+          <ul>
+            <% purchases.each do |purchase| %>
+              <li>
+                <strong><%= purchase.description %></strong>
+                <span>
+                  PO <%= purchase.po_order %> · Position <%= purchase.po_position %> ·
+                  <%= purchase.purchase_date ? l(purchase.purchase_date, format: :long) : "Date unavailable" %> ·
+                  <%= purchase.status.humanize %>
+                </span>
+              </li>
+            <% end %>
+          </ul>
+          <%= link_to "View purchase history", supplier_path(suggestion.supplier, section: "purchase_history") %>
+        </section>
+      <% end %>
+      <% if homologations.any? %>
+        <section aria-label="Third-party homologation">
+          <h4><i class="fas fa-certificate" aria-hidden="true"></i> Third-party homologation</h4>
+          <ul>
+            <% homologations.each do |certificate| %>
+              <li>
+                <strong><%= certificate.certification_office %> · <%= certificate.homologation_type.humanize %></strong>
+                <span>
+                  <%= certificate.validity_state.to_s.humanize %> ·
+                  expires <%= l(certificate.expiration_date, format: :long) %>
+                </span>
+              </li>
+            <% end %>
+          </ul>
+          <%= link_to "View homologation records", supplier_path(suggestion.supplier, section: "homologation") %>
+        </section>
+      <% end %>
+      <% if reviews.any? %>
+        <section aria-label="Internal observations">
+          <h4><i class="fas fa-comment-dots" aria-hidden="true"></i> Internal observations</h4>
+          <ul>
+            <% reviews.each do |review| %>
+              <li><%= review.comment %><span><%= review.status.humanize %> observation</span></li>
+            <% end %>
+          </ul>
+        </section>
+      <% end %>
+      <% if limitations.any? %>
+        <section aria-label="Limitations">
+          <h4><i class="fas fa-circle-info" aria-hidden="true"></i> Limitations</h4>
+          <ul>
+            <% limitations.each do |limitation| %>
+              <li><%= limitation %></li>
+            <% end %>
+          </ul>
+        </section>
+      <% end %>
+    </div>
+  </details>
+<% end %>

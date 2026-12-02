@@ -432,6 +432,56 @@ end # Finish the cross-owner write test.
     end
   end
 
+  test "AI supplier suggestions persist validated evidence and preserve buyer selection and source" do
+    owner = @project.user
+    owner.user_roles.create!(role: :buyer)
+    @item.update!(item_group: @group, erp_material: "MAT-CABLE-TEST")
+    supplier = Supplier.create!(name: "Cable supplier", active: true, erp_vendor_id: "ERP-AI-CABLE",
+                                category: "Electrical", tags: ["cable"])
+    purchase = PurchaseHistory.create!(po_order: "PO-AI-1", po_position: "10",
+                                       supplier_erp_vendor_id: supplier.erp_vendor_id,
+                                       purchase_date: Date.current, erp_material: "MAT-CABLE-TEST",
+                                       description: "Cable", price_unit: 1, status: :delivered, source_system: "SAP")
+    certificate = Homologation.create!(supplier_erp_vendor_id: supplier.erp_vendor_id,
+                                       certificate_number: "AI-CERT", certificate_date: 1.month.ago.to_date,
+                                       expiration_date: 1.year.from_now.to_date, certification_office: "BV",
+                                       homologation_type: :goods, source_system: "PORTAL")
+    existing = @group.group_suppliers.create!(supplier: supplier, source: :search, selected: true)
+    content = { "suggestions" => [{ "supplier_id" => supplier.id, "reason" => "Relevant cable capability.",
+                                     "purchase_history_ids" => [purchase.id], "homologation_ids" => [certificate.id],
+                                     "review_ids" => [], "limitations" => ["Confirm current capacity."] }] }
+    chat = Object.new
+    chat.define_singleton_method(:model) { Struct.new(:id).new("test-model") }
+    chat.define_singleton_method(:with_instructions) { |_value| self }
+    chat.define_singleton_method(:with_schema) { |_value| self }
+    chat.define_singleton_method(:ask) { |_value| Struct.new(:content).new(content) }
+    original = AiClient.method(:chat)
+    AiClient.define_singleton_method(:chat) { chat }
+    sign_in owner
+
+    assert_difference "AiRun.count", 1 do
+      post suggest_suppliers_project_item_group_path(@project, @group)
+    end
+    assert_redirected_to bidder_list_suppliers_project_path(@project)
+    existing.reload
+    assert existing.selected?
+    assert existing.search?
+    assert existing.ai_suggested?
+    persisted = JSON.parse(existing.ai_run.output).first
+    assert_equal [purchase.id], persisted.fetch("purchase_history_ids")
+    assert_equal [certificate.id], persisted.fetch("homologation_ids")
+
+    follow_redirect!
+    assert_select ".supplier-recommendation__reason", text: /Relevant cable capability/
+    assert_select ".supplier-recommendation__evidence summary", text: /Supporting evidence/
+    assert_select ".supplier-recommendation__evidence", text: /PO-AI-1/
+    assert_select "a[href=?]", supplier_path(supplier, section: "purchase_history")
+    assert_select "a[href=?]", supplier_path(supplier, section: "homologation")
+    assert_select ".badge", text: "Selected"
+  ensure
+    AiClient.define_singleton_method(:chat) { original.call } if original
+  end
+
   test "smart fill is restricted to buyers and requires pasted text" do
     sign_in @reader
     post smart_fill_projects_path(format: :json), params: { smart_fill_text: "Project: Warehouse lighting" }
