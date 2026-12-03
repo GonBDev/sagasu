@@ -1,4 +1,21 @@
-<% if local_assigns[:summary] %>
+<% if local_assigns[:summary] && local_assigns[:compact_aggregate] %>
+  <% average = summary.average %>
+  <% accessible_label = average ? format("%.1f out of 5 stars", average) : "No verified rating available" %>
+  <% fill_percentage = average ? (average.fdiv(5) * 100).round(2) : 0 %>
+  <span class="review-rating review-rating--comparison"
+        role="img"
+        aria-label="<%= accessible_label %>"
+        title="<%= accessible_label %>">
+    <span class="review-rating__visual" aria-hidden="true">
+      <span class="review-rating__visual-base">
+        <% 5.times do %><i class="fa-regular fa-star fa-fw"></i><% end %>
+      </span>
+      <span class="review-rating__visual-fill" style="--review-rating-fill: <%= fill_percentage %>%">
+        <% 5.times do %><i class="fa-solid fa-star fa-fw"></i><% end %>
+      </span>
+    </span>
+  </span>
+<% elsif local_assigns[:summary] %>
   <% if summary.label %>
     <span class="review-rating review-rating--aggregate"
           aria-label="Supplier review summary: <%= summary.label %>">

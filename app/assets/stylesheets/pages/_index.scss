@@ -771,6 +771,11 @@
   }
   &--aggregate span { color: $ink; }
   &--compact { margin: .25rem 0 0; font-size: .75rem; }
+  &--comparison { margin: 0; font-size: .85rem; }
+  &__visual { position: relative; display: inline-block; color: $border-subtle; line-height: 1; white-space: nowrap; }
+  &__visual-base, &__visual-fill { display: inline-flex; gap: .05rem; }
+  &__visual-base i, &__visual-fill i { flex: none; }
+  &__visual-fill { position: absolute; top: 0; left: 0; width: var(--review-rating-fill); overflow: hidden; color: $yellow; }
 }
 
 .supplier-observation > .review-rating { margin-left: 3.5rem; }
@@ -1137,8 +1142,24 @@
   &__back { display: inline-flex; align-items: center; gap: .4rem; margin-bottom: .75rem; color: $blue-slate; font-size: .85rem; font-weight: 700; }
   &__header { min-width: 0; }
   &__header > p:first-child { margin: 0 0 .25rem; color: $pacific-blue; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-  &__header h1 { margin: 0; color: $blue-slate; font-size: clamp(1.7rem, 3vw, 2.35rem); }
+  &__header h1 { margin: 0; overflow-wrap: anywhere; color: $blue-slate; font-size: clamp(1.7rem, 3vw, 2.35rem); }
   &__header > p:last-child { max-width: 55rem; margin: .4rem 0 0; color: $muted; }
+  &__requirements-toggle, &__price-toggle { display: inline-flex; align-items: center; gap: .4rem; padding: 0; color: $blue-slate; background: transparent; border: 0; font-weight: 700; text-align: left; }
+  &__requirements-toggle { margin-top: .55rem; font-size: .78rem; }
+  &__requirements-toggle i, &__price-toggle i { transition: transform .2s ease; }
+  &__requirements-toggle.is-expanded i, &__price-toggle.is-expanded i { transform: rotate(90deg); }
+  &__requirements-toggle:focus-visible, &__price-toggle:focus-visible { outline: 2px solid $blue-slate; outline-offset: .2rem; }
+  &__requirements { margin-bottom: 1rem; overflow: hidden; background: $white; border: 1px solid $border-subtle; border-radius: .875rem; box-shadow: 0 .25rem .75rem rgba($ink, .06); }
+  &__requirements[hidden] { display: none; }
+  &__requirements > h2 { margin: 0; padding: .7rem 1rem; color: $blue-slate; background: $pacific-soft; font-size: .95rem; }
+  &__requirements > p { margin: 0; padding: 1rem; color: $muted; }
+  &__requirements-scroll { overflow-x: auto; }
+  &__requirements-scroll:focus-visible { outline: 2px solid $blue-slate; outline-offset: -2px; }
+  &__requirements table { width: 100%; min-width: 42rem; border-collapse: collapse; }
+  &__requirements th, &__requirements td { padding: .55rem .75rem; border-bottom: 1px solid $border-subtle; font-size: .78rem; }
+  &__requirements tbody tr:last-child > * { border-bottom: 0; }
+  &__requirements thead th { color: $muted; background: $canvas; font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; }
+  &__requirements tbody th { min-width: 18rem; color: $ink; font-weight: 500; overflow-wrap: anywhere; }
   &__search-card, &__table-card, &__empty { background: $white; border: 1px solid $border-subtle; border-radius: .875rem; box-shadow: 0 .25rem .75rem rgba($ink, .06); }
   &__search-card { min-width: 0; padding: .625rem; }
   &__search-card h2 { margin: 0 0 .75rem; color: $blue-slate; font-size: 1rem; }
@@ -1180,16 +1201,41 @@
   &__table th:last-child, &__table td:last-child { border-right: 0; }
   &__table tbody tr:last-child th, &__table tbody tr:last-child td { border-bottom: 0; }
   &__table thead th { position: sticky; top: 0; z-index: 3; padding-top: 1rem; padding-bottom: 1rem; background: $white; box-shadow: 0 1px 0 $border-subtle; }
+  &__table &__column--selected { background: $pacific-soft; }
+  &__table thead &__column--selected { background: $pacific-soft; }
   &__table thead th > a { color: $blue-slate; font-size: .9rem; font-weight: 800; }
   &__table tr > :first-child { position: sticky; left: 0; z-index: 1; width: 11rem; min-width: 11rem; color: $ink; background: $canvas; font-weight: 800; }
   &__table thead tr > :first-child { z-index: 4; background: $white; }
   &__table td small { display: block; margin-top: .25rem; color: $muted; }
   &__benchmark { display: block; margin-top: .35rem; color: $muted; font-size: .68rem; font-weight: 500; line-height: 1.35; }
+  &__price-toggle { font-size: .82rem; }
+  &__price-detail[hidden] { display: none; }
+  &__price-detail th > span, &__price-detail th > strong, &__price-detail th > small { display: block; }
+  &__price-detail th > span { color: $blue-slate; font-size: .7rem; }
+  &__price-detail th > strong { margin-top: .2rem; overflow-wrap: anywhere; font-size: .78rem; }
+  &__price-detail th > small { margin-top: .25rem; }
   &__column-actions { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .65rem; }
   &__column-actions form { margin: 0; }
   &__column-actions .btn-link { color: $blue-slate; text-decoration: none; }
   &__tags { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0; padding: 0; list-style: none; }
   &__tags li { padding: .2rem .45rem; color: $blue-slate; background: $pacific-soft; border-radius: 50rem; font-size: .7rem; font-weight: 700; }
+  &__country-flag { display: inline-block; margin-left: .25rem; font-size: 1em; line-height: 1; }
+}
+
+.comparison-review-summary {
+  display: grid;
+  justify-items: start;
+  gap: .35rem;
+
+  &__link { display: inline-flex; align-items: center; gap: .35rem; color: $blue-slate; font-weight: 600; text-decoration: underline; text-underline-offset: .15rem; }
+  &__link:hover { color: $pacific-blue; }
+  &__link i { font-size: .65rem; }
+  &__count, &__restricted { color: $muted; font-weight: 600; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .supplier-comparison__requirements-toggle i,
+  .supplier-comparison__price-toggle i { transition: none; }
 }
 
 .comparison-status { display: inline-flex; padding: .25rem .55rem; color: $muted; background: $platinum; border-radius: 50rem; font-size: .7rem; font-weight: 700; }

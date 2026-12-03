@@ -1,17 +1,17 @@
 class SupplierComparisonPresenter
-  HistoricalPrice = Struct.new(:amount, :currency, :unit, :purchase_date, keyword_init: true)
+  HistoricalPrice = Struct.new(:amount, :currency, :unit, :purchase_date, :record, keyword_init: true)
   PriceBenchmark = Struct.new(:erp_material, :description, :unit_of_measure, :supplier_count, keyword_init: true)
   HomologationSummary = Struct.new(:record, :label, :state, keyword_init: true)
 
   class Column
     attr_reader :entry, :supplier, :reviews, :purchases, :homologations, :rationale
 
-    def initialize(entry:, reviews:, purchases:, price_purchase:, homologations:, rationale:, visibility:)
+    def initialize(entry:, reviews:, purchases:, price_purchases:, homologations:, rationale:, visibility:)
       @entry = entry
       @supplier = entry.supplier
       @reviews = reviews
       @purchases = purchases
-      @price_purchase = price_purchase
+      @price_purchases = price_purchases
       @homologations = homologations
       @rationale = rationale
       @visibility = visibility
@@ -37,18 +37,16 @@ class SupplierComparisonPresenter
       Array(supplier.tags).filter_map(&:presence)
     end
 
-    def active_status
-      return "To confirm" if supplier.active.nil?
-
-      supplier.active? ? "Active" : "Inactive"
-    end
-
     def review_summary
       review_rating_summary.label
     end
 
     def review_rating_summary
       @review_rating_summary ||= ReviewRatingSummaryPresenter.new(reviews)
+    end
+
+    def review_count
+      reviews.size
     end
 
     def homologation_summaries
@@ -87,18 +85,23 @@ class SupplierComparisonPresenter
        ("latest #{date}" if date)].compact.join(" · ")
     end
 
-    def historical_price
+    def historical_price_for(benchmark)
       return unless @visibility.fetch(:prices)
 
-      purchase = @price_purchase
+      purchase = @price_purchases[[benchmark.erp_material, benchmark.unit_of_measure]]
       return unless purchase
 
       HistoricalPrice.new(
         amount: purchase.unit_price / purchase.price_unit,
         currency: purchase.currency,
         unit: purchase.unit_of_measure,
-        purchase_date: purchase.purchase_date
+        purchase_date: purchase.purchase_date,
+        record: purchase
       )
+    end
+
+    def historical_price_count(benchmarks)
+      benchmarks.count { |benchmark| historical_price_for(benchmark).present? }
     end
   end
 
@@ -124,7 +127,7 @@ class SupplierComparisonPresenter
         entry: entry,
         reviews: reviews_by_supplier.fetch(entry.supplier_id, []),
         purchases: merge_purchases(cited_purchases, matching_purchases),
-        price_purchase: benchmark_purchases_by_supplier[entry.supplier_id],
+        price_purchases: @prices_visible ? price_purchases_by_supplier.fetch(entry.supplier_id, {}) : {},
         homologations: homologations_by_supplier.fetch(entry.supplier_id, []),
         rationale: rationale,
         visibility: {
@@ -141,15 +144,16 @@ class SupplierComparisonPresenter
     columns.size >= 2
   end
 
-  def price_benchmark
-    @price_benchmark ||= begin
-      candidates = benchmark_candidates
-      candidates.min_by { |candidate| [-candidate.supplier_count, candidate.erp_material] }
-    end
+  def price_benchmarks
+    @price_benchmarks ||= benchmark_candidates
   end
 
   def prices_visible?
     @prices_visible
+  end
+
+  def materials
+    @materials ||= item_group.items.order(:id).to_a
   end
 
   private
@@ -179,38 +183,47 @@ class SupplierComparisonPresenter
   def benchmark_candidates
     return [] unless @prices_visible
 
-    item_group.items.where.not(erp_material: [nil, ""]).order(:erp_material, :id).filter_map do |item|
+    seen = {}
+    materials.filter_map do |item|
+      next if item.erp_material.blank?
+
+      key = [item.erp_material, item.unit_of_measure]
+      next if seen[key]
+
+      seen[key] = true
+
       eligible = eligible_price_purchases.select do |purchase|
         purchase.erp_material == item.erp_material && purchase.unit_of_measure == item.unit_of_measure
       end
       supplier_count = eligible.map(&:supplier_erp_vendor_id).uniq.size
-      next if supplier_count < 2
+      next if supplier_count.zero?
 
       PriceBenchmark.new(erp_material: item.erp_material, description: item.description,
                          unit_of_measure: item.unit_of_measure, supplier_count:)
     end
   end
 
-  def benchmark_purchases_by_supplier
-    @benchmark_purchases_by_supplier ||= begin
-      benchmark = price_benchmark
-      if benchmark
-        eligible_price_purchases
-          .select do |purchase|
-            purchase.erp_material == benchmark.erp_material &&
-              purchase.unit_of_measure == benchmark.unit_of_measure
-          end
-          .group_by { |purchase| supplier_id_by_vendor[purchase.supplier_erp_vendor_id] }
-          .transform_values { |records| records.max_by { |record| [record.purchase_date || Date.new, record.id] } }
-      else
-        {}
+  def price_purchases_by_supplier
+    @price_purchases_by_supplier ||= begin
+      grouped = eligible_price_purchases.group_by do |purchase|
+        [supplier_id_by_vendor[purchase.supplier_erp_vendor_id], purchase.erp_material, purchase.unit_of_measure]
+      end
+      grouped.each_with_object({}) do |((supplier_id, erp_material, unit), records), indexed|
+        indexed[supplier_id] ||= {}
+        indexed[supplier_id][[erp_material, unit]] = records.max_by do |record|
+          [record.purchase_date || Date.new, record.id]
+        end
       end
     end
   end
 
+  def valid_price_unit?(record)
+    record.price_unit.present? && record.price_unit.positive?
+  end
+
   def eligible_price_purchases
     @eligible_price_purchases ||= purchases_by_supplier.values.flatten.select do |record|
-      record.status.in?(%w[purchased delivered]) && record.unit_price.present? && record.price_unit.present? &&
+      record.status.in?(%w[purchased delivered]) && record.unit_price.present? && valid_price_unit?(record) &&
         record.currency.present? && record.unit_of_measure.present?
     end
   end
@@ -228,10 +241,7 @@ class SupplierComparisonPresenter
 
   def purchases_by_supplier
     @purchases_by_supplier ||= if @purchase_history_visible
-                                 material_codes = item_group.items
-                                                            .where.not(erp_material: [nil, ""])
-                                                            .distinct
-                                                            .pluck(:erp_material)
+                                 material_codes = materials.filter_map { |item| item.erp_material.presence }.uniq
                                  if material_codes.empty?
                                    {}
                                  else
