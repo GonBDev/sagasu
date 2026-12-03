@@ -10,7 +10,14 @@ module ApplicationHelper
   end
 
   def comparison_column_classes(column, *classes)
-    class_names(*classes, { "supplier-comparison__column--selected" => column.entry.selected? })
+    class_names(
+      *classes,
+      {
+        "supplier-comparison__column--selected" => column.entry.selected?,
+        "supplier-comparison__column--declined" => column.entry.visible_declined?,
+        "supplier-comparison__column--neutral" => !column.entry.selected? && !column.entry.visible_declined?
+      }
+    )
   end
 
   def account_initials(user)

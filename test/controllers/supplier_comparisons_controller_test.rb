@@ -42,7 +42,8 @@ class SupplierComparisonsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".supplier-comparison__price-toggle", count: 0
     assert_select ".supplier-comparison__price-summary", text: /No exact ERP price history available/
     assert_select "main[data-controller~='disclosure']"
-    assert_select ".supplier-comparison__table thead a[href=?][target='_blank'][rel='noopener noreferrer'][data-turbo='false']",
+    assert_select ".supplier-comparison__table thead " \
+                  "a[href=?][target='_blank'][rel='noopener noreferrer'][data-turbo='false']",
                   supplier_path(@listed_supplier), text: /opens in a new tab/
     assert_select ".comparison-homologation--missing", text: /No homologation record/
     assert_select "a[data-action='click->comparison-dialog#open']", count: 0
@@ -55,6 +56,18 @@ class SupplierComparisonsControllerTest < ActionDispatch::IntegrationTest
     end
     assert_select "form[action=?]", promote_path(@ai_candidate)
     assert_select "form[action=?][data-turbo-confirm*=?]", remove_path(@listed), "draft bidder list"
+    assert_select "thead th", text: /AI Masonry/ do
+      assert_select "form[action=?]", promote_path(@ai_candidate)
+      assert_select "form[action=?]", decline_path(@ai_candidate)
+      assert_select "form[action=?]", remove_path(@ai_candidate)
+      assert_select "form[action=?]", reset_path(@ai_candidate)
+    end
+    assert_select "thead th", text: /Listed Masonry/ do
+      assert_select "form[action=?]", promote_path(@listed)
+      assert_select "form[action=?]", decline_path(@listed), count: 0
+      assert_select "form[action=?]", remove_path(@listed)
+      assert_select "form[action=?]", reset_path(@listed)
+    end
   end
 
   test "purchasing requirements disclose only current group materials as read-only data" do
@@ -108,6 +121,7 @@ class SupplierComparisonsControllerTest < ActionDispatch::IntegrationTest
                            quantity: 20, unit_of_measure: "KG")
     brick_purchase = purchase_for_supplier(@listed_supplier, "PO-BRICK", "MAT-BRICK", "EA", 500, 10, "JPY")
     mortar_purchase = purchase_for_supplier(@ai_supplier, "PO-MORTAR", "MAT-MORTAR", "KG", 30, 1, "USD")
+    @ai_candidate.decline_for_comparison!
 
     get comparison_project_item_group_path(@project, @group)
 
@@ -123,6 +137,7 @@ class SupplierComparisonsControllerTest < ActionDispatch::IntegrationTest
     assert_select "tr.supplier-comparison__price-detail td", text: /USD.*30.*KG/m
     assert_select "tr.supplier-comparison__price-detail td", text: "To confirm", count: 2
     assert_select "tr.supplier-comparison__price-detail td.supplier-comparison__column--selected", count: 2
+    assert_select "tr.supplier-comparison__price-detail td.supplier-comparison__column--declined", count: 2
     assert_select "a[href*='comparison_record_id=#{brick_purchase.id}']" \
                   "[data-action='click->comparison-dialog#open']"
     assert_select "a[href*='comparison_record_id=#{mortar_purchase.id}']" \
@@ -310,6 +325,9 @@ class SupplierComparisonsControllerTest < ActionDispatch::IntegrationTest
     assert_raises(Pundit::NotAuthorizedError) do
       patch promote_path(@ai_candidate)
     end
+    assert_raises(Pundit::NotAuthorizedError) do
+      patch decline_path(@ai_candidate)
+    end
   end
 
   test "locked project is readable but owner mutation is denied" do
@@ -321,6 +339,9 @@ class SupplierComparisonsControllerTest < ActionDispatch::IntegrationTest
 
     assert_raises(Pundit::NotAuthorizedError) do
       delete remove_path(@listed)
+    end
+    assert_raises(Pundit::NotAuthorizedError) do
+      patch decline_path(@ai_candidate)
     end
   end
 
@@ -372,6 +393,88 @@ class SupplierComparisonsControllerTest < ActionDispatch::IntegrationTest
     patch promote_path(@ai_candidate)
     assert_redirected_to comparison_project_item_group_path(@project, @group)
     assert @ai_candidate.reload.selected?
+  end
+
+  test "AI candidate can be visibly declined selected and reset with state-colored columns" do
+    patch decline_path(@ai_candidate), as: :turbo_stream
+
+    assert_response :success
+    assert @ai_candidate.reload.visible_declined?
+    assert_equal GroupSupplier::BUYER_DECLINE_FEEDBACK, @ai_candidate.feedback_reason
+    assert_select "turbo-stream[action='replace'][target='supplier-comparison-workspace']" do
+      assert_select "thead th.supplier-comparison__column--declined", count: 1, text: /AI Masonry/
+      assert_select "td.supplier-comparison__column--declined .comparison-status--declined", text: "Declined"
+      assert_select ".supplier-comparison__decision-button--declined[aria-label=?]", "Decline AI Masonry"
+    end
+
+    get bidder_list_suppliers_project_path(@project)
+    assert_select "##{ActionView::RecordIdentifier.dom_id(@ai_candidate, :selection)}", count: 0
+
+    patch promote_path(@ai_candidate)
+    assert @ai_candidate.reload.selected?
+    assert_nil @ai_candidate.feedback_reason
+    get comparison_project_item_group_path(@project, @group)
+    assert_select "thead th.supplier-comparison__column--selected", count: 2
+    assert_select ".supplier-comparison__decision-button--selected[aria-label=?]",
+                  "Add AI Masonry to the bidder list"
+
+    patch reset_path(@ai_candidate), as: :turbo_stream
+    assert_response :success
+    assert_not @ai_candidate.reload.selected?
+    assert_nil @ai_candidate.feedback_reason
+    assert_select "thead th.supplier-comparison__column--neutral", text: /AI Masonry/
+    assert_select ".comparison-status", text: "Comparison candidate"
+
+    get bidder_list_suppliers_project_path(@project)
+    assert_select "##{ActionView::RecordIdentifier.dom_id(@ai_candidate, :selection)}", count: 1
+  end
+
+  test "manual candidates cannot be declined directly and later AI suggestion preserves their source" do
+    patch decline_path(@listed), as: :turbo_stream
+
+    assert_response :success
+    assert @listed.reload.selected?
+    assert_nil @listed.feedback_reason
+    assert_select "turbo-stream[action='replace'][target='supplier-comparison-workspace']",
+                  text: /Only AI-suggested suppliers can be declined/
+
+    @listed.update!(ai_suggested: true, ai_reason: "Later AI recommendation")
+    get comparison_project_item_group_path(@project, @group)
+    assert_select "thead th", text: /Listed Masonry/ do
+      assert_select "form[action=?]", decline_path(@listed)
+    end
+    assert @listed.reload.search?
+  end
+
+  test "removing a visible AI decline hides the column while retaining recommendation evidence" do
+    ai_run = AiRun.create!(project: @project, user: @buyer, kind: :supplier_suggestion,
+                           output: "[]", status: "completed")
+    @ai_candidate.update!(ai_run: ai_run)
+    @ai_candidate.decline_for_comparison!
+
+    assert_no_difference -> { GroupSupplier.count } do
+      delete remove_path(@ai_candidate), as: :turbo_stream
+    end
+
+    assert_response :success
+    @ai_candidate.reload
+    assert_equal GroupSupplier::COMPARISON_DECLINE_FEEDBACK, @ai_candidate.feedback_reason
+    assert_equal ai_run, @ai_candidate.ai_run
+    assert_equal "Relevant masonry category.", @ai_candidate.ai_reason
+    assert_select "turbo-stream[action='replace'][target='supplier-comparison-workspace']" do
+      assert_select "thead th", text: /AI Masonry/, count: 0
+    end
+  end
+
+  test "only selected comparison suppliers appear in a new bidder-list snapshot" do
+    @ai_candidate.decline_for_comparison!
+    neutral = Supplier.create!(name: "Neutral supplier", active: true)
+    @group.group_suppliers.create!(supplier: neutral, source: :search)
+
+    snapshot = BidderListSnapshot.for_project(@project)
+    suppliers = snapshot.fetch("groups").sole.fetch("suppliers")
+
+    assert_equal [@listed_supplier.id], suppliers.pluck("id")
   end
 
   test "inactive supplier cannot be promoted and directory rules remain enforced" do
@@ -441,6 +544,18 @@ class SupplierComparisonsControllerTest < ActionDispatch::IntegrationTest
 
   def remove_path(candidate)
     remove_comparison_supplier_project_item_group_path(
+      @project, @group, group_supplier_id: candidate.id
+    )
+  end
+
+  def decline_path(candidate)
+    decline_comparison_supplier_project_item_group_path(
+      @project, @group, group_supplier_id: candidate.id
+    )
+  end
+
+  def reset_path(candidate)
+    reset_comparison_supplier_project_item_group_path(
       @project, @group, group_supplier_id: candidate.id
     )
   end
