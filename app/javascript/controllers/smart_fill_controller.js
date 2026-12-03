@@ -131,11 +131,29 @@ export default class extends Controller {
   }
 
   collapsePanel() {
-    window.bootstrap.Collapse.getOrCreateInstance(this.panelTarget, { toggle: false }).hide()
+    this.withCollapse(component => component.hide())
   }
 
   expandPanel() {
-    window.bootstrap.Collapse.getOrCreateInstance(this.panelTarget, { toggle: false }).show()
+    const expanded = this.withCollapse(component => component.show())
+    if (expanded) return
+
+    this.panelTarget.classList.remove("collapsing")
+    this.panelTarget.classList.add("show")
+    this.panelTarget.style.removeProperty("height")
+    this.toggleTarget.setAttribute("aria-expanded", "true")
+  }
+
+  withCollapse(callback) {
+    const Collapse = window.bootstrap?.Collapse
+    if (typeof Collapse?.getOrCreateInstance !== "function") return false
+
+    try {
+      callback(Collapse.getOrCreateInstance(this.panelTarget, { toggle: false }))
+      return true
+    } catch {
+      return false
+    }
   }
 
   clearStatus() {
