@@ -6,13 +6,13 @@
     <figcaption class="small mb-2">Email · From my boss</figcaption>
     <p class="h5">Kagoshima Harbor Expansion</p>
     <blockquote class="mb-0">
-      Good evening, please prepare the supplier shortlist for the electrical
-      infrastructure materials required for our Kagoshima Harbor Expansion Project.<br><br>
+      Good evening,<br><br>
+      The Engineering Team has published a new purchasing requirement for the electrical
+      infrastructure of our Kagoshima Harbor Expansion Project.<br><br>
       Engineering requisition: P201-E001.<br>
-      Requester: Mr. Takeshi — Electrical Engineering.<br>
-      Approved budget: USD 2,000,000.<br><br>
-      The material list is attached. Please identify suitable suppliers and prepare the
-      bidder list for my approval.
+      <br>
+      Please review the requirement in the Engineering Portal, identify suitable suppliers
+      and prepare the bidder list for my approval.
     </blockquote>
   </figure>
 <% end %>
@@ -129,47 +129,27 @@
           <h2 id="case-task">The task</h2>
           <p>The assignment is already waiting.</p>
         </header>
-        <div class="row g-3 align-items-start">
-          <div class="col-lg-5"><%= assignment_email %></div>
-          <div class="col-lg-7">
-            <div class="table-responsive">
-              <table class="table sagasu-case__materials mb-0">
-                <caption class="caption-top pt-0">Materials list</caption>
-                <thead>
-                  <tr>
-                    <th scope="col" class="text-nowrap">ERP material</th>
-                    <th scope="col">Material</th>
-                    <th scope="col" class="text-end text-nowrap">Quantity</th>
-                    <th scope="col" class="text-nowrap">Unit</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <% [
-                    ["10002001", "Power cable, 0.6/1 kV, 4C × 95 mm²", "12,000", "M"],
-                    [nil, "Custom LV distribution panel, per Engineering drawings", "12", "EA"],
-                    ["10002002", "Power cable, 0.6/1 kV, 4C × 240 mm²", "5,000", "M"],
-                    ["11000006", "Low-voltage distribution board", "24", "EA"],
-                    [nil, "Power cable, 0.6/1 kV, 4C × 35 mm²", "2,000", "M"],
-                    [nil, "Custom outdoor LV distribution panel, IP66, per Engineering drawings", "8", "EA"],
-                    [nil, "Power cable, 0.6/1 kV, 4C × 70 mm²", "6,000", "M"],
-                    [nil, "Power cable, 0.6/1 kV, 4C × 150 mm²", "4,000", "M"]
-                  ].each do |erp_material, material, quantity, unit| %>
-                    <tr>
-                      <td><%= erp_material || "New" %></td>
-                      <th scope="row"><%= material %></th>
-                      <td class="text-end"><%= quantity %></td>
-                      <td><%= unit %></td>
-                    </tr>
-                  <% end %>
-                </tbody>
-              </table>
-            </div>
+        <div class="row g-3 align-items-stretch">
+          <div class="col-lg-6"><%= assignment_email %></div>
+          <div class="col-lg-6">
+            <article class="sagasu-case__portal h-100" aria-labelledby="nexaris-portal-title">
+              <div class="sagasu-case__portal-brand" aria-hidden="true">
+                <span>N</span>
+                <strong>NEXARIS<small>INDUSTRIAL GROUP</small></strong>
+              </div>
+              <p class="sagasu-case__portal-label">Engineering Portal</p>
+              <h3 id="nexaris-portal-title">P201-E001</h3>
+              <p class="sagasu-case__portal-project">Kagoshima Harbor Expansion</p>
+              <p><span class="sagasu-case__portal-status">Published requirement</span></p>
+              <div class="d-grid gap-2 mt-auto">
+                <%= link_to "Open Engineering Portal", "/nexaris/index.html", class: "btn btn-primary",
+                            target: "_blank", rel: "noopener" %>
+                <%= link_to "Go to Projects", projects_path, class: "btn btn-link" %>
+              </div>
+            </article>
           </div>
         </div>
       </section>
-      <div class="d-grid d-sm-flex justify-content-sm-end">
-        <%= link_to "Go to Projects", projects_path, class: "btn btn-primary" %>
-      </div>
     </div>
   </div>
 </main>
