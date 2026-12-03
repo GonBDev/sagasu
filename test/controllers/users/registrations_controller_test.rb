@@ -5,12 +5,18 @@ class Users::RegistrationsControllerTest < ActionDispatch::IntegrationTest
 
   test "the profile form saves email, name, and avatar without a password" do
     user = User.create!(email: "avatar@example.test", password: "test-password")
+    manager = User.create!(email: "profile-manager@example.test", password: "test-password", name: "Profile Manager")
     sign_in user
 
     get edit_user_registration_path
     assert_response :success
     assert_select "form#edit-account-profile" do
       assert_select 'input[name="user[name]"]'
+      assert_select 'input[name="user[title]"]'
+      assert_select 'select[name="user[reports_to_id]"]' do
+        assert_select "option[value=?]", manager.id.to_s, text: manager.name
+        assert_select "option[value=?]", user.id.to_s, count: 0
+      end
       assert_select 'input[type="file"][name="user[avatar]"]'
       assert_select 'input[type="password"]', count: 0
       assert_select 'input[type="submit"][value="Save profile"]'
@@ -20,16 +26,26 @@ class Users::RegistrationsControllerTest < ActionDispatch::IntegrationTest
     put user_registration_path, params: {
       account_section: "profile",
       user: {
-        name: "Akira Tanaka", email: "updated-avatar@example.test", avatar: avatar_upload,
+        name: "Akira Tanaka", title: "Senior Buyer", reports_to_id: manager.id,
+        email: "updated-avatar@example.test", avatar: avatar_upload,
         password: "injected-password", password_confirmation: "injected-password"
       }
     }
     assert_response :redirect
     assert_equal "Akira Tanaka", user.reload.name
+    assert_equal "Senior Buyer", user.title
+    assert_equal manager, user.reports_to
     assert_equal "updated-avatar@example.test", user.email
     assert user.valid_password?("test-password")
     assert user.avatar.attached?
     first_blob_id = user.avatar.blob.id
+
+    put user_registration_path, params: {
+      account_section: "profile", user: { title: "", reports_to_id: "" }
+    }
+    assert_response :redirect
+    assert_predicate user.reload.title, :blank?
+    assert_nil user.reports_to_id
 
     put user_registration_path, params: {
       account_section: "profile", user: { avatar: avatar_upload }
@@ -41,6 +57,25 @@ class Users::RegistrationsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select 'img[alt="Current profile photo"]'
     assert_select "#navbarDropdown img.sagasu-nav-avatar"
+  end
+
+  test "profile reporting fields reject invalid references and require authentication" do
+    user = User.create!(email: "reporting-profile@example.test", password: "test-password", title: "Buyer")
+    sign_in user
+
+    put user_registration_path, params: {
+      account_section: "profile", user: { title: "Changed", reports_to_id: -1 }
+    }
+    assert_response :unprocessable_entity
+    assert_equal "Buyer", user.reload.title
+    assert_nil user.reports_to_id
+
+    sign_out user
+    put user_registration_path, params: {
+      account_section: "profile", user: { title: "Unauthorized change" }
+    }
+    assert_redirected_to new_user_session_path
+    assert_equal "Buyer", user.reload.title
   end
 
   test "changing the password requires the correct current password" do

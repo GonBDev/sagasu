@@ -1376,6 +1376,68 @@ body.comparison-dialog-open { overflow: hidden; }
 }
 
 .approval-workspace {
+  &__section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: .75rem;
+    padding: .875rem 1rem;
+    background: $white;
+    border: 1px solid $border-subtle;
+    border-radius: .75rem;
+  }
+
+  .card > &__section-header {
+    margin-bottom: 0;
+    border: 0;
+    border-radius: inherit;
+  }
+
+  &__section-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    padding: 0;
+    color: $ink;
+    background: transparent;
+    border: 0;
+    font: inherit;
+    text-align: left;
+  }
+
+  &__section-toggle i,
+  &__supplier-toggle i { transition: transform .2s ease; }
+  &__section-toggle.is-expanded i,
+  &__supplier-toggle.is-expanded i { transform: rotate(90deg); }
+  &__section-toggle:focus-visible,
+  &__supplier-toggle:focus-visible { outline: 3px solid $ink; outline-offset: 3px; }
+  &__section-count { flex: none; color: $muted; font-size: .8rem; font-weight: 700; }
+  &__section-panel[hidden], &__supplier-details[hidden] { display: none; }
+
+  &__supplier-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: .75rem;
+  }
+
+  &__supplier-toggle {
+    display: inline-grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    padding: 0;
+    color: $blue-slate;
+    background: transparent;
+    border: 1px solid $border-subtle;
+    border-radius: .5rem;
+  }
+
+  &__supplier-toggle:hover { background: $pacific-soft; }
+  &__supplier-actions { display: flex; flex: none; gap: .5rem; }
+  &__supplier-details { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid $border-subtle; }
+
   &__submit .form-select {
     min-height: 2.75rem;
     padding-right: 1.875rem;
@@ -1421,6 +1483,16 @@ body.comparison-dialog-open { overflow: hidden; }
       font-size: .625rem;
     }
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .approval-workspace__section-toggle i,
+  .approval-workspace__supplier-toggle i { transition: none; }
+}
+
+@include media-breakpoint-down(sm) {
+  .approval-workspace__supplier-header { grid-template-columns: auto minmax(0, 1fr); }
+  .approval-workspace__supplier-actions { grid-column: 2; }
 }
 
 .btn-ai {

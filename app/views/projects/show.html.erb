@@ -124,22 +124,25 @@
 
     <div class="row g-4 align-items-start">
       <% if active_step == "approval" %>
-        <div class="col-lg-8">
+        <div class="col-lg-8" data-controller="disclosure">
           <%= link_to "Go to approval summary", "#bidder-list-summary-title", class: "d-inline-block d-lg-none mb-3",
                       data: { turbo: false } %>
           <%= render "projects/approval_supplier_cards", project: @project, suppliers: @approval_suppliers,
                          comments_by_supplier: @approval_comments, attempted_comment: @approval_comment,
-                         can_comment: @can_add_approval_comment, can_remove: @can_remove_approval_supplier %>
+                         can_comment: @can_add_approval_comment, can_remove: @can_remove_approval_supplier,
+                         review_expanded: !@project.approved?, open_supplier_id: @open_approval_supplier_id %>
           <% if @supplier_invitations || @supplier_invitation_error %>
             <%= render "projects/supplier_invitations", invitations: @supplier_invitations,
-                       template_error: @supplier_invitation_error, version: @review_state.bidder_list_version %>
+                       template_error: @supplier_invitation_error, version: @review_state.bidder_list_version,
+                       expanded: true %>
           <% end %>
         </div>
         <aside class="col-lg-4 project-workspace-sidebar" aria-labelledby="bidder-list-summary-title">
           <%= render "projects/approval", project: @project, review_state: @review_state,
                       can_submit: policy(@project).submit_approval?, can_open_suppliers: can_open_workspace,
                       submission_version: @submission_version, submission_outdated: @submission_outdated,
-                      eligible_approvers: @eligible_approvers, summary_version: @bidder_list_summary_version,
+                      eligible_approvers: @eligible_approvers, reporting_approver: @reporting_approver,
+                      summary_version: @bidder_list_summary_version,
                       saved_suppliers: @saved_approval_suppliers %>
         </aside>
       <% elsif active_step == "groups" %>

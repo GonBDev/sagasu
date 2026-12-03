@@ -26,9 +26,13 @@ class ApprovalsController < ApplicationController
 
     decision = params[:decision]
     comment = params[:comment].to_s.strip
-    unless %w[approved returned].include?(decision) && comment.present?
+    unless %w[approved returned].include?(decision)
       return redirect_to bidder_list_approval_project_path(approval.project_id),
-                         alert: "Choose a decision and enter a comment.", status: :see_other
+                         alert: "Choose a valid approval decision.", status: :see_other
+    end
+    if decision == "returned" && comment.blank?
+      return redirect_to bidder_list_approval_project_path(approval.project_id),
+                         alert: "Enter a comment when returning the bidder list.", status: :see_other
     end
 
     project = approval.project

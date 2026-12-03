@@ -1,44 +1,76 @@
+<% review_expanded ||= open_supplier_id.present? %>
 <section class="approval-workspace" aria-labelledby="review-and-comments-title">
-  <h2 id="review-and-comments-title" class="h4 mb-3">Review and Comments</h2>
+  <header class="approval-workspace__section-header">
+    <h2 id="review-and-comments-title" class="h4 mb-0">
+      <button type="button" class="approval-workspace__section-toggle"
+              aria-expanded="<%= review_expanded %>" aria-controls="review-and-comments-panel"
+              data-disclosure-target="button" data-disclosure-key="review-and-comments"
+              data-disclosure-default-expanded="<%= review_expanded %>"
+              data-action="disclosure#toggle" data-disclosure-key-param="review-and-comments">
+        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        <span>Review and Comments</span>
+      </button>
+    </h2>
+    <span class="approval-workspace__section-count"><%= pluralize(suppliers.size, "supplier") %></span>
+  </header>
 
-  <% if suppliers.empty? %>
-    <p class="card bg-white rounded-4 p-3 mb-0 text-body-secondary">No suppliers to review.</p>
-  <% end %>
+  <%= tag.div id: "review-and-comments-panel", class: "approval-workspace__section-panel",
+              hidden: !review_expanded,
+              data: { disclosure_target: "panel", disclosure_key: "review-and-comments",
+                      disclosure_default_expanded: review_expanded } do %>
+    <% if suppliers.empty? %>
+      <p class="card bg-white rounded-4 p-3 mb-0 text-body-secondary">No suppliers to review.</p>
+    <% end %>
 
-  <% suppliers.each do |supplier_id, entries| %>
-    <% name = entries.first.fetch("name") %>
-    <% form_id = "approval-comment-#{supplier_id}" %>
-    <% failed_comment = attempted_comment&.supplier_id == supplier_id ? attempted_comment : nil %>
-    <article id="approval-supplier-<%= supplier_id %>" class="card bg-white rounded-4 mb-3" aria-labelledby="approval-supplier-title-<%= supplier_id %>">
-      <div class="card-body p-3 p-md-4">
-        <header class="d-flex justify-content-between align-items-start gap-2 mb-3">
-          <div class="text-break">
-            <h3 id="approval-supplier-title-<%= supplier_id %>" class="h5 mb-1">
-              <%= link_to name, supplier_path(supplier_id), target: "_blank", rel: "noopener noreferrer",
-                          aria: { label: "#{name} (opens in a new tab)" } %>
-            </h3>
-            <p class="small text-body-secondary mb-0"><%= pluralize(entries.size, "group") %></p>
-          </div>
-          <% if can_comment || can_remove %>
-            <div class="d-flex gap-2 flex-shrink-0">
-              <% if can_comment %>
-                <button type="button" class="btn btn-outline-primary approval-workspace__action" title="Add comment"
-                        aria-label="Add comment for <%= name %>" aria-expanded="<%= failed_comment.present? %>"
-                        aria-controls="<%= form_id %>" data-bs-toggle="collapse" data-bs-target="#<%= form_id %>">
-                  <i class="fa-solid fa-comment" aria-hidden="true"></i>
-                </button>
-              <% end %>
-              <% if can_remove %>
-                <%= button_to remove_bidder_list_approval_supplier_project_path(project, supplier_id: supplier_id),
-                              method: :patch, class: "btn btn-outline-danger approval-workspace__action",
-                              title: "Remove supplier from draft", aria: { label: "Remove #{name} from draft" },
-                              form: { data: { turbo_confirm: "Remove #{name} from every group in this draft?" } } do %>
-                  <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
-                <% end %>
-              <% end %>
+    <% suppliers.each do |supplier_id, entries| %>
+      <% name = entries.first.fetch("name") %>
+      <% form_id = "approval-comment-#{supplier_id}" %>
+      <% details_id = "approval-supplier-details-#{supplier_id}" %>
+      <% failed_comment = attempted_comment&.supplier_id == supplier_id ? attempted_comment : nil %>
+      <% supplier_expanded = open_supplier_id == supplier_id %>
+      <article id="approval-supplier-<%= supplier_id %>" class="card bg-white rounded-4 mb-3" aria-labelledby="approval-supplier-title-<%= supplier_id %>">
+        <div class="card-body p-3 p-md-4">
+          <header class="approval-workspace__supplier-header">
+            <button type="button" class="approval-workspace__supplier-toggle"
+                    aria-label="Toggle review details for <%= name %>"
+                    aria-expanded="<%= supplier_expanded %>" aria-controls="<%= details_id %>"
+                    data-disclosure-target="button" data-disclosure-key="supplier-<%= supplier_id %>"
+                    data-disclosure-default-expanded="<%= supplier_expanded %>"
+                    data-action="disclosure#toggle" data-disclosure-key-param="supplier-<%= supplier_id %>">
+              <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            </button>
+            <div class="text-break">
+              <h3 id="approval-supplier-title-<%= supplier_id %>" class="h5 mb-1">
+                <%= link_to name, supplier_path(supplier_id), target: "_blank", rel: "noopener noreferrer",
+                            aria: { label: "#{name} (opens in a new tab)" } %>
+              </h3>
+              <p class="small text-body-secondary mb-0"><%= pluralize(entries.size, "group") %></p>
             </div>
-          <% end %>
-        </header>
+            <% if can_comment || can_remove %>
+              <div class="approval-workspace__supplier-actions">
+                <% if can_comment %>
+                  <button type="button" class="btn btn-outline-primary approval-workspace__action" title="Add comment"
+                          aria-label="Add comment for <%= name %>" aria-expanded="<%= failed_comment.present? %>"
+                          aria-controls="<%= form_id %>" data-bs-toggle="collapse" data-bs-target="#<%= form_id %>">
+                    <i class="fa-solid fa-comment" aria-hidden="true"></i>
+                  </button>
+                <% end %>
+                <% if can_remove %>
+                  <%= button_to remove_bidder_list_approval_supplier_project_path(project, supplier_id: supplier_id),
+                                method: :patch, class: "btn btn-outline-danger approval-workspace__action",
+                                title: "Remove supplier from draft", aria: { label: "Remove #{name} from draft" },
+                                form: { data: { turbo_confirm: "Remove #{name} from every group in this draft?" } } do %>
+                    <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                  <% end %>
+                <% end %>
+              </div>
+            <% end %>
+          </header>
+
+          <%= tag.div id: details_id, class: "approval-workspace__supplier-details",
+                      hidden: !supplier_expanded,
+                      data: { disclosure_target: "panel", disclosure_key: "supplier-#{supplier_id}",
+                              disclosure_default_expanded: supplier_expanded } do %>
 
         <div class="approval-workspace__rationale">
           <h4 class="h6"><i class="fa-solid fa-wand-magic-sparkles me-1" aria-hidden="true"></i> AI rationale</h4>
@@ -79,8 +111,9 @@
             <% end %>
           </details>
         <% end %>
+          <% end %>
 
-        <div class="mt-3">
+        <div class="approval-workspace__project-comments mt-3">
           <h4 class="h6">Project Comments</h4>
           <% comments = comments_by_supplier.fetch(supplier_id, []) %>
           <% if comments.empty? %>
@@ -143,23 +176,26 @@
           <% end %>
         </div>
 
-        <% if can_comment %>
-          <div id="<%= form_id %>" class="<%= class_names('collapse', 'show' => failed_comment.present?) %>">
-            <%= form_with url: bidder_list_approval_comment_project_path(project, supplier_id: supplier_id),
-                          class: "border-top pt-3 mt-3" do |form| %>
-              <% input_id = "#{form_id}-body" %>
-              <%= form.label :comment, "Comment for #{name}", for: input_id, class: "form-label" %>
-              <%= form.text_area :comment, id: input_id, value: failed_comment&.comment, rows: 3, required: true,
-                                class: class_names('form-control', 'is-invalid' => failed_comment.present?),
-                                aria: (failed_comment ? { describedby: "#{input_id}-error" } : {}) %>
-              <% if failed_comment %>
-                <p id="<%= input_id %>-error" class="invalid-feedback"><%= failed_comment.errors.full_messages.to_sentence %></p>
+          <% if can_comment %>
+            <div id="<%= form_id %>" class="<%= class_names('collapse', 'show' => failed_comment.present?) %>">
+              <%= form_with url: bidder_list_approval_comment_project_path(project, supplier_id: supplier_id),
+                            class: "border-top pt-3 mt-3" do |form| %>
+                <% input_id = "#{form_id}-body" %>
+                <%= hidden_field_tag :supplier_details_expanded, supplier_expanded,
+                                     data: { disclosure_target: "state", disclosure_key: "supplier-#{supplier_id}" } %>
+                <%= form.label :comment, "Comment for #{name}", for: input_id, class: "form-label" %>
+                <%= form.text_area :comment, id: input_id, value: failed_comment&.comment, rows: 3, required: true,
+                                  class: class_names('form-control', 'is-invalid' => failed_comment.present?),
+                                  aria: (failed_comment ? { describedby: "#{input_id}-error" } : {}) %>
+                <% if failed_comment %>
+                  <p id="<%= input_id %>-error" class="invalid-feedback"><%= failed_comment.errors.full_messages.to_sentence %></p>
+                <% end %>
+                <%= form.submit "Add project comment", class: "btn btn-primary mt-2" %>
               <% end %>
-              <%= form.submit "Add project comment", class: "btn btn-primary mt-2" %>
-            <% end %>
-          </div>
-        <% end %>
-      </div>
-    </article>
+            </div>
+          <% end %>
+        </div>
+      </article>
+    <% end %>
   <% end %>
 </section>

@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["button", "panel"]
+  static targets = ["button", "panel", "state"]
 
   initialize() {
     this.states = new Map()
@@ -21,8 +21,16 @@ export default class extends Controller {
     panel.hidden = !this.expanded(panel.dataset.disclosureKey)
   }
 
+  stateTargetConnected(state) {
+    this.syncState(state)
+  }
+
   expanded(key) {
-    return this.states.get(key) === true
+    if (this.states.has(key)) return this.states.get(key) === true
+
+    return [...this.buttonTargets, ...this.panelTargets].some(element =>
+      element.dataset.disclosureKey === key && element.dataset.disclosureDefaultExpanded === "true"
+    )
   }
 
   sync(key) {
@@ -33,6 +41,10 @@ export default class extends Controller {
     this.panelTargets
       .filter(panel => panel.dataset.disclosureKey === key)
       .forEach(panel => { panel.hidden = !this.expanded(key) })
+
+    this.stateTargets
+      .filter(state => state.dataset.disclosureKey === key)
+      .forEach(state => this.syncState(state))
   }
 
   syncButton(button) {
@@ -44,5 +56,9 @@ export default class extends Controller {
       .forEach(label => { label.hidden = expanded })
     button.querySelectorAll("[data-disclosure-expanded-label]")
       .forEach(label => { label.hidden = !expanded })
+  }
+
+  syncState(state) {
+    state.value = String(this.expanded(state.dataset.disclosureKey))
   }
 }

@@ -30,6 +30,12 @@
               </div>
               <div class="col-12 col-lg-6">
                 <%= f.input :name, as: :string, label: "Name", required: false, input_html: { autocomplete: "name" } %>
+                <%= f.input :title, as: :string, label: "Title", required: false,
+                            input_html: { autocomplete: "organization-title" } %>
+                <%= f.input :reports_to_id, as: :select, label: "Reports to", required: false,
+                            collection: @reporting_options,
+                            label_method: ->(user) { user.name.presence || user.email }, value_method: :id,
+                            include_blank: "No manager" %>
                 <%= f.input :email, required: true %>
 
                 <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>

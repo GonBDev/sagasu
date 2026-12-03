@@ -26,6 +26,10 @@ module ApplicationHelper
     (initials.presence || user.email.first).to_s.upcase
   end
 
+  def account_name_with_title(user)
+    [user.name.presence || user.email, user.title.presence].compact.join(" - ")
+  end
+
   def homepage_mascot_source
     cloud_name = Cloudinary.config.cloud_name
     return "mascot/success.webp" unless cloud_name == "kfhfyidz"

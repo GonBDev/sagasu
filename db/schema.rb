@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_182349) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_080352) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -472,7 +472,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_182349) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.text "name"
+    t.string "title"
+    t.bigint "reports_to_id"
     t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["reports_to_id"], name: "index_users_on_reports_to_id"
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
@@ -512,4 +515,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_182349) do
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "tasks", "users", column: "assignee_id"
   add_foreign_key "user_roles", "users"
+  add_foreign_key "users", "users", column: "reports_to_id", on_delete: :nullify
 end
