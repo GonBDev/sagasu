@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sagasu Connect</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup__header">
+        <img src="icons/icon-48.png" width="42" height="42" alt="">
+        <div>
+          <h1>Sagasu Connect</h1>
+          <p>Capture purchasing requirements</p>
+        </div>
+      </header>
+
+      <section class="page-card" aria-labelledby="current-page-title">
+        <p class="eyebrow">Current webpage</p>
+        <h2 id="current-page-title">Checking active page…</h2>
+        <p id="current-origin" class="muted"></p>
+        <p id="capture-availability" class="availability"></p>
+      </section>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+
+      <button id="capture-button" class="button button--primary" type="button" disabled>
+        Capture requirement
+      </button>
+
+      <section id="capture-result" class="capture-result" aria-labelledby="capture-result-title" hidden>
+        <div class="capture-result__heading">
+          <span class="success-mark" aria-hidden="true">✓</span>
+          <div>
+            <p class="eyebrow">Captured</p>
+            <h2 id="capture-result-title"></h2>
+          </div>
+        </div>
+
+        <dl class="statistics">
+          <div><dt>Tables</dt><dd id="table-count">0</dd></div>
+          <div><dt>Table rows</dt><dd id="row-count">0</dd></div>
+          <div class="statistics__wide">
+            <dt>Smart Fill compatibility</dt>
+            <dd id="character-count"></dd>
+          </div>
+        </dl>
+
+        <p id="compatibility-message" class="compatibility"></p>
+        <p id="freshness-message" class="freshness"></p>
+
+        <details class="preview">
+          <summary>Review captured content</summary>
+          <pre id="capture-preview"></pre>
+        </details>
+
+        <div class="capture-actions">
+          <button id="capture-again-button" class="button button--secondary" type="button">Capture again</button>
+          <button id="clear-button" class="button button--quiet" type="button">Clear capture</button>
+        </div>
+      </section>
+
+      <section class="destination" aria-labelledby="destination-title">
+        <h2 id="destination-title">Sagasu destination</h2>
+        <label for="environment">Environment</label>
+        <select id="environment">
+          <option value="development">Development · localhost</option>
+          <option value="production">Production · Heroku</option>
+        </select>
+        <button id="open-sagasu-button" class="button button--secondary" type="button">
+          Open project form in Sagasu
+        </button>
+        <p>Navigation only. Captured information is not transferred until Phase 3.</p>
+      </section>
+    </main>
+
+    <script src="capture-utils.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
