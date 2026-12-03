@@ -15,6 +15,20 @@
       <header class="supplier-comparison__header">
         <p>Supplier comparison for</p>
         <h1>“<%= item_group.title %>”</h1>
+        <button type="button"
+                class="supplier-comparison__requirements-toggle"
+                aria-expanded="false"
+                aria-controls="comparison-purchasing-requirements"
+                data-disclosure-target="button"
+                data-disclosure-key="purchasing-requirements"
+                data-action="disclosure#toggle"
+                data-disclosure-key-param="purchasing-requirements">
+          <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          <span><%= pluralize(comparison.materials.size, "material") %></span>
+          <span aria-hidden="true">·</span>
+          <span data-disclosure-collapsed-label>View group materials</span>
+          <span data-disclosure-expanded-label hidden>Hide group materials</span>
+        </button>
       </header>
     </div>
 
@@ -77,6 +91,44 @@
     <% end %>
   </div>
 
+  <section id="comparison-purchasing-requirements"
+           class="supplier-comparison__requirements"
+           aria-labelledby="comparison-purchasing-requirements-title"
+           data-disclosure-target="panel"
+           data-disclosure-key="purchasing-requirements"
+           hidden>
+    <h2 id="comparison-purchasing-requirements-title">Purchasing requirements</h2>
+    <% if comparison.materials.empty? %>
+      <p>No materials are assigned to this purchasing group.</p>
+    <% else %>
+      <div class="supplier-comparison__requirements-scroll" tabindex="0" role="region"
+           aria-label="Purchasing requirements for <%= item_group.title %>">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">ERP material</th>
+              <th scope="col">Description</th>
+              <th scope="col" class="text-end">Quantity</th>
+              <th scope="col">UoM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% comparison.materials.each_with_index do |material, index| %>
+              <tr>
+                <td><%= index + 1 %></td>
+                <td><%= material.erp_material.presence || "—" %></td>
+                <th scope="row"><%= material.description %></th>
+                <td class="text-end"><%= number_with_precision(material.quantity, strip_insignificant_zeros: true, precision: nil) %></td>
+                <td><%= material.unit_of_measure %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+  </section>
+
   <% unless can_edit %>
     <div class="supplier-comparison__readonly" role="note">
       <i class="fas fa-lock" aria-hidden="true"></i>
@@ -111,7 +163,7 @@
             <tr>
               <th scope="col"><span class="visually-hidden">Comparison criterion</span></th>
               <% comparison.columns.each do |column| %>
-                <th scope="col">
+                <th scope="col" class="<%= comparison_column_classes(column) %>">
                   <%= link_to supplier_path(column.supplier), target: "_blank", rel: "noopener noreferrer",
                               data: { turbo: false } do %>
                     <%= column.supplier.name %> <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
@@ -149,37 +201,39 @@
             <tr>
               <th scope="row">Bidder-list status</th>
               <% comparison.columns.each do |column| %>
-                <td><span class="comparison-status <%= 'comparison-status--selected' if column.entry.selected? %>"><%= column.bidder_list_status %></span></td>
+                <td class="<%= comparison_column_classes(column) %>"><span class="comparison-status <%= 'comparison-status--selected' if column.entry.selected? %>"><%= column.bidder_list_status %></span></td>
               <% end %>
             </tr>
             <tr>
               <th scope="row">Location</th>
               <% comparison.columns.each do |column| %>
-                <td class="<%= 'comparison-value--missing' if column.location.blank? %>"><%= column.location || "To confirm" %></td>
+                <td class="<%= comparison_column_classes(column, ('comparison-value--missing' if column.location.blank?)) %>">
+                  <%= column.location || "To confirm" %><% if column.location.present? && (flag = country_flag_emoji(column.supplier.country_code)) %><span class="supplier-comparison__country-flag" aria-hidden="true"><%= flag %></span><% end %>
+                </td>
               <% end %>
             </tr>
             <tr>
               <th scope="row">Category</th>
               <% comparison.columns.each do |column| %>
-                <td class="<%= 'comparison-value--missing' if column.supplier.category.blank? %>"><%= column.supplier.category.presence || "To confirm" %></td>
+                <td class="<%= comparison_column_classes(column, ('comparison-value--missing' if column.supplier.category.blank?)) %>"><%= column.supplier.category.presence || "To confirm" %></td>
               <% end %>
             </tr>
             <tr>
               <th scope="row">Business activity</th>
               <% comparison.columns.each do |column| %>
-                <td class="<%= 'comparison-value--missing' if column.supplier.business_activity.blank? %>"><%= column.supplier.business_activity.presence || "To confirm" %></td>
+                <td class="<%= comparison_column_classes(column, ('comparison-value--missing' if column.supplier.business_activity.blank?)) %>"><%= column.supplier.business_activity.presence || "To confirm" %></td>
               <% end %>
             </tr>
             <tr>
               <th scope="row">Supplier size</th>
               <% comparison.columns.each do |column| %>
-                <td class="<%= 'comparison-value--missing' if column.supplier_size.blank? %>"><%= column.supplier_size || "To confirm" %></td>
+                <td class="<%= comparison_column_classes(column, ('comparison-value--missing' if column.supplier_size.blank?)) %>"><%= column.supplier_size || "To confirm" %></td>
               <% end %>
             </tr>
             <tr>
               <th scope="row">Tags and capabilities</th>
               <% comparison.columns.each do |column| %>
-                <td class="<%= 'comparison-value--missing' if column.capabilities.empty? %>">
+                <td class="<%= comparison_column_classes(column, ('comparison-value--missing' if column.capabilities.empty?)) %>">
                   <% if column.capabilities.any? %>
                     <ul class="supplier-comparison__tags"><% column.capabilities.each do |tag| %><li><%= tag %></li><% end %></ul>
                   <% else %>
@@ -189,15 +243,9 @@
               <% end %>
             </tr>
             <tr>
-              <th scope="row">Directory status</th>
-              <% comparison.columns.each do |column| %>
-                <td class="<%= 'comparison-value--missing' if column.active_status == 'To confirm' %>"><%= column.active_status %></td>
-              <% end %>
-            </tr>
-            <tr>
               <th scope="row">Homologation status</th>
               <% comparison.columns.each do |column| %>
-                <td>
+                <td class="<%= comparison_column_classes(column) %>">
                   <% if !column.homologations_linkable? %>
                     <span class="comparison-homologation comparison-homologation--restricted">
                       <i class="fas fa-lock" aria-hidden="true"></i> Restricted
@@ -230,20 +278,27 @@
             <tr>
               <th scope="row">Review summary</th>
               <% comparison.columns.each do |column| %>
-                <% review_summary = column.review_summary || "To confirm" %>
-                <td class="<%= 'comparison-value--missing' if column.review_summary.blank? %>">
-                  <% if column.reviews_linkable? && column.review_summary.present? %>
-                    <%= link_to supplier_path(column.supplier, section: "observations", comparison_section: "reviews",
-                                              comparison_project_id: project.id, comparison_item_group_id: item_group.id,
-                                              anchor: "supplier-reviews"),
-                                class: "comparison-inspect-link",
-                                data: { turbo: false, action: "click->comparison-dialog#open",
-                                        comparison_dialog_title_param: "Reviews for #{column.supplier.name}" } do %>
-                      <span><%= review_summary %></span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                      <span class="visually-hidden">View reviews for <%= column.supplier.name %></span>
-                    <% end %>
+                <td class="<%= comparison_column_classes(column, ('comparison-value--missing' if column.review_rating_summary.average.blank?)) %>">
+                  <% if column.reviews_linkable? %>
+                    <div class="comparison-review-summary">
+                      <%= render "shared/review_rating", summary: column.review_rating_summary, compact_aggregate: true %>
+                      <% if column.review_count.positive? %>
+                        <%= link_to supplier_path(column.supplier, section: "observations", comparison_section: "reviews",
+                                                  comparison_project_id: project.id, comparison_item_group_id: item_group.id,
+                                                  anchor: "supplier-reviews"),
+                                    class: "comparison-review-summary__link",
+                                    data: { turbo: false, action: "click->comparison-dialog#open",
+                                            comparison_dialog_title_param: "Reviews for #{column.supplier.name}" } do %>
+                          <span><%= pluralize(column.review_count, "review") %></span>
+                          <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                          <span class="visually-hidden">View reviews for <%= column.supplier.name %></span>
+                        <% end %>
+                      <% else %>
+                        <span class="comparison-review-summary__count">0 reviews</span>
+                      <% end %>
+                    </div>
                   <% else %>
-                    <%= review_summary %>
+                    <span class="comparison-review-summary__restricted"><i class="fas fa-lock" aria-hidden="true"></i> Restricted</span>
                   <% end %>
                 </td>
               <% end %>
@@ -252,7 +307,7 @@
               <th scope="row">Relevant purchase history</th>
               <% comparison.columns.each do |column| %>
                 <% purchase_summary = column.purchase_summary || "To confirm" %>
-                <td class="<%= 'comparison-value--missing' if column.purchase_summary.blank? %>">
+                <td class="<%= comparison_column_classes(column, ('comparison-value--missing' if column.purchase_summary.blank?)) %>">
                   <% if column.history_linkable? && column.purchase_summary.present? %>
                     <%= link_to supplier_path(column.supplier, section: "purchase_history", comparison_section: "purchase_history",
                                               comparison_project_id: project.id, comparison_item_group_id: item_group.id,
@@ -269,57 +324,94 @@
                 </td>
               <% end %>
             </tr>
-            <tr>
+            <% price_row_ids = comparison.price_benchmarks.each_index.map { |index| "historical-price-#{item_group.id}-#{index + 1}" } %>
+            <tr class="supplier-comparison__price-summary">
               <th scope="row">
-                Historical unit price
-                <% if !comparison.prices_visible? %>
-                  <small class="supplier-comparison__benchmark">Restricted</small>
-                <% elsif comparison.price_benchmark %>
-                  <small class="supplier-comparison__benchmark">
-                    ERP <%= comparison.price_benchmark.erp_material %> · <%= comparison.price_benchmark.description %>
-                  </small>
+                <% if comparison.prices_visible? && comparison.price_benchmarks.any? %>
+                  <button type="button"
+                          class="supplier-comparison__price-toggle"
+                          aria-expanded="false"
+                          aria-controls="<%= price_row_ids.join(' ') %>"
+                          data-disclosure-target="button"
+                          data-disclosure-key="historical-prices"
+                          data-action="disclosure#toggle"
+                          data-disclosure-key-param="historical-prices">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    <span>Historical unit prices</span>
+                  </button>
+                  <small class="supplier-comparison__benchmark"><%= pluralize(comparison.price_benchmarks.size, "exact ERP match") %></small>
                 <% else %>
-                  <small class="supplier-comparison__benchmark">No shared exact ERP benchmark</small>
+                  Historical unit prices
+                  <small class="supplier-comparison__benchmark">
+                    <%= comparison.prices_visible? ? "No exact ERP price history available" : "Restricted" %>
+                  </small>
                 <% end %>
               </th>
               <% comparison.columns.each do |column| %>
-                <% price = column.historical_price %>
-                <td class="<%= 'comparison-value--missing' unless price %>">
-                  <% price_content = capture do %>
-                    <% if !column.prices_visible? %>
-                      <span>Restricted</span>
-                    <% elsif price %>
-                      <span><%= price.currency %> <%= number_with_precision(price.amount, precision: 2, strip_insignificant_zeros: true) %> / <%= price.unit %></span>
-                      <% if price.purchase_date %><small>Purchased <%= price.purchase_date.to_fs(:medium) %></small><% end %>
-                    <% else %>
-                      <span>To confirm</span>
-                    <% end %>
-                  <% end %>
-                  <% if column.history_linkable? && price %>
-                    <%= link_to supplier_path(column.supplier, section: "purchase_history", comparison_section: "purchase_history",
-                                              comparison_project_id: project.id, comparison_item_group_id: item_group.id,
-                                              anchor: "purchase-history-heading"),
-                                class: "comparison-inspect-link",
-                                data: { turbo: false, action: "click->comparison-dialog#open",
-                                        comparison_dialog_title_param: "Purchase history for #{column.supplier.name}" } do %>
-                      <%= price_content %><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                      <span class="visually-hidden">View purchase history for <%= column.supplier.name %></span>
-                    <% end %>
-                  <% else %>
-                    <%= price_content %>
-                  <% end %>
-                </td>
+                <% if comparison.prices_visible? && comparison.price_benchmarks.any? %>
+                  <% coverage = column.historical_price_count(comparison.price_benchmarks) %>
+                  <td class="<%= comparison_column_classes(column, ('comparison-value--missing' if coverage.zero?)) %>">
+                    <strong><%= coverage %> of <%= pluralize(comparison.price_benchmarks.size, "material") %></strong>
+                    <small>Historical prices available</small>
+                  </td>
+                <% else %>
+                  <td class="<%= comparison_column_classes(column, 'comparison-value--missing') %>">
+                    <%= comparison.prices_visible? ? "To confirm" : "Restricted" %>
+                  </td>
+                <% end %>
               <% end %>
             </tr>
+            <% if comparison.prices_visible? %>
+              <% comparison.price_benchmarks.each_with_index do |benchmark, index| %>
+                <tr id="<%= price_row_ids[index] %>"
+                    class="supplier-comparison__price-detail"
+                    data-disclosure-target="panel"
+                    data-disclosure-key="historical-prices"
+                    hidden>
+                  <th scope="row">
+                    <span>ERP <%= benchmark.erp_material %></span>
+                    <strong><%= benchmark.description %></strong>
+                    <small><%= benchmark.unit_of_measure %></small>
+                  </th>
+                  <% comparison.columns.each do |column| %>
+                    <% price = column.historical_price_for(benchmark) %>
+                    <td class="<%= comparison_column_classes(column, ('comparison-value--missing' unless price)) %>">
+                      <% if price %>
+                        <%= link_to supplier_path(column.supplier, section: "purchase_history",
+                                                  comparison_section: "purchase_history",
+                                                  comparison_project_id: project.id,
+                                                  comparison_item_group_id: item_group.id,
+                                                  comparison_record_id: price.record.id,
+                                                  anchor: "purchase-history-heading"),
+                                    class: "comparison-inspect-link",
+                                    data: { turbo: false, action: "click->comparison-dialog#open",
+                                            comparison_dialog_title_param: "Purchase history for #{column.supplier.name}" } do %>
+                          <span>
+                            <%= price.currency %>
+                            <%= number_with_precision(price.amount, precision: 2, strip_insignificant_zeros: true) %>
+                            / <%= price.unit %>
+                            <% if price.purchase_date %><small>Purchased <%= price.purchase_date.to_fs(:medium) %></small><% end %>
+                          </span>
+                          <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                          <span class="visually-hidden">View source purchase history for <%= column.supplier.name %></span>
+                        <% end %>
+                      <% else %>
+                        To confirm
+                      <% end %>
+                    </td>
+                  <% end %>
+                </tr>
+              <% end %>
+            <% end %>
             <tr>
               <th scope="row">Candidate origin</th>
-              <% comparison.columns.each do |column| %><td><%= column.origin %></td><% end %>
+              <% comparison.columns.each do |column| %><td class="<%= comparison_column_classes(column) %>"><%= column.origin %></td><% end %>
             </tr>
             <tr>
               <th scope="row">AI rationale</th>
               <% comparison.columns.each do |column| %>
                 <% rationale_missing = column.entry.ai_suggested? && column.rationale.blank? %>
-                <td class="<%= 'comparison-value--missing' if rationale_missing %>">
+                <td class="<%= comparison_column_classes(column, ('comparison-value--missing' if rationale_missing)) %>">
                   <%= column.entry.ai_suggested? ? (column.rationale.presence || "To confirm") : "Not applicable" %>
                 </td>
               <% end %>

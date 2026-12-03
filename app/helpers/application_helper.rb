@@ -1,4 +1,18 @@
 module ApplicationHelper
+  def country_flag_emoji(country_code)
+    normalized_code = country_code.to_s.strip.upcase
+    return unless normalized_code.match?(/\A[A-Z]{2}\z/)
+
+    TZInfo::Country.get(normalized_code)
+    normalized_code.chars.map { |character| (character.ord + 127_397).chr(Encoding::UTF_8) }.join
+  rescue TZInfo::InvalidCountryCode
+    nil
+  end
+
+  def comparison_column_classes(column, *classes)
+    class_names(*classes, { "supplier-comparison__column--selected" => column.entry.selected? })
+  end
+
   def account_initials(user)
     name_parts = user.name.to_s.split
     initials = [name_parts.first, (name_parts.last if name_parts.size > 1)].compact.map(&:first).join

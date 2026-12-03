@@ -46,10 +46,14 @@ class SupplierComparisonPresenterTest < ActiveSupport::TestCase
     assert_equal :valid, summary.state
     assert_equal "4.0/5 from 1 rated verified review", column.review_summary
     assert_match(/1 relevant PO position/, column.purchase_summary)
-    assert_equal "MAT-CABLE", presenter.price_benchmark.erp_material
-    assert_equal "Power cable", presenter.price_benchmark.description
-    assert_equal BigDecimal("25"), column.historical_price.amount
-    assert_equal "USD", column.historical_price.currency
+    benchmark = presenter.price_benchmarks.sole
+    price = column.historical_price_for(benchmark)
+    assert_equal "MAT-CABLE", benchmark.erp_material
+    assert_equal "Power cable", benchmark.description
+    assert_equal BigDecimal("25"), price.amount
+    assert_equal "USD", price.currency
+    assert_equal Date.new(2026, 11, 1), price.purchase_date
+    assert_equal "PO-COMPARE", price.record.po_order
   end
 
   test "missing and irrelevant historical data remain unavailable" do
@@ -60,15 +64,15 @@ class SupplierComparisonPresenterTest < ActiveSupport::TestCase
                             unit_price: 1, price_unit: 1, currency: "USD", unit_of_measure: "EA",
                             status: :delivered, source_system: "SAP")
 
-    column = SupplierComparisonPresenter.new(@group, user: @buyer).columns.sole
+    presenter = SupplierComparisonPresenter.new(@group, user: @buyer)
+    column = presenter.columns.sole
 
     assert_nil column.location
-    assert_equal "To confirm", column.active_status
     assert_nil column.review_summary
     assert_empty column.homologation_summaries
     assert column.homologations_linkable?
     assert_nil column.purchase_summary
-    assert_nil column.historical_price
+    assert_empty presenter.price_benchmarks
   end
 
   test "uses authorized AI-cited purchases as relevant history without treating related material prices as exact" do
@@ -89,12 +93,13 @@ class SupplierComparisonPresenterTest < ActiveSupport::TestCase
     @group.group_suppliers.create!(supplier: supplier, source: :ai, ai_suggested: true,
                                    ai_reason: "Related purchasing evidence.", ai_run: ai_run)
 
-    column = SupplierComparisonPresenter.new(@group, user: @buyer).columns.sole
+    presenter = SupplierComparisonPresenter.new(@group, user: @buyer)
+    column = presenter.columns.sole
 
     assert_equal [cited_purchase], column.purchases
     assert_match(/1 relevant PO position/, column.purchase_summary)
-    assert_nil column.historical_price,
-               "a cited related-material purchase must not become an exact historical unit price"
+    assert_empty presenter.price_benchmarks,
+                 "a cited related-material purchase must not become an exact historical unit price"
   end
 
   test "counts verified unrated unverified and disputed observations separately" do
@@ -107,12 +112,14 @@ class SupplierComparisonPresenterTest < ActiveSupport::TestCase
     Review.create!(user: @buyer, supplier:, comment: "Unverified note", status: :unverified)
     Review.create!(user: @buyer, supplier:, comment: "Disputed note", status: :disputed)
 
-    summary = SupplierComparisonPresenter.new(@group, user: @buyer).columns.sole.review_summary
+    column = SupplierComparisonPresenter.new(@group, user: @buyer).columns.sole
+    summary = column.review_summary
 
     assert_match(%r{5.0/5 from 1 rated verified review}, summary)
     assert_match(/3 verified reviews total/, summary)
     assert_match(/1 unverified review/, summary)
     assert_match(/1 disputed review/, summary)
+    assert_equal 5, column.review_count
   end
 
   test "keeps the latest record for every homologation scope and distinguishes restricted access" do
@@ -131,13 +138,15 @@ class SupplierComparisonPresenterTest < ActiveSupport::TestCase
 
     base = User.create!(email: "comparison-restricted@example.test", password: "test-password")
     base.user_roles.create!(role: :base)
-    restricted = SupplierComparisonPresenter.new(@group, user: base).columns.sole
+    restricted_presenter = SupplierComparisonPresenter.new(@group, user: base)
+    restricted = restricted_presenter.columns.sole
     assert_not restricted.homologations_linkable?
     assert_empty restricted.homologation_summaries
     assert_not restricted.prices_visible?
+    assert_empty restricted_presenter.price_benchmarks
   end
 
-  test "uses a deterministic shared committed material benchmark without cross-material fallback" do
+  test "presents every exact benchmark with deterministic supplier prices and no cross-material fallback" do
     @project.items.create!(item_group: @group, description: "Control enclosure", erp_material: "MAT-OTHER",
                            quantity: 1, unit_of_measure: "EA")
     first = comparison_supplier("First", "ERP-FIRST")
@@ -154,12 +163,74 @@ class SupplierComparisonPresenterTest < ActiveSupport::TestCase
     presenter = SupplierComparisonPresenter.new(@group, user: @buyer)
     columns = presenter.columns.index_by(&:supplier)
 
-    assert_equal "MAT-CABLE", presenter.price_benchmark.erp_material
-    assert_equal BigDecimal("40"), columns.fetch(first).historical_price.amount
-    assert_equal "JPY", columns.fetch(first).historical_price.currency
-    assert_equal BigDecimal("35"), columns.fetch(second).historical_price.amount
-    assert_equal "USD", columns.fetch(second).historical_price.currency
-    assert_nil columns.fetch(other_only).historical_price
+    benchmark_identities = presenter.price_benchmarks.map do |benchmark|
+      [benchmark.erp_material, benchmark.unit_of_measure]
+    end
+    assert_equal [%w[MAT-CABLE M], %w[MAT-OTHER EA]], benchmark_identities
+    cable, enclosure = presenter.price_benchmarks
+    first_price = columns.fetch(first).historical_price_for(cable)
+    second_price = columns.fetch(second).historical_price_for(cable)
+    other_price = columns.fetch(other_only).historical_price_for(enclosure)
+
+    assert_equal BigDecimal("40"), first_price.amount
+    assert_equal "JPY", first_price.currency
+    assert_equal BigDecimal("35"), second_price.amount
+    assert_equal "USD", second_price.currency
+    assert_nil columns.fetch(other_only).historical_price_for(cable)
+    assert_equal BigDecimal("4"), other_price.amount
+    assert_equal 2, columns.fetch(first).historical_price_count(presenter.price_benchmarks)
+    assert_equal 1, columns.fetch(second).historical_price_count(presenter.price_benchmarks)
+    assert_equal 1, columns.fetch(other_only).historical_price_count(presenter.price_benchmarks)
+  end
+
+  test "single supplier history qualifies and latest exact eligible purchase wins" do
+    supplier = comparison_supplier("Only historical supplier", "ERP-ONLY")
+    old = purchase_for(supplier, "OLD", "MAT-CABLE", "M", :delivered, 4_800, "JPY", 2.months.ago.to_date)
+    latest_date = 1.month.ago.to_date
+    purchase_for(supplier, "LATEST-FIRST", "MAT-CABLE", "M", :purchased, 5_000, "JPY", latest_date)
+    latest = purchase_for(supplier, "LATEST-TIE", "MAT-CABLE", "M", :delivered, 5_100, "JPY", latest_date)
+    purchase_for(supplier, "DRAFT", "MAT-CABLE", "M", :draft, 9_999, "JPY", Date.current)
+    purchase_for(supplier, "WRONG-UOM", "MAT-CABLE", "EA", :delivered, 1, "JPY", Date.current)
+    purchase_for(supplier, "WRONG-MATERIAL", "MAT-OTHER", "M", :delivered, 1, "JPY", Date.current)
+    PurchaseHistory.create!(po_order: "NO-CURRENCY", po_position: "10",
+                            supplier_erp_vendor_id: supplier.erp_vendor_id, purchase_date: Date.current,
+                            erp_material: "MAT-CABLE", description: "Cable", quantity: 1,
+                            unit_price: 1, price_unit: 1, currency: nil, unit_of_measure: "M",
+                            status: :delivered, source_system: "SAP")
+    PurchaseHistory.create!(po_order: "NO-PRICE", po_position: "10",
+                            supplier_erp_vendor_id: supplier.erp_vendor_id, purchase_date: Date.current,
+                            erp_material: "MAT-CABLE", description: "Cable", quantity: 1,
+                            unit_price: nil, price_unit: 1, currency: "JPY", unit_of_measure: "M",
+                            status: :delivered, source_system: "SAP")
+
+    presenter = SupplierComparisonPresenter.new(@group, user: @buyer)
+    benchmark = presenter.price_benchmarks.sole
+    price = presenter.columns.sole.historical_price_for(benchmark)
+
+    assert_equal 1, benchmark.supplier_count
+    assert_equal latest, price.record
+    assert_not_equal old, price.record
+    assert_equal BigDecimal("5100"), price.amount
+    assert_equal "JPY", price.currency
+  end
+
+  test "deduplicates repeated material identities while preserving distinct units and non-catalog materials" do
+    @project.items.create!(item_group: @group, description: "Repeated cable", erp_material: "MAT-CABLE",
+                           quantity: 2, unit_of_measure: "M")
+    @project.items.create!(item_group: @group, description: "Cable kit", erp_material: "MAT-CABLE",
+                           quantity: 1, unit_of_measure: "EA")
+    @project.items.create!(item_group: @group, description: "Custom assembly", erp_material: nil,
+                           quantity: 1, unit_of_measure: "EA")
+    supplier = comparison_supplier("Multi-unit supplier", "ERP-MULTI-UNIT")
+    purchase_for(supplier, "METER", "MAT-CABLE", "M", :delivered, 10, "USD", Date.current)
+    purchase_for(supplier, "EACH", "MAT-CABLE", "EA", :delivered, 30, "USD", Date.current)
+
+    presenter = SupplierComparisonPresenter.new(@group, user: @buyer)
+
+    benchmark_identities = presenter.price_benchmarks.map do |benchmark|
+      [benchmark.erp_material, benchmark.unit_of_measure]
+    end
+    assert_equal [%w[MAT-CABLE M], %w[MAT-CABLE EA]], benchmark_identities
   end
 
   private
