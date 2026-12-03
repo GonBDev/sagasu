@@ -2,25 +2,55 @@
 <% currencies = Project.active_budget_currencies.map { |currency| ["#{currency.code} — #{currency.label}", currency.code] } %>
 <% current_currency = @project.budget_currency_in_database if editing %>
 <% currencies << ["#{current_currency} — current value", current_currency] if current_currency.present? && currencies.none? { |_, code| code == current_currency } %>
+<% smart_fill_activity_messages = [
+  "Analyzing your purchasing requirement...",
+  "Extracting project information...",
+  "Identifying ERP material codes...",
+  "Processing material specifications...",
+  "Preparing your project for review..."
+] %>
+<% smart_fill_data = if editing
+                       {}
+                     else
+                       {
+                         controller: "smart-fill ai-activity",
+                         ai_activity_messages_value: smart_fill_activity_messages.to_json,
+                         ai_activity_start_announcement_value: "Sagasu is preparing your project.",
+                         ai_activity_completion_announcement_value: "Project preparation finished.",
+                         ai_activity_interruption_announcement_value: "Project preparation stopped.",
+                         action: "smart-fill:activity-start->ai-activity#startDirect " \
+                                 "smart-fill:activity-finish->ai-activity#finishDirect " \
+                                 "smart-fill:activity-cancel->ai-activity#cancelDirect " \
+                                 "turbo:before-cache@document->smart-fill#beforeCache " \
+                                 "turbo:before-cache@document->ai-activity#beforeCache"
+                       }
+                     end %>
 
 <main id="main-content" class="container py-4 py-md-5">
   <div class="row justify-content-center">
     <div class="col-12 col-lg-9 col-xl-8">
       <div class="card bg-white rounded-4 shadow-sm">
-        <%= tag.div class: "card-body p-3 p-sm-4", data: { controller: ("smart-fill" unless editing) } do %>
+        <%= tag.div class: "card-body p-3 p-sm-4", data: smart_fill_data do %>
           <header class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
             <h1 class="h3 mb-0"><%= editing ? "Edit project information" : "New supply project" %></h1>
             <% unless editing %>
               <button type="button" class="btn btn-outline-ai" data-bs-toggle="collapse"
-                      data-bs-target="#smart-fill-panel" aria-expanded="false" aria-controls="smart-fill-panel">
+                      data-bs-target="#smart-fill-panel" data-smart-fill-target="toggle"
+                      aria-expanded="false" aria-controls="smart-fill-panel">
                 Smart Fill
               </button>
             <% end %>
           </header>
           <% unless editing %>
-            <div class="collapse" id="smart-fill-panel">
+            <div class="collapse" id="smart-fill-panel" data-smart-fill-target="panel">
               <%= form_with url: smart_fill_projects_path(format: :json), method: :post, local: true, class: "border-bottom pb-3 mb-4",
-                            data: { turbo: false, action: "submit->smart-fill#fill" } do |form| %>
+                            data: {
+                              turbo: false,
+                              smart_fill_target: "sourceForm",
+                              ai_activity_target: "form",
+                              sagasu_connect_receiver: true,
+                              action: "submit->smart-fill#fill sagasu-connect:submit->smart-fill#fill"
+                            } do |form| %>
                 <%= form.label :smart_fill_text, "Paste an email or request", class: "form-label" %>
                 <%= form.text_area :smart_fill_text, rows: 7, required: true, class: "form-control",
                                    maxlength: ProjectSmartFill::MAX_INPUT_LENGTH, aria: { describedby: "smart-fill-help" } %>
@@ -34,6 +64,18 @@
           <% end %>
 
           <%= simple_form_for @project, html: { data: { smart_fill_target: ("projectForm" unless editing) } } do |f| %>
+            <% unless editing %>
+              <%= render "projects/ai_activity_notification",
+                         activity_messages: smart_fill_activity_messages,
+                         title: "Sagasu is preparing your project",
+                         description: "Transforming your purchasing requirement into a structured supply project.",
+                         progress_label: "Project preparation in progress" %>
+              <div class="alert mb-3" role="status" aria-live="polite" hidden
+                   data-smart-fill-target="result">
+                <strong class="d-block" data-smart-fill-target="resultTitle"></strong>
+                <span data-smart-fill-target="resultMessage"></span>
+              </div>
+            <% end %>
             <%= f.input :title, as: :string %>
             <%= f.input :erp_rfq, label: "ERP reference", as: :string %>
             <%= f.input :scope %>
@@ -58,7 +100,8 @@
             <% end %>
 
             <div class="d-flex flex-wrap gap-2 border-top pt-3 mt-4">
-              <%= f.button :submit, editing ? "Save changes" : "Save draft", class: "btn btn-primary" %>
+              <%= f.button :submit, editing ? "Save changes" : "Save draft", class: "btn btn-primary",
+                           data: { smart_fill_target: ("save" unless editing) } %>
               <% if editing %>
                 <%= link_to "Cancel", project_path(@project), class: "btn btn-outline-secondary" %>
               <% end %>

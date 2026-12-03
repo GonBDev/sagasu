@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sagasu Connect</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup__header">
+        <img src="icons/icon-48.png" width="42" height="42" alt="">
+        <div>
+          <h1>Sagasu Connect</h1>
+          <p>Your purchasing assistant.</p>
+        </div>
+      </header>
+
+      <section class="current-page" aria-labelledby="current-page-title">
+        <p class="eyebrow">Current webpage</p>
+        <h2 id="current-page-title">Checking active page…</h2>
+        <div class="current-page__meta">
+          <span id="current-hostname"></span>
+          <span aria-hidden="true">·</span>
+          <span id="destination-indicator">Development</span>
+        </div>
+      </section>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div id="critical-warning" class="critical-warning" role="alert" hidden></div>
+
+      <button id="capture-open-button" class="button button--primary" type="button" disabled>
+        Capture &amp; open in Sagasu
+      </button>
+
+      <details id="advanced-settings" class="advanced">
+        <summary>Capture details &amp; settings</summary>
+        <div class="advanced__content">
+          <section id="capture-details" class="capture-details" aria-labelledby="capture-details-title" hidden>
+            <h2 id="capture-details-title">Latest capture</h2>
+            <dl class="statistics">
+              <div><dt>Tables</dt><dd id="table-count">0</dd></div>
+              <div><dt>Data rows</dt><dd id="row-count">0</dd></div>
+              <div class="statistics__wide"><dt>Smart Fill</dt><dd id="character-count"></dd></div>
+            </dl>
+            <p id="compatibility-message" class="compatibility"></p>
+            <dl class="capture-metadata">
+              <div><dt>Captured</dt><dd id="capture-timestamp"></dd></div>
+              <div><dt>Source</dt><dd id="capture-source"></dd></div>
+            </dl>
+            <details class="preview">
+              <summary>Review captured content</summary>
+              <pre id="capture-preview"></pre>
+            </details>
+          </section>
+
+          <div class="capture-actions">
+            <button id="capture-only-button" class="button button--secondary" type="button" disabled>
+              Capture for review
+            </button>
+            <button id="clear-button" class="button button--quiet" type="button" disabled>Clear capture</button>
+          </div>
+
+          <section class="destination" aria-labelledby="destination-title">
+            <h2 id="destination-title">Sagasu destination</h2>
+            <label for="environment">Environment</label>
+            <select id="environment">
+              <option value="development">Development · localhost</option>
+              <option value="production">Production · Heroku</option>
+            </select>
+            <button id="open-sagasu-button" class="button button--quiet" type="button">
+              Open Sagasu without transfer
+            </button>
+            <p>Manual fallback only. Copy the preview and use the existing Smart Fill form.</p>
+          </section>
+        </div>
+      </details>
+    </main>
+
+    <script src="capture-utils.js"></script>
+    <script src="transfer-utils.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
