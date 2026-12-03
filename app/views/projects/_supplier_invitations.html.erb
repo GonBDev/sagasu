@@ -1,6 +1,21 @@
 <section class="card bg-white rounded-4 mt-3" aria-labelledby="supplier-invitations-title">
-  <div class="card-body p-3 p-md-4">
-    <h2 id="supplier-invitations-title" class="h4">Invite suppliers</h2>
+  <header class="approval-workspace__section-header card-body p-3 p-md-4">
+    <h2 id="supplier-invitations-title" class="h4 mb-0">
+      <button type="button" class="approval-workspace__section-toggle"
+              aria-expanded="<%= expanded %>" aria-controls="supplier-invitations-panel"
+              data-disclosure-target="button" data-disclosure-key="supplier-invitations"
+              data-disclosure-default-expanded="<%= expanded %>"
+              data-action="disclosure#toggle" data-disclosure-key-param="supplier-invitations">
+        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        <span>Invite suppliers</span>
+      </button>
+    </h2>
+  </header>
+
+  <%= tag.div id: "supplier-invitations-panel", class: "card-body px-3 px-md-4 pt-0 pb-3 pb-md-4",
+              hidden: !expanded,
+              data: { disclosure_target: "panel", disclosure_key: "supplier-invitations",
+                      disclosure_default_expanded: expanded } do %>
     <p class="text-body-secondary">
       Review drafts for approved version <%= version.version_number %>, then send them from your email app or Gmail.
     </p>
@@ -10,8 +25,8 @@
     <% elsif invitations.empty? %>
       <p class="mb-0">The approved version has no selected suppliers.</p>
     <% else %>
-      <% invitations.each do |invitation| %>
-        <details class="border rounded-3 p-3 mb-2">
+      <% invitations.each_with_index do |invitation, index| %>
+        <details id="supplier-invitation-draft-<%= index + 1 %>" class="border rounded-3 p-3 mb-2">
           <summary class="fw-semibold text-break"><%= invitation.supplier_name %></summary>
           <% if invitation.unavailable_reason %>
             <p class="text-body-secondary mt-2 mb-0"><%= invitation.unavailable_reason %></p>
@@ -35,5 +50,5 @@
         </details>
       <% end %>
     <% end %>
-  </div>
+  <% end %>
 </section>

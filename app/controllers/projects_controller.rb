@@ -142,7 +142,11 @@ class ProjectsController < ApplicationController
     end
 
     if saved
-      redirect_to bidder_list_approval_project_path(@project, anchor: "approval-supplier-#{@approval_comment.supplier_id}"),
+      redirect_options = { anchor: "approval-supplier-#{@approval_comment.supplier_id}" }
+      if ActiveModel::Type::Boolean.new.cast(params[:supplier_details_expanded])
+        redirect_options[:open_supplier_id] = @approval_comment.supplier_id
+      end
+      redirect_to bidder_list_approval_project_path(@project, **redirect_options),
                   notice: "Comment added.", status: :see_other
     else
       @items = @project.items.order(:id)
@@ -267,6 +271,7 @@ class ProjectsController < ApplicationController
     can_submit = policy(@project).submit_approval?
     draft_snapshot = BidderListSnapshot.for_project(@project) if can_submit
     load_approval_supplier_cards(draft_snapshot)
+    load_open_approval_supplier
     load_supplier_invitations if policy(@project).prepare_supplier_invitations?
 
     return unless can_submit
@@ -274,6 +279,7 @@ class ProjectsController < ApplicationController
     @submission_version = latest_saved_version
     @submission_outdated = @submission_version && @submission_version.snapshot != draft_snapshot
     @eligible_approvers = eligible_approvers.order(:name, :email)
+    @reporting_approver = @eligible_approvers.find { |approver| approver.id == current_user.reports_to_id }
   end
 
   def load_approval_supplier_cards(draft_snapshot)
@@ -298,6 +304,11 @@ class ProjectsController < ApplicationController
                                                 .or(general_reviews.where.not(project_id: @project.id))
                                                 .includes(user: { avatar_attachment: :blob })
                                                 .order(created_at: :desc, id: :desc).group_by(&:supplier_id)
+  end
+
+  def load_open_approval_supplier
+    requested_id = Integer(params[:open_supplier_id], exception: false)
+    @open_approval_supplier_id = requested_id if @approval_suppliers.key?(requested_id)
   end
 
   def approval_comment_supplier_id

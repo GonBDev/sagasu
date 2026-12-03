@@ -18,14 +18,16 @@
         <% end %>
         <% if review_state.decided_at %>
           <p class="small text-body-secondary mt-3 mb-1">Decided <%= l(review_state.decided_at, format: :short) %></p>
-          <p class="mb-0 text-break"><strong>Decision comment:</strong> <%= review_state.comment %></p>
+          <% if review_state.comment.present? %>
+            <p class="mb-0 text-break"><strong>Decision comment:</strong> <%= review_state.comment %></p>
+          <% end %>
         <% end %>
 
         <% if policy(review_state).decide? %>
           <%= form_with url: decide_approval_path(review_state), method: :patch, class: "border-top pt-3 mt-3" do |form| %>
             <div class="mb-3">
-              <%= form.label :comment, "Decision comment", class: "form-label" %>
-              <%= form.text_area :comment, required: true, rows: 3, class: "form-control" %>
+              <%= form.label :comment, "Decision comment (required only when returning)", class: "form-label" %>
+              <%= form.text_area :comment, rows: 3, class: "form-control" %>
             </div>
             <div class="d-flex flex-wrap gap-2">
               <%= form.button "Approve", name: "decision", value: "approved", class: "btn btn-primary" %>
@@ -46,16 +48,23 @@
         <p class="mb-0">No eligible approvers are available for this project.</p>
       <% elsif !review_state&.pending? %>
         <%= form_with url: submit_bidder_list_approval_project_path(project), method: :post,
-                      class: "approval-workspace__submit d-flex align-items-center gap-2 mb-3" do |form| %>
+                      class: "approval-workspace__submit mb-3" do |form| %>
           <%= form.hidden_field :bidder_list_version_id, value: submission_version.id %>
-          <div class="flex-grow-1 overflow-hidden">
+          <% if reporting_approver %>
+            <%= form.hidden_field :approver_id, value: reporting_approver.id %>
+            <p class="mb-0 text-break">
+              <span class="text-body-secondary">To:</span>
+              <strong><%= account_name_with_title(reporting_approver) %></strong>
+            </p>
+          <% else %>
             <%= form.label :approver_id, "Choose an approver", class: "visually-hidden" %>
-            <%= form.collection_select :approver_id, eligible_approvers, :id, ->(user) { user.name.presence || user.email },
+            <%= form.collection_select :approver_id, eligible_approvers, :id, ->(user) { account_name_with_title(user) },
                                        { prompt: "Choose an approver" }, { class: "form-select", required: true } %>
-          </div>
-          <%= form.button class: "btn btn-primary approval-workspace__action", title: "Submit for approval",
-                          aria: { label: "Submit for approval" }, data: { turbo_submits_with: "…" } do %>
-            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+          <% end %>
+          <%= form.button class: "btn btn-primary btn-lg w-100 mt-3",
+                          data: { turbo_submits_with: "Sending…" } do %>
+            <i class="fa-solid fa-paper-plane me-2" aria-hidden="true"></i>
+            Send for approval
           <% end %>
         <% end %>
       <% end %>

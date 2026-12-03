@@ -49,7 +49,8 @@ end # Finish the cross-owner write test.
 
     get projects_path, params: { q: "warehouse", status: "draft" }
     assert_response :success
-    assert_select "article h2 a", text: @project.title
+    assert_select "article h2 a[href=?]", bidder_list_suppliers_project_path(@project), text: @project.title
+    assert_select ".dashboard-project-card__action[href=?]", bidder_list_suppliers_project_path(@project)
     assert_select ".dashboard-workflow .is-complete", minimum: 2
     assert_select "article h2 a", text: approved.title, count: 0
     assert_select "nav[aria-label='Filter projects by status'] a[href=?] span",
@@ -101,10 +102,62 @@ end # Finish the cross-owner write test.
 
     get bidder_list_approval_project_path(@project)
     assert_response :success
+    buyer_stream = Turbo::StreamsChannel.signed_stream_name([@project, :approval_workspace, owner])
+    assert_select "turbo-cable-stream-source[signed-stream-name=?]", buyer_stream, count: 0
     assert_select "aside[aria-labelledby='bidder-list-summary-title']" do
       assert_select "p", text: "Version 1"
       assert_select "dd", text: "2 groups"
     end
+  end
+
+  test "approval submission uses the reporting approver or labelled eligible choices" do
+    owner = @project.user
+    owner.user_roles.create!(role: :buyer)
+    reviewer = User.create!(email: "submission-reviewer@example.test", password: "test-password",
+                            name: "Doug Wagon", title: "Procurement Manager")
+    reviewer.user_roles.create!(role: :approver)
+    supplier = Supplier.create!(name: "Submission supplier", active: true)
+    GroupSupplier.create!(item_group: @group, supplier: supplier, source: :search, selected: true)
+    version = @project.bidder_list_versions.create!(created_by: owner, version_number: 1,
+                                                    snapshot: BidderListSnapshot.for_project(@project))
+    sign_in owner
+
+    get bidder_list_approval_project_path(@project)
+    assert_response :success
+    assert_select "form[action=?]", submit_bidder_list_approval_project_path(@project) do
+      assert_select "select[name='approver_id'][required]" do
+        assert_select "option[value=?]", reviewer.id.to_s, text: "Doug Wagon - Procurement Manager"
+      end
+      assert_select "button.btn.btn-primary.btn-lg.w-100", text: /Send for approval/
+    end
+
+    ineligible_manager = User.create!(email: "ineligible-manager@example.test", password: "test-password")
+    owner.update!(reports_to: ineligible_manager)
+    get bidder_list_approval_project_path(@project)
+    assert_select "select[name='approver_id'][required]"
+    assert_select "input[type='hidden'][name='approver_id'][value=?]", reviewer.id.to_s, count: 0
+    assert_no_difference "Approval.count" do
+      post submit_bidder_list_approval_project_path(@project),
+           params: { bidder_list_version_id: version.id, approver_id: ineligible_manager.id }
+    end
+    assert_redirected_to bidder_list_approval_project_path(@project)
+    assert_equal "Choose a user with the Approver grant.", flash[:alert]
+
+    owner.update!(reports_to: reviewer)
+    get bidder_list_approval_project_path(@project)
+    assert_select "form[action=?]", submit_bidder_list_approval_project_path(@project) do
+      assert_select "select[name='approver_id']", count: 0
+      assert_select "input[type='hidden'][name='approver_id'][value=?]", reviewer.id.to_s
+      assert_select "p", text: /To:\s*Doug Wagon - Procurement Manager/
+      assert_select "button.btn.btn-primary.btn-lg.w-100 .fa-paper-plane"
+      assert_select "button.btn.btn-primary.btn-lg.w-100", text: /Send for approval/
+    end
+
+    assert_difference "Approval.count", 1 do
+      post submit_bidder_list_approval_project_path(@project),
+           params: { bidder_list_version_id: version.id, approver_id: reviewer.id }
+    end
+    assert_equal reviewer, @project.approvals.order(:id).last.approver
   end
 
   test "buyer can create the first group from the manage groups card" do
@@ -136,19 +189,46 @@ end # Finish the cross-owner write test.
     version = @project.bidder_list_versions.create!(created_by: owner, version_number: 1, snapshot: snapshot)
 
     sign_in owner
+    get bidder_list_approval_project_path(@project)
+    assert_response :success
+    assert_select "button[data-disclosure-key='review-and-comments'][aria-expanded='true']"
+    assert_select "#review-and-comments-panel:not([hidden])"
+    assert_select ".approval-workspace__section-count", text: "1 supplier"
+    assert_select "button[data-disclosure-key='supplier-#{supplier.id}'][aria-expanded='false']"
+    assert_select "#approval-supplier-details-#{supplier.id}[hidden]"
+    assert_select "#approval-supplier-details-#{supplier.id} #approval-comment-#{supplier.id}", count: 0
+    assert_select "#approval-supplier-#{supplier.id} > .card-body > #approval-comment-#{supplier.id}.collapse"
+    assert_select "#approval-supplier-#{supplier.id} header" do
+      assert_select "a[href=?]", supplier_path(supplier), text: supplier.name
+      assert_select "p", text: "1 group"
+      assert_select "button[aria-label=?]", "Add comment for #{supplier.name}"
+      removal_path = remove_bidder_list_approval_supplier_project_path(@project, supplier_id: supplier.id)
+      assert_select "form[action=?]", removal_path
+    end
+
     assert_difference "Review.count", 1 do
       post path, params: { comment: "Confirm cable availability.", ai_usable: true, user_id: @reader.id }
     end
     assert_redirected_to bidder_list_approval_project_path(@project, anchor: "approval-supplier-#{supplier.id}")
+    follow_redirect!
+    assert_select "button[data-disclosure-key='supplier-#{supplier.id}'][aria-expanded='false']"
+    assert_select "#approval-supplier-details-#{supplier.id}[hidden]"
     comment = @project.reviews.find_by!(supplier: supplier)
     assert_equal owner, comment.user
     assert comment.visibility_project?
     assert_not comment.ai_usable?
     assert_equal version, comment.bidder_list_version
 
-    post path, params: { comment: " " }
+    post path, params: { comment: " ", supplier_details_expanded: "false" }
     assert_response :unprocessable_content
+    assert_select "button[data-disclosure-key='supplier-#{supplier.id}'][aria-expanded='false']"
+    assert_select "#approval-supplier-details-#{supplier.id}[hidden]"
     assert_select "#approval-comment-#{supplier.id}.show .invalid-feedback", text: "Comment can't be blank"
+
+    post path, params: { comment: "Expanded-state note.", supplier_details_expanded: "true" }
+    assert_redirected_to bidder_list_approval_project_path(
+      @project, open_supplier_id: supplier.id, anchor: "approval-supplier-#{supplier.id}"
+    )
 
     other_project = owner.projects.create!(title: "Other project")
     other_project.reviews.create!(supplier: supplier, user: owner, visibility: :project, comment: "Different RFQ note")
@@ -157,6 +237,11 @@ end # Finish the cross-owner write test.
 
     sign_in @reader
     get bidder_list_approval_project_path(@project)
+    assert_select "button[data-disclosure-key='review-and-comments'][aria-expanded='true']"
+    assert_select "button[data-disclosure-key='supplier-#{supplier.id}'][aria-expanded='false']"
+    assert_select "#approval-supplier-details-#{supplier.id} .approval-workspace__project-comments", count: 0
+    assert_select "#approval-supplier-#{supplier.id} > .card-body > .approval-workspace__project-comments",
+                  text: /Confirm cable availability\./
     assert_select "#approval-supplier-#{supplier.id} p", text: "Confirm cable availability."
     assert_select "#approval-supplier-#{supplier.id} dd", text: "Stocks industrial cable."
     assert_no_match "Different RFQ note", response.body
@@ -174,6 +259,44 @@ end # Finish the cross-owner write test.
       post path, params: { comment: "Unassigned comment" }
     end
     assert_redirected_to root_path
+  end
+
+  test "approval disclosures follow workflow defaults and approved invitations stay available" do
+    owner = @project.user
+    owner.user_roles.create!(role: :buyer)
+    @reader.user_roles.create!(role: :approver)
+    @item.update!(item_group: @group)
+    supplier = Supplier.create!(name: "Invitation supplier", active: true,
+                                primary_email: "invitation-supplier@example.test")
+    GroupSupplier.create!(item_group: @group, supplier: supplier, source: :search, selected: true)
+    version = @project.bidder_list_versions.create!(created_by: owner, version_number: 1,
+                                                    snapshot: BidderListSnapshot.for_project(@project))
+    sign_in owner
+
+    @project.returned!
+    unrelated_supplier = Supplier.create!(name: "Unrelated supplier", active: true)
+    get bidder_list_approval_project_path(@project), params: { open_supplier_id: unrelated_supplier.id }
+    assert_response :success
+    assert_select "button[data-disclosure-key='review-and-comments'][aria-expanded='true']"
+    assert_select "#review-and-comments-panel:not([hidden])"
+    assert_select "button[data-disclosure-key='supplier-#{supplier.id}'][aria-expanded='false']"
+
+    approval = @project.approvals.create!(approver: @reader, bidder_list_version: version)
+    approval.approved!
+    @project.approved!
+    get bidder_list_approval_project_path(@project)
+    assert_response :success
+    buyer_stream = Turbo::StreamsChannel.signed_stream_name([@project, :approval_workspace, owner])
+    assert_select "turbo-cable-stream-source[signed-stream-name=?]", buyer_stream
+    assert_select "meta[name='turbo-refresh-method'][content='morph']"
+    assert_select "meta[name='turbo-refresh-scroll'][content='preserve']"
+    assert_select "[data-controller='disclosure'][data-disclosure-state-value='approved']"
+    assert_select "button[data-disclosure-key='review-and-comments'][aria-expanded='false']"
+    assert_select "#review-and-comments-panel[hidden]"
+    assert_select "button[data-disclosure-key='supplier-#{supplier.id}'][aria-expanded='false']"
+    assert_select "button[data-disclosure-key='supplier-invitations'][aria-expanded='true']"
+    assert_select "#supplier-invitations-panel:not([hidden])", text: /approved version 1/
+    assert_select "details[id^='supplier-invitation-draft-']:not([open])", count: 1
   end
 
   test "saved bidder list version shows only its own project comments" do

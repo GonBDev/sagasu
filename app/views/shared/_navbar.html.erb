@@ -45,6 +45,7 @@
 
       <div class="sagasu-nav-actions">
         <% if user_signed_in? %>
+          <%= turbo_stream_from current_user, :message_notifications %>
           <% if policy(Project).new? %>
             <%= link_to new_project_path, class: "btn btn-primary gap-2 fw-semibold" do %>
               <i class="fas fa-plus" aria-hidden="true"></i> New project
@@ -53,6 +54,8 @@
           <%= link_to messages_path, class: "btn sagasu-nav-messages", title: "Messages",
                       aria: { label: "Messages", current: ("page" if controller_name == "chats") } do %>
             <i class="fa-regular fa-comments" aria-hidden="true"></i>
+            <%= render "shared/navbar_message_notification",
+                       unread_count: Message.unread_for(current_user).count %>
           <% end %>
           <% account_name = current_user.name.to_s.squish.presence %>
           <div class="dropdown sagasu-nav-account-group">

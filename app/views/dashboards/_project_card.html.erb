@@ -6,21 +6,21 @@
             ["suppliers", "Suppliers", "fa-users"], ["approval", "Review", "fa-clipboard-check"]] %>
 <% next_step = steps.find { |key, _label, _icon| !progress.fetch(key.to_sym) }&.first || "approval" %>
 <% can_continue = policy(project).update? %>
+<% paths = {
+  "materials" => bidder_list_materials_project_path(project),
+  "groups" => bidder_list_groups_project_path(project),
+  "suppliers" => bidder_list_suppliers_project_path(project),
+  "approval" => bidder_list_approval_project_path(project)
+} %>
 <% action_label, action_path = if project.pending_approval?
   ["View approval", bidder_list_approval_project_path(project)]
 elsif project.approved?
   ["View approved project", bidder_list_approval_project_path(project)]
 elsif project.returned?
-  [can_continue ? "Review feedback" : "View project", can_continue ? bidder_list_approval_project_path(project) : project_path(project)]
+  [can_continue ? "Review feedback" : "View project", bidder_list_approval_project_path(project)]
 elsif !can_continue
-  ["View project", project_path(project)]
+  ["View project", paths.fetch(next_step)]
 else
-  paths = {
-    "materials" => bidder_list_materials_project_path(project),
-    "groups" => bidder_list_groups_project_path(project),
-    "suppliers" => bidder_list_suppliers_project_path(project),
-    "approval" => bidder_list_approval_project_path(project)
-  }
   ["Continue", paths.fetch(next_step)]
 end %>
 <% heading_level = local_assigns.fetch(:heading_level, 3) %>
@@ -30,7 +30,7 @@ end %>
     <span><%= project.erp_rfq.presence || "No ERP reference" %></span>
     <span class="dashboard-project-status dashboard-project-status--<%= project.status %>"><%= status_labels.fetch(project.status) %></span>
   </div>
-  <%= content_tag(:"h#{heading_level}") do %><%= link_to project.title, project_path(project) %><% end %>
+  <%= content_tag(:"h#{heading_level}") do %><%= link_to project.title, action_path %><% end %>
   <p class="dashboard-project-card__client"><%= [project.client_name.presence, project.client_area.presence].compact.join(" · ").presence || "Client information not provided" %></p>
   <dl class="dashboard-project-card__metrics">
     <div><dt><i class="fas fa-cube" aria-hidden="true"></i> Materials</dt><dd><%= material_count %></dd></div>

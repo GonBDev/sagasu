@@ -70,6 +70,7 @@ class DashboardsControllerTest < ActionDispatch::IntegrationTest
 
     assert_select ".dashboard-project-card", count: 1 do
       assert_select ".dashboard-workflow .is-current", text: /Materials/
+      assert_select "h3 a[href=?]", bidder_list_materials_project_path(project), text: project.title
       assert_select "a[href=?]", bidder_list_materials_project_path(project), text: /Continue/
     end
     assert_select ".dashboard-bot[href=?]", messages_path, text: /Sagasu Bot/

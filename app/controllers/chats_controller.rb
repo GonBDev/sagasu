@@ -23,8 +23,9 @@ class ChatsController < ApplicationController
     @messages = @chat.messages.includes(:sender, task: :actionable).order(:created_at, :id).to_a
     incoming_ids = @messages.reject { |message| message.sender_id == current_user.id }.map(&:id)
 
-    @chat.messages.where(id: incoming_ids, read_at: nil).update_all(read_at: Time.current)
+    marked_read = @chat.messages.where(id: incoming_ids, read_at: nil).update_all(read_at: Time.current)
     @unread_counts.delete(@chat.id)
+    Message.broadcast_unread_count_to(current_user) if marked_read.positive?
   end
 
   def create
@@ -50,7 +51,6 @@ class ChatsController < ApplicationController
   def load_inbox
     @chats = Chat.for_user(current_user).where.not(participant_one: current_user, participant_two: current_user)
                  .includes(:participant_one, :participant_two, messages: :sender).order(updated_at: :desc, id: :desc)
-    @unread_counts = Message.where(chat_id: Chat.for_user(current_user).select(:id), read_at: nil)
-                            .where.not(sender: current_user).group(:chat_id).count
+    @unread_counts = Message.unread_for(current_user).group(:chat_id).count
   end
 end

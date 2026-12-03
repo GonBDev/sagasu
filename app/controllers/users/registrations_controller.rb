@@ -1,5 +1,6 @@
 class Users::RegistrationsController < Devise::RegistrationsController
   before_action :permit_profile_fields, only: :update
+  before_action :load_reporting_options, only: %i[edit update]
 
   def destroy # Handle both successful and blocked account deletion.
     unless resource.destroy # Keep the current session when the model blocks deletion.
@@ -15,7 +16,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
   protected
 
   def permit_profile_fields
-    devise_parameter_sanitizer.permit(:account_update, keys: %i[name avatar])
+    devise_parameter_sanitizer.permit(:account_update, keys: %i[name avatar title reports_to_id])
   end
 
   def account_update_params
@@ -27,7 +28,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   def update_resource(resource, attributes)
     if params[:account_section] == "profile"
-      return resource.update_without_password(attributes.slice(:avatar, :name, :email))
+      return resource.update_without_password(attributes.slice(:avatar, :name, :email, :title, :reports_to_id))
     end
 
     super
@@ -37,4 +38,8 @@ class Users::RegistrationsController < Devise::RegistrationsController
     super # Build the new user from permitted signup attributes.
     resource.user_roles.build(role: :base) # Save the BASE grant together with the new user.
   end # Finish preparing the signup account.
+
+  def load_reporting_options
+    @reporting_options = User.where.not(id: current_user.id).order(:name, :email)
+  end
 end
