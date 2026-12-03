@@ -170,27 +170,46 @@
                     <span class="visually-hidden">(opens in a new tab)</span>
                   <% end %>
                   <% if can_edit %>
-                    <div class="supplier-comparison__column-actions">
-                      <% unless column.entry.selected? %>
-                        <%= button_to promote_comparison_supplier_project_item_group_path(
+                    <div class="supplier-comparison__column-actions" aria-label="Decision controls for <%= column.supplier.name %>">
+                      <%= button_to promote_comparison_supplier_project_item_group_path(
+                                      project, item_group, group_supplier_id: column.entry.id
+                                    ), method: :patch,
+                                    class: class_names("supplier-comparison__decision-button",
+                                                       "supplier-comparison__decision-button--selected": column.entry.selected?),
+                                    title: "Add to bidder list",
+                                    aria: { label: "Add #{column.supplier.name} to the bidder list" } do %>
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                      <% end %>
+                      <% if column.entry.ai_suggested? %>
+                        <%= button_to decline_comparison_supplier_project_item_group_path(
                                         project, item_group, group_supplier_id: column.entry.id
-                                      ), method: :patch, class: "btn btn-sm btn-primary" do %>
-                          <i class="fas fa-plus" aria-hidden="true"></i> Add to list
+                                      ), method: :patch,
+                                      class: class_names("supplier-comparison__decision-button",
+                                                         "supplier-comparison__decision-button--declined": column.entry.visible_declined?),
+                                      title: "Decline supplier",
+                                      aria: { label: "Decline #{column.supplier.name}" } do %>
+                          <i class="fas fa-minus" aria-hidden="true"></i>
                         <% end %>
                       <% end %>
                       <% confirm_message = if column.entry.selected?
                                              "Remove #{column.supplier.name} from this comparison and the draft bidder list?"
-                                           elsif column.entry.ai_suggested?
-                                             "Decline #{column.supplier.name} and remove it from the active comparison?"
                                            else
                                              "Remove #{column.supplier.name} from this comparison?"
                                            end %>
                       <%= button_to remove_comparison_supplier_project_item_group_path(
                                       project, item_group, group_supplier_id: column.entry.id
-                                    ), method: :delete, class: "btn btn-sm btn-link",
+                                    ), method: :delete,
+                                    class: "supplier-comparison__decision-button supplier-comparison__decision-button--remove",
+                                    title: "Remove from comparison",
+                                    aria: { label: "Remove #{column.supplier.name} from the comparison" },
                                     form: { data: { turbo_confirm: confirm_message } } do %>
-                        <i class="fas fa-xmark" aria-hidden="true"></i> Remove
+                        <i class="fas fa-trash-can" aria-hidden="true"></i>
                       <% end %>
+                      <%= button_to "Reset", reset_comparison_supplier_project_item_group_path(
+                                              project, item_group, group_supplier_id: column.entry.id
+                                            ), method: :patch, class: "supplier-comparison__reset-button",
+                                            title: "Reset decision",
+                                            aria: { label: "Reset #{column.supplier.name} as a comparison candidate" } %>
                     </div>
                   <% end %>
                 </th>
@@ -201,7 +220,13 @@
             <tr>
               <th scope="row">Bidder-list status</th>
               <% comparison.columns.each do |column| %>
-                <td class="<%= comparison_column_classes(column) %>"><span class="comparison-status <%= 'comparison-status--selected' if column.entry.selected? %>"><%= column.bidder_list_status %></span></td>
+                <td class="<%= comparison_column_classes(column) %>">
+                  <span class="<%= class_names('comparison-status',
+                                                'comparison-status--selected': column.entry.selected?,
+                                                'comparison-status--declined': column.entry.visible_declined?) %>">
+                    <%= column.bidder_list_status %>
+                  </span>
+                </td>
               <% end %>
             </tr>
             <tr>

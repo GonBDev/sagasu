@@ -57,6 +57,10 @@ Rails.application.routes.draw do
         post :add_comparison_supplier, to: "supplier_comparisons#add"
         patch "comparison_suppliers/:group_supplier_id", to: "supplier_comparisons#promote",
               as: :promote_comparison_supplier
+        patch "comparison_suppliers/:group_supplier_id/decline", to: "supplier_comparisons#decline",
+              as: :decline_comparison_supplier
+        patch "comparison_suppliers/:group_supplier_id/reset", to: "supplier_comparisons#reset",
+              as: :reset_comparison_supplier
         delete "comparison_suppliers/:group_supplier_id", to: "supplier_comparisons#remove",
                as: :remove_comparison_supplier
       end

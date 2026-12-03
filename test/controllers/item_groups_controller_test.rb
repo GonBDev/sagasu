@@ -345,6 +345,38 @@ class ItemGroupsControllerTest < ActionDispatch::IntegrationTest
     assert_not selection.ai_suggested?
   end
 
+  test "AI regeneration preserves selected declined hidden and neutral buyer decisions" do
+    group = @project.item_groups.create!(title: "Electrical suppliers")
+    @first.update!(item_group: group)
+    suppliers = %w[Selected Declined Hidden Neutral].map do |state|
+      Supplier.create!(name: "#{state} electrical supplier", active: true)
+    end
+    selected = group.group_suppliers.create!(supplier: suppliers[0], source: :search, selected: true)
+    declined = group.group_suppliers.create!(supplier: suppliers[1], source: :ai, ai_suggested: true,
+                                             feedback_reason: GroupSupplier::BUYER_DECLINE_FEEDBACK)
+    hidden = group.group_suppliers.create!(supplier: suppliers[2], source: :ai, ai_suggested: true,
+                                           feedback_reason: GroupSupplier::COMPARISON_DECLINE_FEEDBACK)
+    neutral = group.group_suppliers.create!(supplier: suppliers[3], source: :search)
+    suggestions = suppliers.map { |supplier| supplier_suggestion(supplier) }
+
+    with_supplier_ai_factory(-> { fixed_supplier_chat(suggestions) }) do
+      post suggest_suppliers_project_item_group_path(@project, group)
+    end
+
+    assert_redirected_to bidder_list_suppliers_project_path(@project)
+    assert selected.reload.selected?
+    assert_nil selected.feedback_reason
+    assert selected.search?
+    assert declined.reload.visible_declined?
+    assert_equal GroupSupplier::BUYER_DECLINE_FEEDBACK, declined.feedback_reason
+    assert hidden.reload.declined?
+    assert_equal GroupSupplier::COMPARISON_DECLINE_FEEDBACK, hidden.feedback_reason
+    assert_not neutral.reload.selected?
+    assert_nil neutral.feedback_reason
+    assert neutral.search?
+    assert [selected, declined, hidden, neutral].all?(&:ai_suggested?)
+  end
+
   private
 
   def supplier_suggestion(supplier)
@@ -369,6 +401,15 @@ class ItemGroupsControllerTest < ActionDispatch::IntegrationTest
       suggestions = yield(group_title, attempts[group_title])
       Struct.new(:content).new({ "suggestions" => suggestions })
     end
+    chat
+  end
+
+  def fixed_supplier_chat(suggestions)
+    chat = Object.new
+    chat.define_singleton_method(:model) { Struct.new(:id).new("test-model") }
+    chat.define_singleton_method(:with_instructions) { |_instructions| self }
+    chat.define_singleton_method(:with_schema) { |_schema| self }
+    chat.define_singleton_method(:ask) { |_payload| Struct.new(:content).new({ "suggestions" => suggestions }) }
     chat
   end
 

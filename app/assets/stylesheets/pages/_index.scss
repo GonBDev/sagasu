@@ -1201,8 +1201,9 @@
   &__table th:last-child, &__table td:last-child { border-right: 0; }
   &__table tbody tr:last-child th, &__table tbody tr:last-child td { border-bottom: 0; }
   &__table thead th { position: sticky; top: 0; z-index: 3; padding-top: 1rem; padding-bottom: 1rem; background: $white; box-shadow: 0 1px 0 $border-subtle; }
-  &__table &__column--selected { background: $pacific-soft; }
-  &__table thead &__column--selected { background: $pacific-soft; }
+  &__table &__column--selected, &__table thead &__column--selected { background: $green-soft; }
+  &__table &__column--declined, &__table thead &__column--declined { background: $red-soft; }
+  &__table &__column--neutral, &__table thead &__column--neutral { background: $white; }
   &__table thead th > a { color: $blue-slate; font-size: .9rem; font-weight: 800; }
   &__table tr > :first-child { position: sticky; left: 0; z-index: 1; width: 11rem; min-width: 11rem; color: $ink; background: $canvas; font-weight: 800; }
   &__table thead tr > :first-child { z-index: 4; background: $white; }
@@ -1214,9 +1215,17 @@
   &__price-detail th > span { color: $blue-slate; font-size: .7rem; }
   &__price-detail th > strong { margin-top: .2rem; overflow-wrap: anywhere; font-size: .78rem; }
   &__price-detail th > small { margin-top: .25rem; }
-  &__column-actions { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .65rem; }
+  &__column-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .65rem; }
   &__column-actions form { margin: 0; }
-  &__column-actions .btn-link { color: $blue-slate; text-decoration: none; }
+  &__decision-button { display: inline-flex; width: 2rem; height: 2rem; align-items: center; justify-content: center; padding: 0; color: $blue-slate; background: $white; border: 1px solid $blue-slate; border-radius: .4rem; }
+  &__decision-button:hover { color: $white; background: $blue-slate; }
+  &__decision-button--selected, &__decision-button--selected:hover { color: $white; background: $green; border-color: $green; }
+  &__decision-button--declined, &__decision-button--declined:hover { color: $white; background: $red; border-color: $red; }
+  &__decision-button--remove { color: $red; border-color: $red; }
+  &__decision-button--remove:hover { color: $white; background: $red; }
+  &__decision-button:focus-visible, &__reset-button:focus-visible { outline: 3px solid $ink; outline-offset: 2px; }
+  &__reset-button { min-height: 2rem; padding: 0 .25rem; color: $blue-slate; background: transparent; border: 0; font-size: .72rem; font-weight: 700; text-decoration: underline; text-underline-offset: .15rem; }
+  &__reset-button:hover { color: $ink; }
   &__tags { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0; padding: 0; list-style: none; }
   &__tags li { padding: .2rem .45rem; color: $blue-slate; background: $pacific-soft; border-radius: 50rem; font-size: .7rem; font-weight: 700; }
   &__country-flag { display: inline-block; margin-left: .25rem; font-size: 1em; line-height: 1; }
@@ -1240,6 +1249,7 @@
 
 .comparison-status { display: inline-flex; padding: .25rem .55rem; color: $muted; background: $platinum; border-radius: 50rem; font-size: .7rem; font-weight: 700; }
 .comparison-status--selected { color: $green; background: $green-soft; }
+.comparison-status--declined { color: $red; background: $red-soft; }
 .comparison-value--missing { color: $muted; }
 .comparison-value--missing .comparison-inspect-link { color: $muted; }
 .comparison-inspect-link { display: inline-flex; align-items: flex-start; gap: .4rem; color: $blue-slate; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15rem; }

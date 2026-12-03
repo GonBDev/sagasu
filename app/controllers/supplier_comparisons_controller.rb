@@ -30,8 +30,24 @@ class SupplierComparisonsController < ApplicationController
       return respond_with_workspace(:alert, "Inactive suppliers cannot be added to the bidder list.")
     end
 
-    mutate_candidate(candidate) { candidate.update!(selected: true) }
+    mutate_candidate(candidate, &:select_for_comparison!)
     respond_with_workspace(:notice, "#{candidate.supplier.name} added to the draft bidder list.")
+  end
+
+  def decline
+    authorize @project, :manage_item_groups?
+    candidate = comparison_candidate
+    return respond_with_workspace(:alert, "Only AI-suggested suppliers can be declined.") unless candidate.ai_suggested?
+
+    mutate_candidate(candidate, &:decline_for_comparison!)
+    respond_with_workspace(:notice, "#{candidate.supplier.name} declined and kept in the comparison.")
+  end
+
+  def reset
+    authorize @project, :manage_item_groups?
+    candidate = comparison_candidate
+    mutate_candidate(candidate, &:reset_comparison_decision!)
+    respond_with_workspace(:notice, "#{candidate.supplier.name} reset as a comparison candidate.")
   end
 
   def remove

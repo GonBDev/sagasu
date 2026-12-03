@@ -26,7 +26,10 @@ class SupplierComparisonPresenter
     end
 
     def bidder_list_status
-      entry.selected? ? "On bidder list" : "Comparison candidate"
+      return "On bidder list" if entry.selected?
+      return "Declined" if entry.visible_declined?
+
+      "Comparison candidate"
     end
 
     def supplier_size
