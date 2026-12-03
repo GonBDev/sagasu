@@ -1,13 +1,20 @@
 {
   "manifest_version": 3,
   "name": "Sagasu Connect",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Capture purchasing requirements from enterprise webpages and transfer them to Sagasu.",
   "permissions": [
     "activeTab",
     "scripting",
     "storage"
   ],
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "https://sagasu-73d5f5d9fdd0.herokuapp.com/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
   "action": {
     "default_title": "Sagasu Connect",
     "default_popup": "popup.html",

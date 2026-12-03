@@ -20,7 +20,12 @@
           <% unless editing %>
             <div class="collapse" id="smart-fill-panel">
               <%= form_with url: smart_fill_projects_path(format: :json), method: :post, local: true, class: "border-bottom pb-3 mb-4",
-                            data: { turbo: false, action: "submit->smart-fill#fill" } do |form| %>
+                            data: {
+                              turbo: false,
+                              smart_fill_target: "sourceForm",
+                              sagasu_connect_receiver: true,
+                              action: "submit->smart-fill#fill sagasu-connect:submit->smart-fill#fill"
+                            } do |form| %>
                 <%= form.label :smart_fill_text, "Paste an email or request", class: "form-label" %>
                 <%= form.text_area :smart_fill_text, rows: 7, required: true, class: "form-control",
                                    maxlength: ProjectSmartFill::MAX_INPUT_LENGTH, aria: { describedby: "smart-fill-help" } %>
