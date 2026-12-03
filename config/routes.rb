@@ -65,6 +65,7 @@ Rails.application.routes.draw do
       patch :shortlist_supplier, on: :member
       post :propose, on: :collection
       post :apply_proposal, on: :collection
+      post :consolidate, on: :collection
     end
   end
 

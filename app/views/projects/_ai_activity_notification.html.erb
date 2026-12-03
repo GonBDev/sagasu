@@ -2,12 +2,12 @@
      data-ai-activity-target="notification">
   <%= image_tag "mascot/research.webp", class: "ai-activity__mascot", width: 144, height: 96, alt: "" %>
   <div class="ai-activity__content">
-    <p class="ai-activity__title">Sagasu is finding potential suppliers</p>
+    <p class="ai-activity__title"><%= title %></p>
     <p class="ai-activity__message" aria-hidden="true" data-ai-activity-target="message">
       <%= activity_messages.first %>
     </p>
-    <p class="ai-activity__description">Analyzing available supplier information and purchasing evidence.</p>
-    <div class="ai-activity__progress" role="progressbar" aria-label="Supplier discovery in progress">
+    <p class="ai-activity__description"><%= description %></p>
+    <div class="ai-activity__progress" role="progressbar" aria-label="<%= progress_label %>">
       <span aria-hidden="true"></span>
     </div>
   </div>

@@ -86,7 +86,8 @@ class ProjectsController < ApplicationController
     run = AiRun.grouping.find_by!(
       id: params[:proposal_id], project: @project, user: current_user, status: "completed"
     )
-    @proposed_groups = JSON.parse(run.output)
+    proposal_payload = JSON.parse(run.output)
+    @proposed_groups = proposal_payload.is_a?(Array) ? proposal_payload : proposal_payload.fetch("groups")
     @proposal_id = run.id
   end
 
