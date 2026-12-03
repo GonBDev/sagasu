@@ -2,6 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   static targets = ["button", "panel", "state"]
+  static values = { state: String }
 
   initialize() {
     this.states = new Map()
@@ -23,6 +24,13 @@ export default class extends Controller {
 
   stateTargetConnected(state) {
     this.syncState(state)
+  }
+
+  stateValueChanged() {
+    if (!this.states) return
+
+    this.states.clear()
+    new Set(this.buttonTargets.map(button => button.dataset.disclosureKey)).forEach(key => this.sync(key))
   }
 
   expanded(key) {

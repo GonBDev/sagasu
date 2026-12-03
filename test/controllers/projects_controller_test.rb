@@ -102,6 +102,8 @@ end # Finish the cross-owner write test.
 
     get bidder_list_approval_project_path(@project)
     assert_response :success
+    buyer_stream = Turbo::StreamsChannel.signed_stream_name([@project, :approval_workspace, owner])
+    assert_select "turbo-cable-stream-source[signed-stream-name=?]", buyer_stream, count: 0
     assert_select "aside[aria-labelledby='bidder-list-summary-title']" do
       assert_select "p", text: "Version 1"
       assert_select "dd", text: "2 groups"
@@ -284,6 +286,11 @@ end # Finish the cross-owner write test.
     @project.approved!
     get bidder_list_approval_project_path(@project)
     assert_response :success
+    buyer_stream = Turbo::StreamsChannel.signed_stream_name([@project, :approval_workspace, owner])
+    assert_select "turbo-cable-stream-source[signed-stream-name=?]", buyer_stream
+    assert_select "meta[name='turbo-refresh-method'][content='morph']"
+    assert_select "meta[name='turbo-refresh-scroll'][content='preserve']"
+    assert_select "[data-controller='disclosure'][data-disclosure-state-value='approved']"
     assert_select "button[data-disclosure-key='review-and-comments'][aria-expanded='false']"
     assert_select "#review-and-comments-panel[hidden]"
     assert_select "button[data-disclosure-key='supplier-#{supplier.id}'][aria-expanded='false']"

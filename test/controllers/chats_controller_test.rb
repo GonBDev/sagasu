@@ -2,6 +2,7 @@ require "test_helper"
 
 class ChatsControllerTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
+  include Turbo::Broadcastable::TestHelper
 
   test "participants reuse one private thread and read only incoming messages" do
     first = account("chat-first")
@@ -17,10 +18,14 @@ class ChatsControllerTest < ActionDispatch::IntegrationTest
 
     get messages_path
     assert_select "a[href=?] .badge", chat_path(chat), text: /1 unread/
-    get chat_path(chat)
+    assert_turbo_stream_broadcasts [first, :message_notifications], count: 1 do
+      get chat_path(chat)
+    end
     assert_response :success
     assert_nil first_message.reload.read_at
     assert reply.reload.read_at
+    assert_select "#navbar-message-notification"
+    assert_select "#navbar-message-notification .sagasu-nav-message-notification__badge", count: 0
 
     sign_in second
     assert_no_difference("Chat.count") { post chats_path, params: { recipient_email: first.email } }

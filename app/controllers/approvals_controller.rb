@@ -41,9 +41,33 @@ class ApprovalsController < ApplicationController
       authorize approval
       approval.update!(status: decision, comment: comment, decided_at: Time.current)
       project.update!(status: decision)
+      create_decision_message!(approval, comment)
     end
+    broadcast_approval_refresh(project)
 
     notice = approval.approved? ? "Bidder list approved." : "Bidder list returned to the buyer."
     redirect_to bidder_list_approval_project_path(project), notice: notice, status: :see_other
+  end
+
+  private
+
+  def create_decision_message!(approval, comment)
+    project = approval.project
+    bidder_list_version = approval.bidder_list_version
+    snapshot_project = bidder_list_version.snapshot.fetch("project")
+    engineering_requisition = snapshot_project["erp_rfq"]
+    reference = engineering_requisition.present? ? " (Engineering requisition: #{engineering_requisition})" : ""
+    result = approval.approved? ? "Approved" : "Returned"
+    content = "#{result} bidder list version #{bidder_list_version.version_number} " \
+              "for #{snapshot_project.fetch('title')}#{reference}."
+    content += "\nComment: #{comment}" if comment.present?
+
+    Chat.between(approval.approver, project.user).messages.create!(sender: approval.approver, content: content)
+  end
+
+  def broadcast_approval_refresh(project)
+    Turbo::StreamsChannel.broadcast_refresh_to(project, :approval_workspace, project.user)
+  rescue StandardError => e
+    Rails.logger.warn("Approval-workspace broadcast failed project_id=#{project.id} error=#{e.class}")
   end
 end

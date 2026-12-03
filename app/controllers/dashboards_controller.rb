@@ -6,8 +6,7 @@ class DashboardsController < ApplicationController
     @status_counts = visible_projects.group(:status).count
     @project_count = @status_counts.values.sum
     @selection_count = selected_suppliers(visible_projects.select(:id)).count
-    @unread_count = Message.where(chat_id: Chat.for_user(current_user).select(:id), read_at: nil)
-                           .where.not(sender: current_user).count
+    @unread_count = Message.unread_for(current_user).count
 
     @status = params[:status].presence_in(Project.statuses.keys)
     projects = @status ? visible_projects.where(status: @status) : visible_projects

@@ -1,0 +1,6 @@
+<span id="navbar-message-notification" class="sagasu-nav-message-notification">
+  <% if unread_count.positive? %>
+    <span class="sagasu-nav-message-notification__badge" aria-hidden="true"><%= unread_count > 99 ? "99+" : unread_count %></span>
+    <span class="visually-hidden"><%= pluralize(unread_count, "unread message") %></span>
+  <% end %>
+</span>
