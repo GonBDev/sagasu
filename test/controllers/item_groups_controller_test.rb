@@ -287,7 +287,98 @@ class ItemGroupsControllerTest < ActionDispatch::IntegrationTest
     assert_select "form[action=?][data-ai-activity-target]", apply_proposal_project_item_groups_path(@project), count: 0
   end
 
+  test "bulk supplier generation retries only the affected group and persists validated results atomically" do
+    cables = @project.item_groups.create!(title: "Power cables")
+    panels = @project.item_groups.create!(title: "Distribution panels")
+    @first.update!(item_group: cables)
+    @second.update!(item_group: panels)
+    supplier = Supplier.create!(name: "Power cable distribution panel supplier", active: true)
+    attempts = Hash.new(0)
+    chat_calls = 0
+
+    with_supplier_ai_factory(lambda do
+      chat_calls += 1
+      supplier_chat(supplier, attempts) do |group_title, attempt|
+        suggestion = supplier_suggestion(supplier)
+        group_title == cables.title && attempt == 1 ? [suggestion, suggestion] : [suggestion]
+      end
+    end) do
+      assert_difference "AiRun.supplier_suggestion.count", 2 do
+        post suggest_suppliers_for_all_project_item_groups_path(@project)
+      end
+    end
+
+    assert_redirected_to bidder_list_suppliers_project_path(@project)
+    assert_equal 2, attempts.fetch(cables.title)
+    assert_equal 1, attempts.fetch(panels.title)
+    assert_equal 2, chat_calls, "each group should retain one resolved chat across its attempts"
+    assert_equal 2, GroupSupplier.where(item_group: [cables, panels], supplier:).count
+  end
+
+  test "failed corrective retry preserves prior group results and existing bidder selections" do
+    cables = @project.item_groups.create!(title: "Power cables")
+    panels = @project.item_groups.create!(title: "Distribution panels")
+    @first.update!(item_group: cables)
+    @second.update!(item_group: panels)
+    supplier = Supplier.create!(name: "Power cable distribution panel supplier", active: true)
+    selection = cables.group_suppliers.create!(supplier:, source: :search, selected: true)
+    attempts = Hash.new(0)
+
+    with_supplier_ai_factory(lambda do
+      supplier_chat(supplier, attempts) do |group_title, _attempt|
+        suggestion = supplier_suggestion(supplier)
+        group_title == panels.title ? [suggestion, suggestion] : [suggestion]
+      end
+    end) do
+      assert_no_difference ["AiRun.count", "GroupSupplier.count"] do
+        post suggest_suppliers_for_all_project_item_groups_path(@project)
+      end
+    end
+
+    assert_redirected_to bidder_list_suppliers_project_path(@project)
+    assert_equal 1, attempts.fetch(cables.title), "the previously valid group must not be regenerated"
+    assert_equal 2, attempts.fetch(panels.title)
+    assert_equal "The AI returned duplicate supplier suggestions.", flash[:alert]
+    selection.reload
+    assert selection.selected?
+    assert selection.search?
+    assert_not selection.ai_suggested?
+  end
+
   private
+
+  def supplier_suggestion(supplier)
+    {
+      "supplier_id" => supplier.id,
+      "reason" => "Relevant electrical supply capability.",
+      "purchase_history_ids" => [],
+      "homologation_ids" => [],
+      "review_ids" => [],
+      "limitations" => ["Confirm current availability."]
+    }
+  end
+
+  def supplier_chat(_supplier, attempts)
+    chat = Object.new
+    chat.define_singleton_method(:model) { Struct.new(:id).new("test-model") }
+    chat.define_singleton_method(:with_instructions) { |_instructions| self }
+    chat.define_singleton_method(:with_schema) { |_schema| self }
+    chat.define_singleton_method(:ask) do |payload|
+      group_title = JSON.parse(payload).dig("requirements", "group_title")
+      attempts[group_title] += 1
+      suggestions = yield(group_title, attempts[group_title])
+      Struct.new(:content).new({ "suggestions" => suggestions })
+    end
+    chat
+  end
+
+  def with_supplier_ai_factory(factory)
+    original = AiClient.method(:chat)
+    AiClient.define_singleton_method(:chat) { factory.call }
+    yield
+  ensure
+    AiClient.define_singleton_method(:chat) { original.call } if original
+  end
 
   def material(description, group: nil, erp_material: "MAT-#{SecureRandom.hex(4)}")
     @project.items.create!(description:, quantity: 1, unit_of_measure: "EA", item_group: group, erp_material:)

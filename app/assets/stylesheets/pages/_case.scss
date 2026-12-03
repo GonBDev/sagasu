@@ -96,6 +96,38 @@
     h1, p { color: inherit; }
   }
 
+  &__slide--task {
+    justify-content: flex-start;
+    gap: 1.5rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+
+    @include media-breakpoint-up(lg) {
+      aspect-ratio: auto;
+      min-height: auto;
+    }
+
+    .sagasu-case__email {
+      padding: 1.25rem;
+      font-size: .95rem;
+      line-height: 1.5;
+    }
+
+    .sagasu-case__materials {
+      font-size: .9rem;
+      line-height: 1.4;
+
+      caption {
+        font-size: 1.15rem;
+        padding-bottom: .75rem;
+      }
+
+      th, td {
+        padding: .5rem;
+        vertical-align: top;
+      }
+    }
+  }
+
   &__accent, &__heading &__accent {
     color: $blue-slate;
     font-weight: 700;

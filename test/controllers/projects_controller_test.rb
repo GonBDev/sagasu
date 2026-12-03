@@ -504,7 +504,10 @@ end # Finish the cross-owner write test.
 
     captured_instructions = nil
     captured_schema = nil
-    ai_content = { "title" => "Library extension", "materials_text" => "Red bricks; 50,000; pcs" }
+    ai_content = {
+      "title" => "Library extension",
+      "materials_text" => "001000;Red bricks; 50,000; pcs\n;Custom brick detail;12;EA"
+    }
     chat = Object.new
     chat.define_singleton_method(:with_instructions) { |value| captured_instructions = value; self }
     chat.define_singleton_method(:with_schema) { |value| captured_schema = value; self }
@@ -518,12 +521,14 @@ end # Finish the cross-owner write test.
       AiClient.define_singleton_method(:chat) { original_chat.call }
     end
     assert_response :success
-    assert_equal "Red bricks; 50,000; pcs", response.parsed_body.dig("fields", "materials_text")
+    assert_equal "001000;Red bricks; 50,000; pcs\n;Custom brick detail;12;EA",
+                 response.parsed_body.dig("fields", "materials_text")
     assert_includes captured_schema.fetch(:required), "materials_text"
-    assert_match "description; quantity; unit", captured_instructions
+    assert_match "ERP material; description; quantity; unit", captured_instructions
+    assert_match "Never invent, infer, copy from an adjacent row, or guess", captured_instructions
     assert_match "Do not add a heading, bullets, Markdown", captured_instructions
 
-    ai_content = { "title" => "Library extension", "materials_text" => "Red bricks, 50,000 pcs" }
+    ai_content = { "title" => "Library extension", "materials_text" => "001000, Red bricks, 50,000 pcs" }
     AiClient.define_singleton_method(:chat) { chat }
     begin
       post smart_fill_projects_path(format: :json), params: { smart_fill_text: "Library extension materials." }
@@ -546,9 +551,13 @@ end # Finish the cross-owner write test.
 
     assert_difference -> { Project.count }, 1 do
       assert_difference -> { Item.count }, 2 do
+        materials = <<~MATERIALS
+          001000;Red facing bricks, 215 × 102 × 65; 50,000; pcs
+          New;Glass wool insulation, 100 mm; 1,200; m²
+        MATERIALS
         post projects_path, params: {
           project: { title: "Hospital extension" },
-          materials_text: "Red facing bricks, 215 × 102 × 65; 50,000; pcs\nGlass wool insulation, 100 mm; 1,200; m²"
+          materials_text: materials
         }
       end
     end
@@ -557,6 +566,7 @@ end # Finish the cross-owner write test.
     assert_equal ["Red facing bricks, 215 × 102 × 65", "Glass wool insulation, 100 mm"],
                  created.items.order(:id).pluck(:description)
     assert_equal [50_000, 1_200], created.items.order(:id).pluck(:quantity).map(&:to_i)
+    assert_equal ["001000", nil], created.items.order(:id).pluck(:erp_material)
 
     assert_no_difference -> { Item.count } do
       assert_difference -> { Project.count }, 1 do

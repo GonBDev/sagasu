@@ -13,10 +13,12 @@
     <% if local_assigns[:form] %>
       <%= label_tag :materials_text, "Material list", class: "form-label fw-semibold" %>
       <p id="material-import-format" class="small text-body-secondary mb-2">
-        One material per line. Use <strong>description; quantity; unit</strong>.
+        One material per line. Prefer <strong>ERP material; description; quantity; unit</strong>.
+        Leave ERP material empty or use <strong>New</strong> for non-catalog materials. The legacy
+        <strong>description; quantity; unit</strong> format and spreadsheet tab-separated rows are also supported.
       </p>
       <%= text_area_tag :materials_text, pasted_text, rows: 6, class: "form-control font-monospace",
-                        placeholder: "Facing bricks, red; 50000; pcs\nMortar mix M4; 300; bag",
+                        placeholder: "10002001;Power cable, 0.6/1 kV, 4C × 95 mm²;12000;M\n;Custom LV distribution panel;12;EA",
                         aria: { describedby: "material-import-format material-import-save-help" } %>
       <p id="material-import-save-help" class="small text-body-secondary mt-2 mb-0">
         Optional. Materials will be imported when you save the draft.
@@ -25,10 +27,12 @@
       <%= form_with url: preview_import_project_items_path(project), method: :post, data: { turbo: false } do |form| %>
         <%= form.label :materials_text, "Material list", class: "form-label fw-semibold" %>
         <p id="material-import-format" class="small text-body-secondary mb-2">
-          One material per line. Use <strong>description; quantity; unit</strong>.
+          One material per line. Prefer <strong>ERP material; description; quantity; unit</strong>.
+          Leave ERP material empty or use <strong>New</strong> for non-catalog materials. The legacy
+          <strong>description; quantity; unit</strong> format and spreadsheet tab-separated rows are also supported.
         </p>
         <%= form.text_area :materials_text, value: pasted_text, rows: 6, required: true, class: "form-control font-monospace",
-                           placeholder: "Facing bricks, red; 50000; pcs\nMortar mix M4; 300; bag",
+                           placeholder: "10002001;Power cable, 0.6/1 kV, 4C × 95 mm²;12000;M\n;Custom LV distribution panel;12;EA",
                            aria: { describedby: "material-import-format" } %>
         <%= form.submit "Review import", class: "btn btn-outline-primary mt-3" %>
       <% end %>
@@ -51,6 +55,7 @@
             <li class="list-group-item px-0 text-break">
               <strong><%= row.fetch(:description) %></strong>
               <span class="d-block small text-body-secondary">
+                ERP material: <%= row[:erp_material].presence || "New" %> ·
                 <%= number_with_precision(row.fetch(:quantity), strip_insignificant_zeros: true, precision: nil) %>
                 <%= row.fetch(:unit_of_measure) %>
               </span>
