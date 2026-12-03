@@ -25,7 +25,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", projects_path, text: "Go to Projects"
   end
 
-  test "Nexaris dashboard prioritizes the Kagoshima requirement and preserves secondary samples" do
+  test "Nexaris dashboard prioritizes Kagoshima and presents an enterprise workspace" do
     document = nexaris_document("index.html")
     first_requirement = document.at_css("table tbody tr:first-child")
     requirement_links = document.css("table tbody a").map { |link| link["href"] }
@@ -38,6 +38,9 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_includes first_requirement.text.squish, "Published"
     assert_equal %w[request-p201-e001.html request-1048.html request-1047.html],
                  requirement_links
+    assert_includes document.at_css("header .demo").text.squish, "ENGINEERING WORKSPACE"
+    assert_includes document.at_css("footer").text.squish, "Nexaris Industrial Group · Engineering Portal"
+    assert_enterprise_portal_wording(document)
     assert_nexaris_relative_links_exist(document)
   end
 
@@ -67,10 +70,13 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     end
     assert_equal({ "M" => 29_000, "EA" => 44 }, quantities_by_unit)
     assert_equal({ "M" => 5, "EA" => 3 }, rows.group_by(&:last).transform_values(&:count))
+    assert_includes page_text, "This requirement has been published and is ready for purchasing review."
+    assert_includes page_text, "Nexaris Industrial Group · Engineering Portal"
+    assert_enterprise_portal_wording(document)
     assert_nexaris_relative_links_exist(document)
   end
 
-  test "secondary requirements remain independent capture examples" do
+  test "secondary requirements remain independent purchasing requirements" do
     first = nexaris_document("request-1047.html")
     second = nexaris_document("request-1048.html")
 
@@ -82,6 +88,10 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_not_includes second.text, "P201-E001"
     assert_equal "index.html", first.at_css("a")["href"]
     assert_equal "index.html", second.at_css("a.brand")["href"]
+    assert_includes first.text, "Nexaris Industrial Group · Engineering Portal"
+    assert_includes second.text, "Nexaris Industrial Group · Engineering Portal"
+    assert_enterprise_portal_wording(first)
+    assert_enterprise_portal_wording(second)
   end
 
   private
@@ -99,5 +109,9 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
       assert_not relative_path.start_with?("/"), "Expected a relative Nexaris link: #{href}"
       assert Rails.root.join("public/nexaris", relative_path).exist?, "Missing Nexaris link target: #{href}"
     end
+  end
+
+  def assert_enterprise_portal_wording(document)
+    refute_match(/fictional|demo(?:nstration)?|sample|mock|test data|prototype|simulat/i, document.text)
   end
 end

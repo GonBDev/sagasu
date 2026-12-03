@@ -21,21 +21,36 @@ export default class extends Controller {
   start(event) {
     if (!this.ownsRequest(event)) return
 
-    this.stopTimers()
-    this.active = true
-    this.messageIndex = 0
-    this.messageTarget.classList.remove("is-changing")
-    this.renderMessage()
-    this.notificationTarget.hidden = false
-    this.notificationTarget.removeAttribute("aria-hidden")
-    this.announcementTarget.textContent = this.startAnnouncementValue
-    this.messageTimer = window.setInterval(() => this.advanceMessage(), 3000)
+    this.directActivityId = null
+    this.show(this.startAnnouncementValue)
   }
 
   finish(event) {
     if (!this.ownsRequest(event)) return
 
     this.hide(this.completionAnnouncementValue)
+  }
+
+  startDirect(event) {
+    const activityId = event.detail?.activityId
+    if (!activityId) return
+
+    this.directActivityId = activityId
+    this.show(this.startAnnouncementValue)
+  }
+
+  finishDirect(event) {
+    if (!this.ownsDirectActivity(event)) return
+
+    this.directActivityId = null
+    this.hide(this.completionAnnouncementValue)
+  }
+
+  cancelDirect(event) {
+    if (!this.ownsDirectActivity(event)) return
+
+    this.directActivityId = null
+    this.hide(this.interruptionAnnouncementValue)
   }
 
   cancel() {
@@ -74,6 +89,22 @@ export default class extends Controller {
     return this.hasFormTarget && event.target === this.formTarget
   }
 
+  ownsDirectActivity(event) {
+    return Boolean(this.directActivityId) && event.detail?.activityId === this.directActivityId
+  }
+
+  show(announcement) {
+    this.stopTimers()
+    this.active = true
+    this.messageIndex = 0
+    this.messageTarget.classList.remove("is-changing")
+    this.renderMessage()
+    this.notificationTarget.hidden = false
+    this.notificationTarget.removeAttribute("aria-hidden")
+    this.announcementTarget.textContent = announcement
+    this.messageTimer = window.setInterval(() => this.advanceMessage(), 3000)
+  }
+
   hide(announcement) {
     this.stopTimers()
     this.active = false
@@ -86,6 +117,7 @@ export default class extends Controller {
   reset() {
     this.stopTimers()
     this.active = false
+    this.directActivityId = null
     this.messageIndex = 0
     this.notificationTarget.hidden = true
     this.notificationTarget.setAttribute("aria-hidden", "true")

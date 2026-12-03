@@ -621,8 +621,33 @@ end # Finish the cross-owner write test.
     assert_select "form[data-sagasu-connect-receiver='true'][data-smart-fill-target~='sourceForm'][method='post']" do
       assert_select "textarea[name='smart_fill_text'][maxlength=?]", ProjectSmartFill::MAX_INPUT_LENGTH.to_s
     end
+    assert_select "[data-controller~='smart-fill'][data-controller~='ai-activity']" do |containers|
+      messages = JSON.parse(containers.first["data-ai-activity-messages-value"])
+      assert_equal "Analyzing your purchasing requirement...", messages.first
+      assert_equal "Preparing your project for review...", messages.last
+      actions = containers.first["data-action"]
+      assert_includes actions, "smart-fill:activity-start->ai-activity#startDirect"
+      assert_includes actions, "smart-fill:activity-finish->ai-activity#finishDirect"
+      assert_includes actions, "smart-fill:activity-cancel->ai-activity#cancelDirect"
+      assert_includes actions, "turbo:before-cache@document->smart-fill#beforeCache"
+    end
     assert_select "form[data-action*='sagasu-connect:submit->smart-fill#fill']", count: 1
-    assert_select "form[data-smart-fill-target='projectForm'][action=?]", projects_path
+    assert_select "#smart-fill-panel[data-smart-fill-target='panel']:not(.show)"
+    assert_select "button[data-smart-fill-target='toggle'][aria-expanded='false']"
+    assert_select "form[data-ai-activity-target='form'][data-sagasu-connect-receiver='true']"
+    assert_select "form[data-smart-fill-target='projectForm'][action=?]", projects_path do
+      assert_select ".ai-activity[hidden][data-ai-activity-target='notification']"
+      assert_select ".ai-activity__title", text: "Sagasu is preparing your project"
+      assert_select ".ai-activity__description", text: /structured supply project/
+      assert_select "img.ai-activity__mascot[src*='mascot/research']"
+      assert_select "[data-smart-fill-target='result'][hidden][role='status']"
+      assert_select "input[name='project[title]']" do |title_inputs|
+        notification = title_inputs.first.ancestors("form").first.at_css(".ai-activity")
+        assert notification, "Expected the AI activity notification above the Title field"
+        assert_equal(-1, notification <=> title_inputs.first)
+      end
+      assert_select "input[type='submit'][value='Save draft'][data-smart-fill-target='save']"
+    end
 
     assert_no_difference -> { Project.count } do
       post smart_fill_projects_path(format: :json), params: { smart_fill_text: " " }
