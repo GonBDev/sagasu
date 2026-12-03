@@ -11,6 +11,9 @@
 <section class="supplier-selection" aria-labelledby="supplier-suggestions-title"
          data-controller="ai-activity"
          data-ai-activity-messages-value="<%= ai_activity_messages.to_json %>"
+         data-ai-activity-start-announcement-value="Sagasu is finding potential suppliers."
+         data-ai-activity-completion-announcement-value="Supplier discovery finished."
+         data-ai-activity-interruption-announcement-value="Supplier discovery stopped."
          data-action="turbo:submit-start->ai-activity#start turbo:submit-end->ai-activity#finish turbo:before-visit@document->ai-activity#cancel turbo:before-cache@document->ai-activity#beforeCache">
   <header class="supplier-selection__page-header">
     <div>
@@ -32,7 +35,11 @@
     <% end %>
   </header>
 
-  <%= render "projects/ai_activity_notification", activity_messages: ai_activity_messages %>
+  <%= render "projects/ai_activity_notification",
+             activity_messages: ai_activity_messages,
+             title: "Sagasu is finding potential suppliers",
+             description: "Analyzing available supplier information and purchasing evidence.",
+             progress_label: "Supplier discovery in progress" %>
 
   <% if groups.empty? %>
     <div class="supplier-selection__empty">

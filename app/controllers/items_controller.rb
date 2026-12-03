@@ -10,7 +10,12 @@ class ItemsController < ApplicationController
 
     @item = @project.items.build(item_params)
 
-    if @item.save
+    saved = @project.with_lock do
+      authorize @project, :add_material?
+      @item.save
+    end
+
+    if saved
       redirect_to project_path(@project), notice: "Material added.", status: :see_other
     else
       @items = @project.items.order(:id)
@@ -66,7 +71,12 @@ class ItemsController < ApplicationController
       attributes[:item_group] = @project.item_groups.find(group_id) if group_id.present?
       attributes[:item_group] = nil if group_id.blank? # A blank selection moves the material to Ungrouped.
     end
-    if @item.update(attributes) # Save the material changes and any new assignment.
+    saved = @project.with_lock do
+      authorize @project, :edit_material?
+      @item.lock!
+      @item.update(attributes)
+    end
+    if saved # Save the material changes and any new assignment.
       destination = moving_material ? bidder_list_groups_project_path(@project) : bidder_list_materials_project_path(@project)
       redirect_to destination, notice: "Material updated.", status: :see_other
     else

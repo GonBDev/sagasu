@@ -2,7 +2,12 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   static targets = ["form", "notification", "message", "announcement"]
-  static values = { messages: Array }
+  static values = {
+    messages: Array,
+    startAnnouncement: String,
+    completionAnnouncement: String,
+    interruptionAnnouncement: String
+  }
 
   connect() {
     this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -23,20 +28,20 @@ export default class extends Controller {
     this.renderMessage()
     this.notificationTarget.hidden = false
     this.notificationTarget.removeAttribute("aria-hidden")
-    this.announcementTarget.textContent = "Sagasu is finding potential suppliers."
+    this.announcementTarget.textContent = this.startAnnouncementValue
     this.messageTimer = window.setInterval(() => this.advanceMessage(), 3000)
   }
 
   finish(event) {
     if (!this.ownsRequest(event)) return
 
-    this.hide("Supplier discovery finished.")
+    this.hide(this.completionAnnouncementValue)
   }
 
   cancel() {
     if (!this.active) return
 
-    this.hide("Supplier discovery stopped.")
+    this.hide(this.interruptionAnnouncementValue)
   }
 
   beforeCache() {

@@ -1,20 +1,62 @@
-<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
-  <div>
-    <h2 id="material-groups-title" class="h4 mb-1">Material groups</h2>
-    <p class="small text-body-secondary mb-0">
-      <%= pluralize(groups.size, "group") %> · <%= pluralize(@items.size, "material") %> · <%= ungrouped_materials.size %> ungrouped
-    </p>
-  </div>
-  <% if can_manage_groups && ungrouped_materials.any? %>
-    <%= button_to propose_project_item_groups_path(@project), method: :post, class: "btn btn-ai mb-3",
-                  aria: { label: "Group with AI" } do %>
-      Group with AI <i class="fa-solid fa-wand-magic-sparkles ms-1" aria-hidden="true"></i>
+<% grouping_activity_messages = [
+  "Analyzing your purchasing requirements...",
+  "Reviewing existing material groups...",
+  "Identifying compatible materials...",
+  "Evaluating common supplier markets...",
+  "Identifying purchasing consolidation opportunities...",
+  "Optimizing your purchasing groups...",
+  "Preparing your grouping proposal..."
+] %>
+<% complete_single_group = groups.one? && ungrouped_materials.empty? &&
+                           materials_by_group.fetch(groups.first.id, []).size == @items.size %>
+
+<div data-controller="ai-activity"
+     data-ai-activity-messages-value="<%= grouping_activity_messages.to_json %>"
+     data-ai-activity-start-announcement-value="Sagasu is organizing your materials."
+     data-ai-activity-completion-announcement-value="Material grouping proposal is ready."
+     data-ai-activity-interruption-announcement-value="Material grouping stopped."
+     data-action="turbo:submit-start->ai-activity#start turbo:submit-end->ai-activity#finish turbo:before-visit@document->ai-activity#cancel turbo:before-cache@document->ai-activity#beforeCache">
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+    <div>
+      <h2 id="material-groups-title" class="h4 mb-1">Material groups</h2>
+      <p class="small text-body-secondary mb-0">
+        <%= pluralize(groups.size, "group") %> · <%= pluralize(@items.size, "material") %> · <%= ungrouped_materials.size %> ungrouped
+      </p>
+    </div>
+    <% if can_manage_groups && @items.any? %>
+      <div class="material-grouping__actions d-flex flex-wrap justify-content-end gap-2">
+        <% consolidation_confirmation = if groups.any? && !complete_single_group
+                                          "All project materials will be consolidated into one purchasing group. Existing groups may be merged. Continue?"
+                                        end %>
+        <%= button_to consolidate_project_item_groups_path(@project), method: :post,
+                      class: "btn btn-outline-primary mb-3",
+                      form: { data: { turbo_confirm: consolidation_confirmation }.compact },
+                      aria: { label: "Consolidate all materials into 1 single group" } do %>
+          <i class="fa-solid fa-layer-group me-1" aria-hidden="true"></i> 1 single group
+        <% end %>
+        <% if ungrouped_materials.any? %>
+          <%= button_to propose_project_item_groups_path(@project), method: :post, class: "btn btn-ai mb-3",
+                        form: { data: { ai_activity_target: "form" } },
+                        data: { turbo_submits_with: "Organizing materials…" },
+                        aria: { label: "Group with AI" } do %>
+            Group with AI <i class="fa-solid fa-wand-magic-sparkles ms-1" aria-hidden="true"></i>
+          <% end %>
+        <% end %>
+      </div>
     <% end %>
-  <% end %>
+  </div>
+
+  <%= render "projects/ai_activity_notification",
+             activity_messages: grouping_activity_messages,
+             title: "Sagasu is organizing your materials",
+             description: "Organizing your materials into commercially efficient purchasing packages.",
+             progress_label: "Material grouping in progress" %>
 </div>
 
 <% if can_manage_groups && @proposed_groups.present? %>
-  <%= render "item_group_proposal", project: @project, groups: @proposed_groups, materials_by_id: @items.index_by(&:id), proposal_id: @proposal_id %>
+  <%= render "item_group_proposal", project: @project, groups: @proposed_groups,
+                                    materials_by_id: @items.index_by(&:id), groups_by_id: groups.index_by(&:id),
+                                    materials_by_group: materials_by_group, proposal_id: @proposal_id %>
 <% end %>
 
 <% if can_manage_groups || groups.any? %>

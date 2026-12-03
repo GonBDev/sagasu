@@ -1,4 +1,6 @@
 class ItemGroupsController < ApplicationController
+  class UnsafeGrouping < StandardError; end
+
   after_action :verify_authorized
 
   before_action :load_project
@@ -41,15 +43,18 @@ class ItemGroupsController < ApplicationController
 
   def propose
     proposal = ItemGrouper.new(@project).call
-    run = AiRun.create!(
-      project: @project,
-      user: current_user,
-      kind: :grouping,
-      model: proposal.fetch(:model),
-      prompt: ItemGrouper::INSTRUCTIONS,
-      output: JSON.generate(proposal.fetch(:groups)),
-      status: "completed"
-    )
+    run = @project.with_lock do
+      authorize @project, :manage_item_groups?
+      AiRun.create!(
+        project: @project,
+        user: current_user,
+        kind: :grouping,
+        model: proposal.fetch(:model),
+        prompt: ItemGrouper::INSTRUCTIONS,
+        output: JSON.generate({ groups: proposal.fetch(:groups), context_snapshot: proposal.fetch(:context_snapshot) }),
+        status: "completed"
+      )
+    end
     redirect_to bidder_list_groups_project_path(@project, proposal_id: run.id), status: :see_other
   rescue ItemGrouper::NoMaterials, ItemGrouper::InvalidProposal => error
     redirect_to bidder_list_groups_project_path(@project), alert: error.message, status: :see_other
@@ -65,15 +70,23 @@ class ItemGroupsController < ApplicationController
         raise ItemGrouper::InvalidProposal, "This proposal is no longer available."
       end
 
-      groups = JSON.parse(run.output)
-      item_ids = groups.flat_map { |group| group.fetch("item_ids") }
-      items = @project.items.where(id: item_ids, item_group_id: nil).order(:id).lock.index_by(&:id)
+      payload = grouping_payload(run)
+      groups = payload.fetch("groups")
+      item_ids = proposal_item_ids!(groups)
+      locked_items = @project.items.order(:id).lock.to_a
+      items = locked_items.select { |item| item.item_group_id.nil? }.index_by(&:id)
       unless items.keys.sort == item_ids.sort
         raise ItemGrouper::InvalidProposal, "The materials changed. Generate a new proposal."
       end
 
+      existing_groups = validated_existing_targets!(groups, payload.fetch("context_snapshot"))
       groups.each do |proposal|
-        group = @project.item_groups.create!(title: proposal.fetch("title"))
+        target_id = proposal.fetch("existing_group_id", nil)
+        group = if target_id
+                  existing_groups.fetch(target_id)
+                else
+                  @project.item_groups.create!(title: proposal.fetch("title"), ai_reason: proposal.fetch("rationale"))
+                end
         proposal.fetch("item_ids").each { |id| items.fetch(id).update!(item_group: group) }
       end
       run.update!(status: "applied")
@@ -82,14 +95,47 @@ class ItemGroupsController < ApplicationController
     redirect_to bidder_list_groups_project_path(@project), notice: "Suggested groups applied.", status: :see_other
   rescue ItemGrouper::InvalidProposal => error
     redirect_to bidder_list_groups_project_path(@project), alert: error.message, status: :see_other
-  rescue ActiveRecord::RecordInvalid
+  rescue ActiveRecord::RecordInvalid, ActiveRecord::RecordNotSaved
     redirect_to bidder_list_groups_project_path(@project), alert: "Could not apply the suggested groups.", status: :see_other
+  end
+
+  def consolidate
+    notice = @project.with_lock do
+      authorize @project, :manage_item_groups?
+      items = @project.items.order(:id).lock.to_a
+      raise UnsafeGrouping, "Add materials before creating a purchasing group." if items.empty?
+
+      groups = @project.item_groups.order(:created_at, :id).lock.to_a
+      next "All project materials are already in one purchasing group." if complete_single_group?(groups, items)
+
+      unless groups.all?(&:accepts_material_additions?)
+        raise UnsafeGrouping, "Materials cannot be consolidated while a group has supplier or bidder-list work."
+      end
+
+      target = groups.first || @project.item_groups.create!(
+        title: @project.title,
+        description: @project.scope.presence || "All project materials consolidated into a single sourcing package."
+      )
+      items.each { |item| item.update!(item_group: target) unless item.item_group_id == target.id }
+      remove_redundant_groups!(groups.drop(1))
+      "All project materials were consolidated into one purchasing group."
+    end
+
+    redirect_to bidder_list_groups_project_path(@project), notice:, status: :see_other
+  rescue UnsafeGrouping => error
+    redirect_to bidder_list_groups_project_path(@project), alert: error.message, status: :see_other
+  rescue ActiveRecord::RecordInvalid, ActiveRecord::RecordNotSaved, ActiveRecord::RecordNotDestroyed
+    redirect_to bidder_list_groups_project_path(@project), alert: "Could not consolidate the material groups.", status: :see_other
   end
 
   def create
     @item_group = @project.item_groups.build(item_group_params)
+    saved = @project.with_lock do
+      authorize @project, :manage_item_groups?
+      @item_group.save
+    end
 
-    if @item_group.save
+    if saved
       redirect_to bidder_list_groups_project_path(@project), notice: "Group created.", status: :see_other
     else
       redirect_to bidder_list_groups_project_path(@project), alert: @item_group.errors.full_messages.to_sentence,
@@ -98,7 +144,13 @@ class ItemGroupsController < ApplicationController
   end
 
   def update
-    if @item_group.update(item_group_params)
+    saved = @project.with_lock do
+      authorize @project, :manage_item_groups?
+      @item_group.lock!
+      @item_group.update(item_group_params)
+    end
+
+    if saved
       redirect_to bidder_list_groups_project_path(@project), notice: "Group renamed.", status: :see_other
     else
       redirect_to bidder_list_groups_project_path(@project), alert: @item_group.errors.full_messages.to_sentence,
@@ -107,7 +159,9 @@ class ItemGroupsController < ApplicationController
   end
 
   def destroy
-    ItemGroup.transaction do
+    @project.with_lock do
+      authorize @project, :manage_item_groups?
+      @item_group.lock!
       @item_group.items.update_all(item_group_id: nil, updated_at: Time.current)
       @item_group.destroy!
     end
@@ -120,6 +174,93 @@ class ItemGroupsController < ApplicationController
   end
 
   private
+
+  def grouping_payload(run)
+    parsed = JSON.parse(run.output)
+    return { "groups" => parsed, "context_snapshot" => { "existing_groups" => [] } } if parsed.is_a?(Array)
+
+    {
+      "groups" => parsed.fetch("groups"),
+      "context_snapshot" => parsed.fetch("context_snapshot", { "existing_groups" => [] })
+    }
+  rescue JSON::ParserError, KeyError, TypeError
+    raise ItemGrouper::InvalidProposal, "This proposal is no longer available."
+  end
+
+  def proposal_item_ids!(groups)
+    valid = groups.is_a?(Array) && groups.any? && groups.all? do |proposal|
+      next false unless proposal.is_a?(Hash)
+
+      target_id = proposal.fetch("existing_group_id", nil)
+      proposal["title"].is_a?(String) && proposal["title"].present? &&
+        proposal["rationale"].is_a?(String) && proposal["rationale"].present? &&
+        (target_id.nil? || target_id.is_a?(Integer))
+    end
+    raise ItemGrouper::InvalidProposal, "The grouping proposal is invalid." unless valid
+
+    valid_items = groups.all? do |proposal|
+      proposal["item_ids"].is_a?(Array) && proposal["item_ids"].any? && proposal["item_ids"].all?(Integer)
+    end
+    raise ItemGrouper::InvalidProposal, "The grouping proposal is invalid." unless valid_items
+
+    item_ids = groups.flat_map { |proposal| proposal.fetch("item_ids") }
+    unless item_ids.uniq.size == item_ids.size
+      raise ItemGrouper::InvalidProposal, "The grouping proposal is invalid."
+    end
+
+    item_ids
+  end
+
+  def validated_existing_targets!(groups, context_snapshot)
+    target_ids = groups.filter_map { |proposal| proposal.fetch("existing_group_id", nil) }
+    if target_ids.uniq.size != target_ids.size
+      raise ItemGrouper::InvalidProposal, "The grouping proposal contains duplicate existing groups."
+    end
+
+    snapshot_rows = context_snapshot["existing_groups"] if context_snapshot.is_a?(Hash)
+    unless snapshot_rows.is_a?(Array) && snapshot_rows.all? { |snapshot| snapshot.is_a?(Hash) }
+      raise ItemGrouper::InvalidProposal, "The grouping proposal is invalid."
+    end
+
+    targets = @project.item_groups.where(id: target_ids).order(:id).lock.index_by(&:id)
+    snapshot_ids = snapshot_rows.pluck("id")
+    unless snapshot_ids.uniq.size == snapshot_ids.size && snapshot_ids.sort == target_ids.sort
+      raise ItemGrouper::InvalidProposal, "The grouping proposal is invalid."
+    end
+
+    snapshots = snapshot_rows.index_by { |snapshot| snapshot["id"] }
+    target_ids.each do |id|
+      group = targets[id]
+      snapshot = snapshots[id]
+      unless group&.accepts_material_additions? && current_group_snapshot(group) == snapshot
+        raise ItemGrouper::InvalidProposal, "The material groups changed. Generate a new proposal."
+      end
+    end
+    targets
+  end
+
+  def current_group_snapshot(group)
+    {
+      "id" => group.id,
+      "title" => group.title,
+      "description" => group.description,
+      "ai_reason" => group.ai_reason,
+      "item_ids" => group.items.order(:id).pluck(:id)
+    }
+  end
+
+  def complete_single_group?(groups, items)
+    groups.one? && items.all? { |item| item.item_group_id == groups.first.id }
+  end
+
+  def remove_redundant_groups!(groups)
+    groups.each do |group|
+      unless group.items.reload.empty? && group.group_suppliers.reload.empty?
+        raise UnsafeGrouping, "A material group changed during consolidation. Please try again."
+      end
+      group.destroy!
+    end
+  end
 
   def generate_supplier_suggestions(groups)
     if groups.empty?

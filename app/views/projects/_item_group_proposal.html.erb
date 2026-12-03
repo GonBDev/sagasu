@@ -5,9 +5,26 @@
     <p class="text-body-secondary">AI grouped the ungrouped materials. Your saved groups and assignments are unchanged.</p>
 
     <% groups.each do |group| %>
+      <% existing_group_id = group.fetch("existing_group_id", nil) %>
+      <% existing_group = groups_by_id[existing_group_id] %>
+      <% existing_target = existing_group_id.present? %>
       <div class="bg-white rounded-3 p-3 mt-3 text-break">
-        <h4 class="h6"><%= group.fetch("title") %></h4>
+        <span class="badge rounded-pill <%= existing_target ? 'text-bg-info' : 'text-bg-primary' %> mb-2">
+          <%= existing_target ? "Add to existing group" : "New group" %>
+        </span>
+        <h4 class="h6">
+          <%= existing_group&.title || (existing_target ? "Existing group no longer available" : group.fetch("title")) %>
+        </h4>
         <p><%= group.fetch("rationale") %></p>
+        <% if existing_group %>
+          <p class="small fw-semibold mb-1">Existing materials</p>
+          <ul class="mb-3">
+            <% materials_by_group.fetch(existing_group.id, []).each do |material| %>
+              <li><%= material.description %></li>
+            <% end %>
+          </ul>
+          <p class="small fw-semibold mb-1">Proposed additions</p>
+        <% end %>
         <ul class="mb-0">
           <% group.fetch("item_ids").each do |id| %>
             <li><%= materials_by_id[id]&.description || "Material no longer available" %></li>
