@@ -108,6 +108,46 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
     assert_select "datalist option[value='OLD']", count: 0
   end
 
+  test "preview and confirmation preserve ERP materials for an atomic import" do
+    materials = <<~MATERIALS
+      ERP material\tMaterial\tQuantity\tUnit
+      001000\tPower cable, 0.6/1 kV\t12,000\tM
+      New\tCustom distribution panel\t12\tEA
+    MATERIALS
+
+    post preview_import_project_items_path(@project), params: { materials_text: materials }
+    assert_response :success
+    assert_select "#material-import-title", text: /Paste materials/
+    assert_select ".list-group-item", count: 2
+    assert_select ".list-group-item", text: /ERP material: 001000/
+    assert_select ".list-group-item", text: /ERP material: New/
+    token = css_select("input[name='material_import_token']").first["value"]
+
+    assert_difference -> { @project.items.count }, 2 do
+      post import_project_items_path(@project), params: { material_import_token: token }
+    end
+    assert_redirected_to bidder_list_materials_project_path(@project)
+    imported = @project.items.order(:id).last(2)
+    assert_equal ["001000", nil], imported.map(&:erp_material)
+    assert_equal [12_000, 12], (imported.map { |item| item.quantity.to_i })
+  end
+
+  test "material import remains atomic and unavailable on locked projects" do
+    invalid_materials = "001000;Valid cable;12;M\n001001;Invalid cable;0;M"
+    assert_no_difference -> { @project.items.count } do
+      post preview_import_project_items_path(@project), params: { materials_text: invalid_materials }
+    end
+    assert_response :unprocessable_content
+    assert_select ".alert-danger", text: /Line 2: Enter a quantity greater than zero/
+    assert_select "input[name='material_import_token']", count: 0
+
+    @project.pending_approval!
+    assert_no_difference -> { @project.items.count } do
+      post preview_import_project_items_path(@project), params: { materials_text: "001000;Cable;12;M" }
+    end
+    assert_redirected_to project_path(@project)
+  end
+
   private # Keep the request helper internal to this test class.
 
   def move_material_to(group_id) # Submit the same parameters as the Move material form.

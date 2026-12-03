@@ -44,11 +44,13 @@ class ProjectSmartFillTest < ActiveSupport::TestCase
   test "accepts recognized material aliases and rejects unknown AI material units" do
     units = ReferenceList.create!(code: "UNITS_OF_MEASURE", name: "Units")
     units.reference_values.create!(code: "EA", label: "Each", metadata: { aliases: ["pcs"] })
-    recognized = "Bolts; 10; pcs"
+    recognized = "001000;Bolts; 10; pcs\n;Custom panel;2;EA"
     chat = FakeChat.new({ "materials_text" => recognized })
     with_fake_chat(chat) { assert_equal({ "materials_text" => recognized }, ProjectSmartFill.new("10 pcs bolts").call) }
+    assert_includes chat.instructions, "ERP material; description; quantity; unit"
+    assert_includes chat.instructions, "Never invent, infer, copy from an adjacent row, or guess"
 
-    unknown = "Bolts; 10; cartons"
+    unknown = "001000;Bolts; 10; cartons"
     chat = FakeChat.new({ "materials_text" => unknown })
     with_fake_chat(chat) { assert_equal({}, ProjectSmartFill.new("10 cartons bolts").call) }
   end
