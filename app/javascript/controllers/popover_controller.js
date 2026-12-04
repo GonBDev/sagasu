@@ -1,11 +1,14 @@
 import { Controller } from "@hotwired/stimulus"
-import { Popover } from "bootstrap"
 
 export default class extends Controller {
   static values = { title: String, content: String }
 
   connect() {
     this.visible = false
+    const Popover = window.bootstrap?.Popover
+
+    if (!Popover) return
+
     this.popover = new Popover(this.element, {
       title: this.titleValue,
       content: this.contentValue,
@@ -18,26 +21,30 @@ export default class extends Controller {
   }
 
   disconnect() {
-    this.popover.dispose()
+    this.popover?.dispose()
   }
 
   show() {
+    if (!this.popover) return
+
     this.popover.show()
     this.visible = true
     this.element.setAttribute("aria-expanded", "true")
   }
 
   hide() {
+    if (!this.popover) return
+
     this.popover.hide()
     this.visible = false
     this.element.setAttribute("aria-expanded", "false")
   }
 
   leave() {
-    this.hide() unless document.activeElement === this.element
+    if (document.activeElement !== this.element) this.hide()
   }
 
   close(event) {
-    this.hide() if event.key === "Escape"
+    if (event.key === "Escape") this.hide()
   }
 }
