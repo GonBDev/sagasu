@@ -1,0 +1,207 @@
+<% content_for :title, "The Purchasing Challenge | Sagasu" %>
+<% artwork = "https://res.cloudinary.com/kfhfyidz/image/upload" %>
+<% scenes = "sagasu/site-assets/case/buyer-first-day.png" %>
+<% assignment_email = capture do %>
+  <figure class="sagasu-case__email sagasu-task__email mb-0">
+    <figcaption class="small mb-2">Email · From my boss</figcaption>
+    <p class="h5">Kagoshima Harbor Expansion</p>
+    <blockquote class="mb-0">
+      Good evening,<br><br>
+      The Engineering Team has published a new purchasing requirement for the electrical
+      infrastructure of our Kagoshima Harbor Expansion Project.<br><br>
+      Engineering requisition: P201-E001.<br><br>
+      Please prioritize this requirement, identify suitable suppliers, and prepare a competitive
+      bidder list for my approval.<br><br>
+      Thank you.
+    </blockquote>
+  </figure>
+<% end %>
+
+<main id="main-content" class="sagasu-case sagasu-task">
+  <div class="container sagasu-case__layout">
+    <nav class="sagasu-case__navigation" aria-label="Pitch presentation slides">
+      <ol class="list-unstyled mb-0" role="list">
+        <% [
+          ["welcome", "Welcome to Sagasu"],
+          ["buyer", "Buyer"],
+          ["responsibilities", "Responsibilities"],
+          ["information", "Information"],
+          ["challenge", "Problem"],
+          ["meet-sagasu", "Meet Sagasu"],
+          ["task", "The task"]
+        ].each_with_index do |(anchor, label), index| %>
+          <li><a href="#<%= anchor %>"><%= index + 1 %><span class="visually-hidden">. <%= label %></span></a></li>
+        <% end %>
+      </ol>
+    </nav>
+
+    <div class="sagasu-case__slides">
+      <section id="welcome" class="sagasu-case__slide sagasu-case__slide--cover text-center" aria-labelledby="task-welcome">
+        <%= image_tag "sagasu-logo-mark-white.svg", alt: "", class: "mx-auto", width: 80, height: 80 %>
+        <header class="sagasu-case__heading">
+          <h1 id="task-welcome">Welcome to Sagasu</h1>
+          <p>Your AI purchasing agent</p>
+        </header>
+      </section>
+
+      <section id="buyer" class="sagasu-case__slide" aria-labelledby="task-buyer">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <header class="sagasu-case__heading">
+              <h2 id="task-buyer">I'm a Buyer.</h2>
+              <p>Corporate procurement.</p>
+            </header>
+            <p class="sagasu-task__lead mt-4">My job is not just about buying goods and services.</p>
+            <p class="sagasu-task__statement mb-0">It's about making the right purchasing decisions for my company.</p>
+          </div>
+          <div class="col-lg-6">
+            <%= image_tag "#{artwork}/c_crop,h_512,w_768,x_768,y_512/f_auto,q_auto/#{scenes}",
+                          alt: "A corporate office representing the buyer's company.", class: "sagasu-case__art", width: 768, height: 512 %>
+          </div>
+        </div>
+      </section>
+
+      <section id="responsibilities" class="sagasu-case__slide" aria-labelledby="task-responsibilities">
+        <header class="sagasu-case__heading">
+          <h2 id="task-responsibilities">My responsibilities.</h2>
+        </header>
+        <div class="sagasu-task__responsibilities">
+          <% [
+            ["fa-shield-halved", "Reliable suppliers", "Ensure quality and reliability."],
+            ["fa-scale-balanced", "Competitive bidding", "Create genuine competition."],
+            ["fa-users", "Supplier diversity", "Open opportunities to new suppliers."],
+            ["fa-clipboard-check", "Compliance & transparency", "Ensure traceable and compliant decisions."]
+          ].each do |icon, title, description| %>
+            <article class="sagasu-task__responsibility">
+              <span class="sagasu-task__icon" aria-hidden="true"><i class="fa-solid <%= icon %>"></i></span>
+              <div>
+                <h3><%= title %></h3>
+                <p><%= description %></p>
+              </div>
+            </article>
+          <% end %>
+        </div>
+      </section>
+
+      <section id="information" class="sagasu-case__slide sagasu-task__information-slide" aria-labelledby="task-information">
+        <header class="sagasu-case__heading">
+          <h2 id="task-information">The information is everywhere.</h2>
+          <p>But I have to connect it all myself.</p>
+        </header>
+        <p id="task-information-description" class="visually-hidden">The buyer manually connects information from six separate corporate and external sources.</p>
+        <div class="sagasu-task__information" aria-describedby="task-information-description">
+          <svg class="sagasu-task__connectors" viewBox="0 0 1000 430" preserveAspectRatio="none" aria-hidden="true">
+            <g>
+              <line x1="500" y1="215" x2="170" y2="65" />
+              <line x1="500" y1="215" x2="500" y2="65" />
+              <line x1="500" y1="215" x2="830" y2="65" />
+              <line x1="500" y1="215" x2="170" y2="365" />
+              <line x1="500" y1="215" x2="500" y2="365" />
+              <line x1="500" y1="215" x2="830" y2="365" />
+            </g>
+          </svg>
+          <% sources = [
+            ["erp", "fa-database", "SAP / ERP", "Purchase history"],
+            ["engineering", "fa-compass-drafting", "Engineering", "Technical requirements"],
+            ["supplier-platform", "fa-certificate", "Supplier platform", "Certifications"],
+            ["open-web", "fa-globe", "Open web", "New suppliers"],
+            ["colleagues", "fa-comments", "My colleagues", "Experience & feedback"],
+            ["compliance", "fa-user-shield", "Compliance", "Restricted-party lists"]
+          ] %>
+          <% sources.each do |position, icon, title, description| %>
+            <article class="sagasu-task__source sagasu-task__source--<%= position %>">
+              <i class="fa-solid <%= icon %>" aria-hidden="true"></i>
+              <h3><%= title %></h3>
+              <p><%= description %></p>
+            </article>
+          <% end %>
+          <div class="sagasu-task__buyer" aria-hidden="true">
+            <i class="fa-solid fa-user-tie"></i>
+            <strong>Buyer</strong>
+            <span>Manual coordination</span>
+          </div>
+        </div>
+        <p class="sagasu-task__closing mb-0">Multiple systems. One manual process.</p>
+      </section>
+
+      <section id="challenge" class="sagasu-case__slide" aria-labelledby="task-challenge">
+        <header class="sagasu-case__heading">
+          <h2 id="task-challenge">The problem.</h2>
+          <p>Even experienced buyers face the same challenges.</p>
+        </header>
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <ul class="sagasu-task__pain-points list-unstyled mb-4">
+              <% [
+                ["fa-clock", "Manual & time-consuming."],
+                ["fa-user", "Dependent on individual experience."],
+                ["fa-rotate", "The same suppliers, again and again."],
+                ["fa-file-circle-question", "Off-system activities with limited auditability."]
+              ].each do |icon, pain_point| %>
+                <li><i class="fa-solid <%= icon %>" aria-hidden="true"></i><span><%= pain_point %></span></li>
+              <% end %>
+            </ul>
+            <p class="sagasu-task__statement mb-0">Experience is valuable. But it shouldn't limit our opportunities.</p>
+          </div>
+          <div class="col-lg-6">
+            <%= image_tag "#{artwork}/c_crop,h_512,w_768,x_0,y_512/f_auto,q_auto/#{scenes}",
+                          alt: "An experienced buyer working through fragmented paperwork and systems.", class: "sagasu-case__art", width: 768, height: 512, loading: "lazy" %>
+          </div>
+        </div>
+      </section>
+
+      <section id="meet-sagasu" class="sagasu-case__slide" aria-labelledby="task-sagasu">
+        <header class="sagasu-case__heading">
+          <h2 id="task-sagasu">Meet Sagasu.</h2>
+          <p class="sagasu-case__accent">My AI purchasing agent.</p>
+        </header>
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7">
+            <div class="sagasu-task__capabilities">
+              <div><i class="fa-solid fa-building-circle-check" aria-hidden="true"></i><span>Connect organizational knowledge.</span></div>
+              <div><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i><span>Discover and recommend suppliers.</span></div>
+              <div><i class="fa-solid fa-shield" aria-hidden="true"></i><span>Assist with compliance checks.</span></div>
+              <div><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>Create traceable bidder lists.</span></div>
+            </div>
+            <div class="sagasu-case__vision sagasu-task__vision mt-3">
+              <h3 class="h5">Product vision</h3>
+              <p class="mb-0">Bring enterprise systems, external discovery, and purchasing knowledge into one guided decision workflow.</p>
+            </div>
+            <p class="sagasu-task__closing mt-3 mb-0">Better suppliers. Better competition. Better decisions.</p>
+          </div>
+          <div class="col-lg-5 text-center">
+            <%= image_tag "#{artwork}/f_auto,q_auto,w_500/sagasu/site-assets/case/sagasu-guide.png",
+                          alt: "The Sagasu mascot holding a tablet with a shopping cart icon.", class: "sagasu-case__mascot", width: 640, height: 708, loading: "lazy" %>
+          </div>
+        </div>
+      </section>
+
+      <section id="task" class="sagasu-case__slide sagasu-case__slide--task" aria-labelledby="task-assignment">
+        <header class="sagasu-case__heading">
+          <h2 id="task-assignment">The task.</h2>
+          <p>A new priority for our purchasing team.</p>
+        </header>
+        <div class="row g-3 align-items-stretch">
+          <div class="col-lg-6"><%= assignment_email %></div>
+          <div class="col-lg-6">
+            <article class="sagasu-case__portal h-100" aria-labelledby="task-nexaris-title">
+              <div class="sagasu-case__portal-brand" aria-hidden="true">
+                <span>N</span>
+                <strong>NEXARIS<small>INDUSTRIAL GROUP</small></strong>
+              </div>
+              <p class="sagasu-case__portal-label">Engineering Portal</p>
+              <h3 id="task-nexaris-title">P201-E001</h3>
+              <p class="sagasu-case__portal-project">Kagoshima Harbor Expansion</p>
+              <p><span class="sagasu-case__portal-status">Published requirement</span></p>
+              <div class="d-grid gap-2 mt-auto">
+                <%= link_to "Open Engineering Portal", "/nexaris/index.html", class: "btn btn-primary",
+                            target: "_blank", rel: "noopener" %>
+                <%= link_to "Go to Projects", projects_path, class: "btn btn-link" %>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
