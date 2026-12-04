@@ -5,6 +5,12 @@ export default class extends Controller {
 
   connect() {
     this.visible = false
+    this.initializePopover()
+  }
+
+  initializePopover() {
+    if (this.popover) return
+
     const Popover = window.bootstrap?.Popover
 
     if (!Popover) return
@@ -25,6 +31,7 @@ export default class extends Controller {
   }
 
   show() {
+    this.initializePopover()
     if (!this.popover) return
 
     this.popover.show()
