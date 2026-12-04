@@ -1,0 +1,227 @@
+.sagasu-task {
+  &__lead {
+    color: $muted;
+    font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+    line-height: 1.5;
+  }
+
+  &__statement,
+  &__closing {
+    color: $blue-slate;
+    font-size: clamp(1.15rem, 2vw, 1.6rem);
+    font-weight: 750;
+    line-height: 1.35;
+  }
+
+  &__responsibilities {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.85rem, 2vw, 1.5rem);
+  }
+
+  &__responsibility {
+    display: flex;
+    min-height: 9.5rem;
+    align-items: center;
+    gap: 1rem;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid $border-subtle;
+    border-radius: .9rem;
+    background: $white;
+
+    h3 {
+      margin: 0 0 .35rem;
+      color: $blue-slate;
+      font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+    }
+
+    p {
+      margin: 0;
+      color: $muted;
+      font-size: clamp(.98rem, 1.35vw, 1.12rem);
+    }
+  }
+
+  &__icon {
+    display: grid;
+    flex: 0 0 3.5rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    place-items: center;
+    color: $blue-slate;
+    border-radius: .85rem;
+    background: $pacific-soft;
+    font-size: 1.45rem;
+  }
+
+  &__information-slide {
+    gap: 1rem;
+  }
+
+  &__information {
+    position: relative;
+    display: grid;
+    min-height: 25rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: 1fr 1fr;
+    gap: 8.5rem 2rem;
+    align-items: center;
+  }
+
+  &__connectors {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+
+    line {
+      stroke: $pacific-blue;
+      stroke-width: 2;
+      stroke-dasharray: 8 8;
+      vector-effect: non-scaling-stroke;
+    }
+  }
+
+  &__source {
+    position: relative;
+    z-index: 1;
+    min-height: 7.5rem;
+    padding: 1rem;
+    text-align: center;
+    border: 1px solid $border-subtle;
+    border-radius: .85rem;
+    background: $white;
+    box-shadow: 0 .35rem 1rem rgba($ink, .06);
+
+    > i {
+      margin-bottom: .5rem;
+      color: $blue-slate;
+      font-size: 1.35rem;
+    }
+
+    h3 {
+      margin: 0 0 .2rem;
+      color: $ink;
+      font-size: 1.05rem;
+    }
+
+    p {
+      margin: 0;
+      color: $muted;
+      font-size: .9rem;
+    }
+  }
+
+  &__buyer {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: 10rem;
+    height: 10rem;
+    place-content: center;
+    justify-items: center;
+    color: $white;
+    border: .55rem solid $pacific-soft;
+    border-radius: 50%;
+    background: $blue-slate;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 .65rem 1.5rem rgba($ink, .18);
+
+    i { font-size: 2rem; }
+    strong { margin-top: .4rem; font-size: 1.15rem; }
+    span { font-size: .72rem; opacity: .9; }
+  }
+
+  &__pain-points {
+    display: grid;
+    gap: .75rem;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      padding: .85rem 1rem;
+      border: 1px solid $border-subtle;
+      border-radius: .75rem;
+      background: $white;
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      font-weight: 650;
+    }
+
+    i {
+      width: 1.5rem;
+      color: $blue-slate;
+      text-align: center;
+    }
+  }
+
+  &__capabilities {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+
+    > div {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .9rem 1rem;
+      border-radius: .75rem;
+      background: $pacific-soft;
+      font-size: clamp(.98rem, 1.35vw, 1.12rem);
+      font-weight: 650;
+    }
+
+    i { color: $blue-slate; }
+  }
+
+  &__vision p {
+    color: $muted;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  @include media-breakpoint-up(xl) {
+    .sagasu-case__slide {
+      min-height: 38rem;
+      padding: 2.75rem 3.25rem;
+    }
+
+    .sagasu-case__slide--task {
+      min-height: 38rem;
+      padding: 2.25rem 2.75rem;
+    }
+  }
+
+  @include media-breakpoint-down(md) {
+    &__responsibilities,
+    &__capabilities {
+      grid-template-columns: 1fr;
+    }
+
+    &__responsibility { min-height: auto; }
+
+    &__information {
+      min-height: auto;
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+      gap: .75rem;
+    }
+
+    &__connectors { display: none; }
+
+    &__buyer {
+      position: static;
+      width: 8rem;
+      height: 8rem;
+      margin: 0 auto;
+      order: -1;
+      transform: none;
+    }
+
+    &__source { min-height: auto; }
+  }
+}

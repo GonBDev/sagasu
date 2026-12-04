@@ -25,6 +25,44 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", projects_path, text: "Go to Projects"
   end
 
+  test "task presentation tells the seven-slide experienced buyer story" do
+    get task_presentation_path
+
+    assert_response :success
+    assert_select "main.sagasu-task"
+    assert_select ".sagasu-case__slide", count: 7
+
+    expected_slides = %w[welcome buyer responsibilities information challenge meet-sagasu task]
+    assert_equal expected_slides, css_select(".sagasu-case__slide").map { |slide| slide["id"] }
+    assert_equal expected_slides.map { |anchor| "##{anchor}" },
+                 css_select(".sagasu-case__navigation a").map { |link| link["href"] }
+
+    assert_select "#welcome", text: /Welcome to Sagasu.*Your AI purchasing agent/m
+    assert_select "#buyer", text: /I'm a Buyer.*right purchasing decisions for my company/m
+    assert_select "#responsibilities", text: /Reliable suppliers.*Competitive bidding.*Supplier diversity.*Compliance & transparency/m
+    assert_select "#information", text: /SAP \/ ERP.*Engineering.*Supplier platform.*Open web.*My colleagues.*Compliance/m
+    assert_select "#information", text: /Multiple systems\. One manual process\./
+    assert_select "#challenge", text: /Manual & time-consuming.*same suppliers, again and again.*limited auditability/m
+    assert_select "#meet-sagasu", text: /Connect organizational knowledge.*Discover and recommend suppliers.*Assist with compliance checks.*Create traceable bidder lists/m
+    assert_select "#task .sagasu-case__email", text: /Please prioritize this requirement.*competitive bidder list/m
+    assert_select "#task .sagasu-case__portal", text: /NEXARIS.*P201-E001.*Published requirement/m
+    assert_select "a[href='/nexaris/index.html'][target='_blank'][rel='noopener']", text: "Open Engineering Portal"
+    assert_select "a[href=?]", projects_path, text: "Go to Projects"
+    assert_select ".sagasu-task", text: /first day|Welcome to the team|Where do I even start/i, count: 0
+  end
+
+  test "case presentation remains the original six-slide story" do
+    get case_scenario_path
+
+    assert_response :success
+    assert_select ".sagasu-task", count: 0
+    assert_select ".sagasu-case__slide", count: 6
+    assert_equal %w[welcome first-day assignment challenge meet-sagasu task],
+                 css_select(".sagasu-case__slide").map { |slide| slide["id"] }
+    assert_select "#first-day", text: /My first day as a buyer.*Welcome to the team/m
+    assert_select "#challenge", text: /Where do I even start/
+  end
+
   test "Nexaris dashboard prioritizes Kagoshima and presents an enterprise workspace" do
     document = nexaris_document("index.html")
     first_requirement = document.at_css("table tbody tr:first-child")

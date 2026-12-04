@@ -3,16 +3,10 @@
 <% scenes = "sagasu/site-assets/case/buyer-first-day.png" %>
 <% assignment_email = capture do %>
   <figure class="sagasu-case__email mb-0">
-    <figcaption class="small mb-2">Email · From my boss</figcaption>
-    <p class="h5">Kagoshima Harbor Expansion</p>
+    <figcaption class="small mb-2">Email · From my manager</figcaption>
+    <p class="h5">The Kagoshima Harbor Project</p>
     <blockquote class="mb-0">
-      Good evening,<br><br>
-      The Engineering Team has published a new purchasing requirement for the electrical
-      infrastructure of our Kagoshima Harbor Expansion Project.<br><br>
-      Engineering requisition: P201-E001.<br>
-      <br>
-      Please review the requirement in the Engineering Portal, identify suitable suppliers
-      and prepare the bidder list for my approval.
+      Please arrange the purchase of the materials for our next construction project, Kagoshima Harbor, for Mr. Takeshi in Engineering. The budget is US$2 million. The material list is attached.
     </blockquote>
   </figure>
 <% end %>
@@ -122,34 +116,46 @@
         </div>
       </section>
 
-      <section id="task"
-               class="sagasu-case__slide sagasu-case__slide--task"
-               aria-labelledby="case-task">
+      <section id="task" class="sagasu-case__slide" aria-labelledby="case-task">
         <header class="sagasu-case__heading">
           <h2 id="case-task">The task</h2>
-          <p>The assignment is already waiting.</p>
+          <p>My first assignment is already waiting.</p>
         </header>
-        <div class="row g-3 align-items-stretch">
-          <div class="col-lg-6"><%= assignment_email %></div>
-          <div class="col-lg-6">
-            <article class="sagasu-case__portal h-100" aria-labelledby="nexaris-portal-title">
-              <div class="sagasu-case__portal-brand" aria-hidden="true">
-                <span>N</span>
-                <strong>NEXARIS<small>INDUSTRIAL GROUP</small></strong>
-              </div>
-              <p class="sagasu-case__portal-label">Engineering Portal</p>
-              <h3 id="nexaris-portal-title">P201-E001</h3>
-              <p class="sagasu-case__portal-project">Kagoshima Harbor Expansion</p>
-              <p><span class="sagasu-case__portal-status">Published requirement</span></p>
-              <div class="d-grid gap-2 mt-auto">
-                <%= link_to "Open Engineering Portal", "/nexaris/index.html", class: "btn btn-primary",
-                            target: "_blank", rel: "noopener" %>
-                <%= link_to "Go to Projects", projects_path, class: "btn btn-link" %>
-              </div>
-            </article>
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-5"><%= assignment_email %></div>
+          <div class="col-lg-7">
+            <table class="table sagasu-case__materials mb-0">
+              <caption class="caption-top pt-0">Materials list</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Material</th>
+                  <th scope="col" class="text-end">Quantity</th>
+                  <th scope="col">Unit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% [
+                    ["Steel reinforcing bars", "450", "t"],
+                    ["Electrical protection pipes", "12,000", "m"],
+                    ["Steel anchor bolts", "5,000", "pcs"],
+                    ["Electrical distribution panels", "30", "pcs"],
+                    ["Steel reinforcement mesh", "15,000", "m²"],
+                    ["Electrical cable trays", "8,000", "m"]
+                  ].each do |material, quantity, unit| %>
+                  <tr>
+                    <th scope="row"><%= material %></th>
+                    <td class="text-end"><%= quantity %></td>
+                    <td><%= unit %></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
+      <div class="d-grid d-sm-flex justify-content-sm-end">
+        <%= link_to "Go to Projects", projects_path, class: "btn btn-primary" %>
+      </div>
     </div>
   </div>
 </main>
