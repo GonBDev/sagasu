@@ -38,6 +38,8 @@ async function failAndSave(transfer, reason, options = {}) {
 async function acceptSmartFillTransfer(payload, transferId, maxCharacters) {
   const allowedOrigins = new Set([
     "http://localhost:3000",
+    "https://www.sagasu.work",
+    "https://sagasu.work",
     "https://sagasu-73d5f5d9fdd0.herokuapp.com"
   ])
   const idPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i

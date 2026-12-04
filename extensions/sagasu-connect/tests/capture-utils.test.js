@@ -111,6 +111,9 @@ test("destinations are restricted and selected from known Sagasu origins", () =>
     utils.destinationEnvironment("https://sagasu-73d5f5d9fdd0.herokuapp.com/projects/1", "development"),
     "production"
   )
+  assert.equal(utils.destinationEnvironment("https://www.sagasu.work/nexaris/request-p201-e001.html"), "production")
+  assert.equal(utils.destinationEnvironment("https://sagasu.work/projects/new"), "production")
+  assert.equal(utils.destinationUrl("production"), "https://www.sagasu.work/projects/new")
   assert.equal(utils.destinationEnvironment("https://portal.example.test", "production"), "production")
   assert.equal(utils.destinationEnvironment("https://portal.example.test", "arbitrary"), "development")
   assert.equal(utils.destinationUrl("arbitrary"), utils.DESTINATIONS.development)

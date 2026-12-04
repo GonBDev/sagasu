@@ -50,6 +50,9 @@ function preparedTransfer(overrides = {}) {
 test("only exact approved origins and new-project paths are valid destinations", () => {
   assert.equal(transferUtils.validateDestination(captureUtils.DESTINATIONS.development).valid, true)
   assert.equal(transferUtils.validateDestination(captureUtils.DESTINATIONS.production).valid, true)
+  assert.equal(transferUtils.approvedOrigin("https://www.sagasu.work/projects/new"), true)
+  assert.equal(transferUtils.approvedOrigin("https://sagasu.work/users/sign_in"), true)
+  assert.equal(transferUtils.approvedOrigin("https://sagasu-73d5f5d9fdd0.herokuapp.com/projects/new"), true)
   assert.equal(transferUtils.validateDestination("http://localhost:3000/projects/new?payload=x").valid, false)
   assert.equal(transferUtils.validateDestination("http://localhost:3000/projects/1").valid, false)
   assert.equal(transferUtils.validateDestination("https://example.test/projects/new").valid, false)

@@ -48,7 +48,7 @@
   function approvedOrigin(url) {
     try {
       const origin = new URL(url).origin
-      return Object.values(captureUtils.DESTINATIONS).some(destination => new URL(destination).origin === origin)
+      return Object.values(captureUtils.APPROVED_SAGASU_ORIGINS).flat().includes(origin)
     } catch {
       return false
     }

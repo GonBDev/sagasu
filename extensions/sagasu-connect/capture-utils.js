@@ -12,7 +12,15 @@
   const CAPTURE_EXPIRATION_MS = 30 * 60 * 1000
   const DESTINATIONS = Object.freeze({
     development: "http://localhost:3000/projects/new",
-    production: "https://sagasu-73d5f5d9fdd0.herokuapp.com/projects/new"
+    production: "https://www.sagasu.work/projects/new"
+  })
+  const APPROVED_SAGASU_ORIGINS = Object.freeze({
+    development: Object.freeze(["http://localhost:3000"]),
+    production: Object.freeze([
+      "https://www.sagasu.work",
+      "https://sagasu.work",
+      "https://sagasu-73d5f5d9fdd0.herokuapp.com"
+    ])
   })
 
   function asText(value) {
@@ -138,8 +146,9 @@
   function destinationEnvironment(pageUrl, existingPreference) {
     try {
       const origin = new URL(pageUrl).origin
-      if (origin === "http://localhost:3000") return "development"
-      if (origin === "https://sagasu-73d5f5d9fdd0.herokuapp.com") return "production"
+      const matchedEnvironment = Object.entries(APPROVED_SAGASU_ORIGINS)
+        .find(([, origins]) => origins.includes(origin))?.[0]
+      if (matchedEnvironment) return matchedEnvironment
     } catch {
       // Fall through to a validated preference or the documented default.
     }
@@ -161,6 +170,7 @@
     SMART_FILL_MAX_CHARACTERS,
     CAPTURE_EXPIRATION_MS,
     DESTINATIONS,
+    APPROVED_SAGASU_ORIGINS,
     normalizeTable,
     normalizeCapture,
     serializeCapture,

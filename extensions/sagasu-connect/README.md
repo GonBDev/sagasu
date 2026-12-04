@@ -1,4 +1,4 @@
-# Sagasu Connect 0.2.0
+# Sagasu Connect 1.0.1
 
 Sagasu Connect is a Chrome Manifest V3 extension that captures visible purchasing requirements from a webpage and securely hands the captured text to Sagasu's existing Smart Fill form. The buyer remains in control: Smart Fill prepares an editable project draft, and Sagasu Connect never creates or saves the project automatically.
 
@@ -29,6 +29,8 @@ Sagasu Connect is currently validated against the fictional Nexaris Engineering 
 - `scripting`: captures the active page and delivers plain text to the explicit Sagasu receiver.
 - `storage`: keeps short-lived captures and transfer state in `chrome.storage.session`.
 - `http://localhost:3000/*`: permits delivery to the local Sagasu application.
+- `https://www.sagasu.work/*`: permits delivery to the canonical production Sagasu application.
+- `https://sagasu.work/*`: permits production authentication and canonical-domain redirects.
 - `https://sagasu-73d5f5d9fdd0.herokuapp.com/*`: permits delivery to the approved production Sagasu origin.
 
 The extension does not request access to browser history, cookies, credentials, downloads, clipboard content, or unrelated origins. The background service worker coordinates the approved destination tab after the popup closes; it does not read authentication data.
@@ -76,9 +78,9 @@ Nothing is silently truncated. Captures above 256 KiB are rejected. Captures abo
 ## Fixed destinations
 
 - Development: `http://localhost:3000/projects/new`
-- Production: `https://sagasu-73d5f5d9fdd0.herokuapp.com/projects/new`
+- Production: `https://www.sagasu.work/projects/new`
 
-The current Sagasu origin selects the matching environment where possible. Otherwise, the saved session preference or Development is used. The destination selector cannot configure arbitrary origins.
+The localhost, canonical `sagasu.work`, apex-domain, and legacy Heroku origins select the matching environment automatically. Production transfers open the canonical `https://www.sagasu.work/projects/new` destination. Otherwise, the saved session preference or Development is used. The destination selector cannot configure arbitrary origins.
 
 ## Manual acceptance
 
